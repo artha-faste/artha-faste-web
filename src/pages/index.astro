@@ -1,11 +1,43 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import LandingPage from '../components/pages/landing-pages/index.astro';
+import {
+  getAchievements,
+  getDepartments,
+  getFeaturedVessel,
+  getMembers,
+  getPartners,
+  getPosts,
+  getSiteSettings,
+} from '../lib/directus';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const [
+  settings,
+  featuredVessel,
+  departments,
+  members,
+  posts,
+  achievements,
+  partners,
+] = await Promise.all([
+  getSiteSettings(),
+  getFeaturedVessel(),
+  getDepartments(),
+  getMembers(true),
+  getPosts(),
+  getAchievements(3),
+  getPartners(),
+]);
 ---
 
-<Layout>
-	<Welcome />
+<Layout settings={settings}>
+  <LandingPage
+    settings={settings}
+    featuredVessel={featuredVessel}
+    departments={departments}
+    members={members}
+    posts={posts}
+    achievements={achievements}
+    partners={partners}
+  />
 </Layout>

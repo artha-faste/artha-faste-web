@@ -1,0 +1,18 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AchievementsListPage from '../../components/pages/information-pages/pencapaian/index.astro';
+import { getAchievements, getSiteSettings } from '../../lib/directus';
+
+const [settings, achievements] = await Promise.all([
+  getSiteSettings(),
+  getAchievements(),
+]);
+---
+
+<Layout
+  title="Pencapaian & Prestasi"
+  description="Arsip pencapaian dan rekam jejak kompetisi tim riset kapal Artha Faste."
+  settings={settings}
+>
+  <AchievementsListPage achievements={achievements} />
+</Layout>

@@ -1,0 +1,91 @@
+---
+const { achievements = [] } = Astro.props;
+
+const safeAchievements = Array.isArray(achievements) ? achievements.slice(0, 5) : [];
+---
+
+<section
+  class="border-b border-artha-steel bg-artha-obsidian"
+  aria-labelledby="latest-achievements-heading"
+>
+  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-artha-gold">
+          03 // Rekam Jejak Kompetisi
+        </p>
+        <h2
+          id="latest-achievements-heading"
+          class="mt-2 font-display text-3xl font-bold uppercase tracking-tight text-artha-text sm:text-4xl"
+        >
+          Arsip Pencapaian
+        </h2>
+      </div>
+
+      <a
+        href="/pencapaian"
+        class="inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-wider text-artha-secondary transition-colors duration-150 hover:text-artha-gold-highlight"
+      >
+        <span>Semua pencapaian</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    {
+      safeAchievements.length > 0 ? (
+        <div class="border-t border-artha-steel">
+          {safeAchievements.map((item) => (
+            <a
+              href={`/pencapaian/${item?.slug}`}
+              class="group grid grid-cols-1 gap-3 border-b border-artha-steel py-5 transition-colors duration-150 hover:bg-artha-carbon sm:px-3 md:grid-cols-12 md:items-center md:gap-4"
+            >
+              <div class="flex items-center gap-3 md:col-span-3">
+                <span class="font-mono text-sm font-medium tabular-nums text-artha-secondary">
+                  {item?.year || '----'}
+                </span>
+                <span class="rounded-sm border border-artha-bronze bg-artha-carbon px-2.5 py-0.5 font-mono text-xs font-medium text-artha-gold-highlight">
+                  {item?.rank || 'Peserta'}
+                </span>
+              </div>
+
+              <div class="md:col-span-5">
+                <h3 class="font-display text-xl font-semibold uppercase tracking-tight text-artha-text transition-colors duration-150 group-hover:text-artha-gold-highlight">
+                  {item?.title || 'Pencapaian tanpa judul'}
+                </h3>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-artha-secondary md:col-span-4">
+                <div class="flex flex-wrap items-center gap-2">
+                  {item?.level && (
+                    <span class="rounded-sm border border-artha-steel bg-artha-obsidian px-2 py-0.5 font-mono uppercase text-[11px] text-artha-secondary">
+                      {item.level}
+                    </span>
+                  )}
+                  <span>{item?.organizer || 'Penyelenggara belum dicatat'}</span>
+                </div>
+                <span
+                  class="font-mono text-artha-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-artha-gold-highlight"
+                  aria-hidden="true"
+                >
+                  →
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="rounded-sm border border-artha-steel bg-artha-carbon p-6 sm:p-8">
+          <p class="font-mono text-xs uppercase tracking-wider text-artha-muted">
+            EMPTY STATE // ACHIEVEMENTS
+          </p>
+          <p class="mt-2 text-base font-medium text-artha-text">
+            Belum ada pencapaian yang dipublikasikan.
+          </p>
+          <p class="mt-1 text-sm text-artha-secondary">
+            Data penghargaan dan keikutsertaan lomba akan muncul pada daftar arsip ini.
+          </p>
+        </div>
+      )
+    }
+  </div>
+</section>

@@ -1,0 +1,41 @@
+---
+const { specs = [] } = Astro.props;
+const safeSpecs = Array.isArray(specs) ? specs : [];
+---
+
+<div class="border border-artha-steel bg-artha-carbon p-5 sm:p-6">
+  <div class="flex items-center justify-between border-b border-artha-steel pb-3">
+    <h2 class="font-display text-2xl font-bold uppercase tracking-tight text-artha-text">
+      Spesifikasi Teknis
+    </h2>
+    <span class="font-mono text-xs text-artha-muted">
+      {safeSpecs.length} PARAM
+    </span>
+  </div>
+
+  {
+    safeSpecs.length > 0 ? (
+      <dl class="divide-y divide-artha-steel">
+        {safeSpecs.map((spec) => (
+          <div class="grid grid-cols-1 gap-1 py-3 sm:grid-cols-12 sm:items-baseline sm:gap-4">
+            <dt class="text-xs text-artha-secondary sm:col-span-5 sm:text-sm">
+              {spec?.label || 'Parameter'}
+            </dt>
+            <dd class="break-words font-mono text-xs font-medium tabular-nums text-artha-text sm:col-span-7 sm:text-right sm:text-sm">
+              {spec?.value || '-'}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    ) : (
+      <div class="py-6">
+        <p class="font-mono text-xs uppercase tracking-wider text-artha-muted">
+          EMPTY STATE // SPECS
+        </p>
+        <p class="mt-2 text-sm text-artha-secondary">
+          Tabel spesifikasi teknis belum diisi untuk purwarupa ini.
+        </p>
+      </div>
+    )
+  }
+</div>

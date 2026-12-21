@@ -1,0 +1,366 @@
+---
+import { getAssetUrl } from '../../../../lib/directus';
+
+const { settings = {}, departments = [] } = Astro.props;
+
+const safeDepartments = Array.isArray(departments) ? departments : [];
+const coreDepartments = safeDepartments.filter((d) => d?.type === 'inti');
+const techDepartments = safeDepartments.filter((d) => d?.type === 'teknis');
+const nonTechDepartments = safeDepartments.filter(
+  (d) => d?.type === 'non_teknis'
+);
+
+const oprecOpen = Boolean(settings?.oprec_open);
+
+const typeLabels = {
+  inti: 'INTI',
+  teknis: 'TEKNIS',
+  non_teknis: 'NON-TEKNIS',
+};
+---
+
+<section
+  class="bg-artha-obsidian"
+  aria-labelledby="departments-heading"
+>
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+    <!-- Header Halaman -->
+    <header class="border-b border-artha-steel pb-8">
+      <div class="flex items-center gap-3">
+        <span class="h-px w-8 bg-artha-steel" aria-hidden="true"></span>
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-artha-gold">
+          STRUKTUR ORGANISASI // DIVISI
+        </p>
+      </div>
+
+      <div class="mt-3 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <h1
+          id="departments-heading"
+          class="font-display text-4xl font-bold uppercase leading-[1.02] tracking-tight text-artha-text sm:text-5xl"
+        >
+          Departemen & Divisi Riset
+        </h1>
+        <p class="max-w-xl text-sm leading-relaxed text-artha-secondary sm:text-base">
+          Pembagian tanggung jawab lintas disiplin mulai dari manajemen inti, rekayasa teknis kapal, hingga operasional dan kemitraan.
+        </p>
+      </div>
+    </header>
+
+    {
+      safeDepartments.length > 0 ? (
+        <div class="divide-y divide-artha-steel">
+          <!-- Kelompok 1: Pengurus Inti (Baris Kompak) -->
+          <section class="py-10 sm:py-12" aria-labelledby="dept-inti-heading">
+            <div class="mb-6 flex flex-wrap items-baseline justify-between gap-2">
+              <div>
+                <p class="font-mono text-xs uppercase tracking-[0.16em] text-artha-muted">
+                  01 // Pimpinan & Koordinasi
+                </p>
+                <h2
+                  id="dept-inti-heading"
+                  class="mt-1 font-display text-2xl font-bold uppercase tracking-tight text-artha-text sm:text-3xl"
+                >
+                  Pengurus Inti
+                </h2>
+              </div>
+              <span class="font-mono text-xs text-artha-secondary">
+                {coreDepartments.length} UNIT
+              </span>
+            </div>
+
+            {coreDepartments.length > 0 ? (
+              <div class="border-t border-artha-steel">
+                {coreDepartments.map((dept, index) => (
+                  <div class="grid grid-cols-1 gap-4 border-b border-artha-steel py-5 lg:grid-cols-12 lg:items-start">
+                    <div class="flex items-center gap-3 lg:col-span-4">
+                      <span class="font-mono text-xs text-artha-gold">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <span class="rounded-sm border border-artha-steel bg-artha-carbon px-2 py-0.5 font-mono text-[11px] uppercase text-artha-secondary">
+                        {typeLabels[dept?.type] || 'INTI'}
+                      </span>
+                      <h3 class="font-display text-xl font-semibold uppercase tracking-tight text-artha-text">
+                        {dept?.name || 'Departemen Inti'}
+                      </h3>
+                    </div>
+
+                    <div class="lg:col-span-8">
+                      <p class="text-sm leading-relaxed text-artha-secondary">
+                        {dept?.short_description ||
+                          'Deskripsi singkat departemen belum tersedia.'}
+                      </p>
+
+                      {dept?.description && (
+                        <details class="group mt-3">
+                          <summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 font-mono text-xs uppercase tracking-wider text-artha-gold hover:text-artha-gold-highlight">
+                            <span>Rincian tugas</span>
+                            <span
+                              aria-hidden="true"
+                              class="transition-transform duration-150 group-open:rotate-90"
+                            >
+                              →
+                            </span>
+                          </summary>
+                          <div
+                            class="prose mt-3 max-w-prose border-l border-artha-steel pl-4 text-sm"
+                            set:html={dept.description}
+                          />
+                        </details>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div class="rounded-sm border border-artha-steel bg-artha-carbon p-5">
+                <p class="text-sm text-artha-secondary">
+                  Belum ada unit pengurus inti yang dipublikasikan.
+                </p>
+              </div>
+            )}
+          </section>
+
+          <!-- Kelompok 2: Divisi Teknis (Layout Engineering Spec Proporsional) -->
+          <section class="py-10 sm:py-12" aria-labelledby="dept-teknis-heading">
+            <div class="mb-6 flex flex-wrap items-baseline justify-between gap-2">
+              <div>
+                <p class="font-mono text-xs uppercase tracking-[0.16em] text-artha-gold">
+                  02 // Rekayasa & Purwarupa Kapal
+                </p>
+                <h2
+                  id="dept-teknis-heading"
+                  class="mt-1 font-display text-2xl font-bold uppercase tracking-tight text-artha-text sm:text-3xl"
+                >
+                  Divisi Teknis
+                </h2>
+              </div>
+              <span class="font-mono text-xs text-artha-secondary">
+                {techDepartments.length} DIVISI
+              </span>
+            </div>
+
+            {techDepartments.length > 0 ? (
+              <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                {techDepartments.map((dept, index) => {
+                  const coverUrl = dept?.cover_image
+                    ? getAssetUrl(dept.cover_image, {
+                        width: 800,
+                        height: 450,
+                        fit: 'cover',
+                        format: 'webp',
+                        quality: 85,
+                      })
+                    : '';
+
+                  return (
+                    <article class="flex flex-col border border-artha-steel bg-artha-carbon">
+                      {coverUrl && (
+                        <div class="aspect-video w-full overflow-hidden border-b border-artha-steel bg-artha-obsidian">
+                          <img
+                            src={coverUrl}
+                            alt={`Dokumentasi divisi ${dept?.name || 'teknis'}`}
+                            class="h-full w-full object-cover"
+                            width="800"
+                            height="450"
+                            loading="lazy"
+                          />
+                        </div>
+                      )}
+
+                      <div class="flex flex-1 flex-col justify-between p-5 sm:p-6">
+                        <div>
+                          <div class="flex items-center justify-between gap-3">
+                            <span class="rounded-sm border border-artha-bronze bg-artha-obsidian px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider text-artha-gold-highlight">
+                              {typeLabels[dept?.type] || 'TEKNIS'}
+                            </span>
+                            <span class="font-mono text-xs tabular-nums text-artha-muted">
+                              DIV-{String(index + 1).padStart(2, '0')}
+                            </span>
+                          </div>
+
+                          <h3 class="mt-3 font-display text-2xl font-bold uppercase tracking-tight text-artha-text">
+                            {dept?.name || 'Divisi Teknis'}
+                          </h3>
+
+                          <p class="mt-2 text-sm leading-relaxed text-artha-secondary">
+                            {dept?.short_description ||
+                              'Deskripsi singkat divisi belum tersedia.'}
+                          </p>
+                        </div>
+
+                        {dept?.description && (
+                          <details class="group mt-5 border-t border-artha-steel pt-3">
+                            <summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 font-mono text-xs uppercase tracking-wider text-artha-text hover:text-artha-gold-highlight">
+                              <span>Cakupan Riset & Teknis</span>
+                              <span
+                                aria-hidden="true"
+                                class="transition-transform duration-150 group-open:rotate-90"
+                              >
+                                →
+                              </span>
+                            </summary>
+                            <div
+                              class="prose mt-3 max-w-prose text-sm"
+                              set:html={dept.description}
+                            />
+                          </details>
+                        )}
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            ) : (
+              <div class="rounded-sm border border-artha-steel bg-artha-carbon p-5">
+                <p class="text-sm text-artha-secondary">
+                  Belum ada divisi teknis yang dipublikasikan.
+                </p>
+              </div>
+            )}
+          </section>
+
+          <!-- Kelompok 3: Divisi Non-Teknis (MSM / Operasional) -->
+          <section class="py-10 sm:py-12" aria-labelledby="dept-nonteknis-heading">
+            <div class="mb-6 flex flex-wrap items-baseline justify-between gap-2">
+              <div>
+                <p class="font-mono text-xs uppercase tracking-[0.16em] text-artha-muted">
+                  03 // Media, Sponsorship & Manajemen
+                </p>
+                <h2
+                  id="dept-nonteknis-heading"
+                  class="mt-1 font-display text-2xl font-bold uppercase tracking-tight text-artha-text sm:text-3xl"
+                >
+                  Divisi Non-Teknis
+                </h2>
+              </div>
+              <span class="font-mono text-xs text-artha-secondary">
+                {nonTechDepartments.length} DIVISI
+              </span>
+            </div>
+
+            {nonTechDepartments.length > 0 ? (
+              <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                {nonTechDepartments.map((dept, index) => {
+                  const coverUrl = dept?.cover_image
+                    ? getAssetUrl(dept.cover_image, {
+                        width: 800,
+                        height: 450,
+                        fit: 'cover',
+                        format: 'webp',
+                        quality: 85,
+                      })
+                    : '';
+
+                  return (
+                    <article class="flex flex-col border border-artha-steel bg-artha-carbon p-5">
+                      {coverUrl && (
+                        <div class="mb-4 aspect-video w-full overflow-hidden border border-artha-steel bg-artha-obsidian">
+                          <img
+                            src={coverUrl}
+                            alt={`Dokumentasi divisi ${dept?.name || 'non-teknis'}`}
+                            class="h-full w-full object-cover"
+                            width="800"
+                            height="450"
+                            loading="lazy"
+                          />
+                        </div>
+                      )}
+
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="rounded-sm border border-artha-steel bg-artha-obsidian px-2 py-0.5 font-mono text-[11px] uppercase text-artha-secondary">
+                          {typeLabels[dept?.type] || 'NON-TEKNIS'}
+                        </span>
+                        <span class="font-mono text-xs tabular-nums text-artha-muted">
+                          OPS-{String(index + 1).padStart(2, '0')}
+                        </span>
+                      </div>
+
+                      <h3 class="mt-3 font-display text-xl font-bold uppercase tracking-tight text-artha-text">
+                        {dept?.name || 'Divisi Non-Teknis'}
+                      </h3>
+
+                      <p class="mt-2 text-sm leading-relaxed text-artha-secondary">
+                        {dept?.short_description ||
+                          'Deskripsi singkat divisi belum tersedia.'}
+                      </p>
+
+                      {dept?.description && (
+                        <details class="group mt-4 border-t border-artha-steel pt-3">
+                          <summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 font-mono text-xs uppercase tracking-wider text-artha-secondary hover:text-artha-gold-highlight">
+                            <span>Detail Operasional</span>
+                            <span
+                              aria-hidden="true"
+                              class="transition-transform duration-150 group-open:rotate-90"
+                            >
+                              →
+                            </span>
+                          </summary>
+                          <div
+                            class="prose mt-3 max-w-prose text-sm"
+                            set:html={dept.description}
+                          />
+                        </details>
+                      )}
+                    </article>
+                  );
+                })}
+              </div>
+            ) : (
+              <div class="rounded-sm border border-artha-steel bg-artha-carbon p-5">
+                <p class="text-sm text-artha-secondary">
+                  Belum ada divisi non-teknis yang dipublikasikan.
+                </p>
+              </div>
+            )}
+          </section>
+        </div>
+      ) : (
+        <div class="my-10 rounded-sm border border-artha-steel bg-artha-carbon p-6 sm:p-8">
+          <p class="font-mono text-xs uppercase tracking-wider text-artha-muted">
+            EMPTY STATE // DEPARTMENTS
+          </p>
+          <p class="mt-2 text-base font-medium text-artha-text">
+            Belum ada data departemen yang dipublikasikan.
+          </p>
+          <p class="mt-1 text-sm text-artha-secondary">
+            Tambahkan entri pada koleksi <code class="font-mono text-artha-text">departments</code> di Directus.
+          </p>
+        </div>
+      )
+    }
+
+    <!-- Navigasi Silang Bawah -->
+    <div class="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-artha-steel pt-8">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-wider text-artha-muted">
+          Tautan Terkait
+        </p>
+        <p class="mt-1 text-sm text-artha-secondary">
+          Lihat personel aktif di tiap divisi atau informasi rekrutmen anggota baru.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <a
+          href="/struktur"
+          class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-artha-steel bg-artha-carbon px-5 py-2.5 text-sm font-medium text-artha-text transition-colors duration-150 hover:border-artha-bronze hover:bg-artha-gunmetal"
+        >
+          <span>Lihat Pengurus</span>
+          <span aria-hidden="true">→</span>
+        </a>
+
+        {
+          oprecOpen && (
+            <a
+              href="/oprec"
+              class="inline-flex min-h-11 items-center gap-2 rounded-sm bg-artha-gold px-5 py-2.5 text-sm font-semibold text-artha-obsidian transition-colors duration-150 hover:bg-artha-gold-highlight"
+            >
+              <span>Daftar Oprec</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>

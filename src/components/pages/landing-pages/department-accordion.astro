@@ -1,0 +1,235 @@
+---
+import { getAssetUrl } from '../../../lib/directus';
+
+const { departments = [], members = [] } = Astro.props;
+
+const safeDepartments = Array.isArray(departments) ? departments : [];
+const safeMembers = Array.isArray(members) ? members : [];
+
+function findDepartmentHead(deptId) {
+  return (
+    safeMembers.find(
+      (m) =>
+        m?.is_head === true &&
+        String(m?.department?.id ?? m?.department) === String(deptId)
+    ) ?? null
+  );
+}
+
+function getInitials(name) {
+  const parts = String(name || '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (parts.length === 0) return 'AF';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+---
+
+<section
+  class="border-b border-artha-steel bg-artha-obsidian"
+  aria-labelledby="departments-accordion-heading"
+>
+  <div class="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+    <!-- Heading Tengah -->
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="font-mono text-xs uppercase tracking-[0.18em] text-artha-gold">
+        02 // Struktur Divisi
+      </p>
+      <h2
+        id="departments-accordion-heading"
+        class="mt-2 font-display text-3xl font-bold uppercase tracking-tight text-artha-text sm:text-4xl"
+      >
+        Departemen.
+      </h2>
+      <p class="mt-2 text-sm text-artha-secondary sm:text-base">
+        Divisi kerja yang menopang riset teknis, navigasi, hingga kemitraan tim.
+      </p>
+      <div class="mt-4">
+        <a
+          href="/struktur"
+          class="inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-wider text-artha-gold transition-colors duration-150 hover:text-artha-gold-highlight"
+        >
+          <span>Kepengurusan Artha Faste periode ini, cek di sini</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Daftar Accordion -->
+    {
+      safeDepartments.length > 0 ? (
+        <div
+          class="mt-10 divide-y divide-artha-steel border border-artha-steel bg-artha-carbon"
+          data-dept-accordion
+        >
+          {safeDepartments.map((dept, index) => {
+            const isFirst = index === 0;
+            const head = findDepartmentHead(dept?.id);
+            const headName = head?.full_name || '';
+            const photoUrl = head?.photo
+              ? getAssetUrl(head.photo, {
+                  width: 320,
+                  height: 320,
+                  fit: 'cover',
+                  format: 'webp',
+                  quality: 82,
+                })
+              : '';
+            const panelId = `dept-panel-${dept?.id ?? index}`;
+
+            return (
+              <div data-dept-item>
+                <h3>
+                  <button
+                    type="button"
+                    class="flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left transition-colors duration-150 hover:bg-artha-gunmetal sm:px-6"
+                    aria-expanded={isFirst ? 'true' : 'false'}
+                    aria-controls={panelId}
+                    data-dept-trigger
+                  >
+                    <div class="flex flex-wrap items-center gap-3">
+                      <span class="font-mono text-xs text-artha-gold">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <span class="font-display text-xl font-bold uppercase tracking-tight text-artha-text sm:text-2xl">
+                        {dept?.name || 'Departemen'}
+                      </span>
+                      {dept?.type && (
+                        <span class="rounded-sm border border-artha-steel bg-artha-obsidian px-2 py-0.5 font-mono text-[10px] uppercase text-artha-muted">
+                          {dept.type}
+                        </span>
+                      )}
+                    </div>
+
+                    <span
+                      class="shrink-0 font-mono text-lg text-artha-gold"
+                      data-dept-icon
+                      aria-hidden="true"
+                    >
+                      {isFirst ? '−' : '+'}
+                    </span>
+                  </button>
+                </h3>
+
+                <div
+                  id={panelId}
+                  class="border-t border-artha-steel bg-artha-obsidian/60 px-5 py-6 sm:px-6"
+                  data-dept-panel
+                  hidden={!isFirst}
+                >
+                  <div class="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-center">
+                    <!-- Kepala Departemen -->
+                    <div class="md:col-span-5">
+                      {head ? (
+                        <div class="flex items-center gap-4 border border-artha-steel bg-artha-carbon p-4">
+                          <div class="h-20 w-20 shrink-0 overflow-hidden rounded-full border border-artha-bronze bg-artha-gunmetal">
+                            {photoUrl ? (
+                              <img
+                                src={photoUrl}
+                                alt={headName}
+                                class="h-full w-full object-cover object-top"
+                                width="80"
+                                height="80"
+                                loading="lazy"
+                              />
+                            ) : (
+                              <div class="flex h-full w-full items-center justify-center font-display text-xl font-bold text-artha-secondary">
+                                {getInitials(headName)}
+                              </div>
+                            )}
+                          </div>
+
+                          <div class="min-w-0 flex-1">
+                            <p class="font-mono text-[11px] uppercase tracking-wider text-artha-gold-highlight">
+                              {head?.position || 'Kepala Departemen'}
+                            </p>
+                            <p class="mt-1 truncate font-display text-lg font-bold uppercase text-artha-text">
+                              {headName}
+                            </p>
+
+                            {(head?.github_url ||
+                              head?.linkedin_url ||
+                              head?.instagram_url) && (
+                              <div class="mt-2 flex items-center gap-2">
+                                {head?.github_url && (
+                                  <a
+                                    href={head.github_url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="font-mono text-[11px] text-artha-secondary hover:text-artha-gold-highlight"
+                                    aria-label={`GitHub ${headName}`}
+                                  >
+                                    GH
+                                  </a>
+                                )}
+                                {head?.linkedin_url && (
+                                  <a
+                                    href={head.linkedin_url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="font-mono text-[11px] text-artha-secondary hover:text-artha-gold-highlight"
+                                    aria-label={`LinkedIn ${headName}`}
+                                  >
+                                    IN
+                                  </a>
+                                )}
+                                {head?.instagram_url && (
+                                  <a
+                                    href={head.instagram_url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="font-mono text-[11px] text-artha-secondary hover:text-artha-gold-highlight"
+                                    aria-label={`Instagram ${headName}`}
+                                  >
+                                    IG
+                                  </a>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      ) : (
+                        <div class="border border-artha-steel bg-artha-carbon p-4">
+                          <p class="font-mono text-xs text-artha-muted">
+                            Kepala departemen periode aktif belum ditautkan.
+                          </p>
+                        </div>
+                      )}
+                    </div>
+
+                    <!-- Deskripsi Departemen -->
+                    <div class="md:col-span-7">
+                      <p class="text-sm leading-relaxed text-artha-secondary sm:text-base">
+                        {dept?.short_description ||
+                          'Deskripsi singkat departemen belum tersedia.'}
+                      </p>
+                      <a
+                        href="/departemen"
+                        class="mt-3 inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-wider text-artha-gold hover:text-artha-gold-highlight"
+                      >
+                        <span>Detail Cakupan Divisi</span>
+                        <span aria-hidden="true">→</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+        <div class="mt-10 rounded-sm border border-artha-steel bg-artha-carbon p-6 text-center">
+          <p class="text-sm text-artha-secondary">
+            Belum ada data departemen yang dipublikasikan.
+          </p>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<script>
+  import '../../../scripts/department-accordion.js';
+</script>

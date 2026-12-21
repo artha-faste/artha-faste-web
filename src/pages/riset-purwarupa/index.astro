@@ -1,0 +1,18 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import VesselsListPage from '../../components/pages/information-pages/riset-purwarupa/index.astro';
+import { getSiteSettings, getVessels } from '../../lib/directus';
+
+const [settings, vessels] = await Promise.all([
+  getSiteSettings(),
+  getVessels(),
+]);
+---
+
+<Layout
+  title="Riset & Purwarupa"
+  description="Daftar purwarupa kapal riset Artha Faste beserta spesifikasi teknis dan progres milestone."
+  settings={settings}
+>
+  <VesselsListPage vessels={vessels} />
+</Layout>

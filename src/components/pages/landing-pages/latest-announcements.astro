@@ -1,0 +1,150 @@
+---
+import { getAssetUrl } from '../../../lib/directus';
+import { formatDateID } from '../../../lib/format';
+
+const { posts = [] } = Astro.props;
+const safePosts = Array.isArray(posts) ? posts : [];
+---
+
+<section
+  id="pengumuman"
+  class="border-b border-artha-steel bg-artha-obsidian"
+  aria-labelledby="announcements-heading"
+  data-announcement-carousel
+>
+  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+    <!-- Heading Tengah -->
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="font-mono text-xs uppercase tracking-[0.18em] text-artha-gold">
+        04 // Informasi Publik
+      </p>
+      <h2
+        id="announcements-heading"
+        class="mt-2 font-display text-3xl font-bold uppercase tracking-tight text-artha-text sm:text-4xl"
+      >
+        Pengumuman & Berita.
+      </h2>
+      <p class="mt-2 text-sm text-artha-secondary sm:text-base">
+        Publikasi terbaru seputar riset, pengumuman, dan aktivitas tim Artha Faste.
+      </p>
+    </div>
+
+    {
+      safePosts.length > 0 ? (
+        <div class="mt-10">
+          <!-- Kontrol Panah Kiri/Kanan -->
+          <div class="mb-4 flex items-center justify-between gap-4">
+            <a
+              href="/berita"
+              class="inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-wider text-artha-secondary hover:text-artha-gold-highlight"
+            >
+              <span>Semua berita</span>
+              <span aria-hidden="true">→</span>
+            </a>
+
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-sm border border-artha-steel bg-artha-carbon text-artha-text transition-colors duration-150 hover:border-artha-gold hover:text-artha-gold-highlight"
+                data-carousel-prev
+                aria-label="Geser berita sebelumnya"
+              >
+                ←
+              </button>
+              <button
+                type="button"
+                class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-sm border border-artha-steel bg-artha-carbon text-artha-text transition-colors duration-150 hover:border-artha-gold hover:text-artha-gold-highlight"
+                data-carousel-next
+                aria-label="Geser berita berikutnya"
+              >
+                →
+              </button>
+            </div>
+          </div>
+
+          <!-- Horizontal Carousel Track -->
+          <div
+            class="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2"
+            data-carousel-track
+          >
+            {safePosts.map((post) => {
+              const coverUrl = post?.cover_image
+                ? getAssetUrl(post.cover_image, {
+                    width: 720,
+                    height: 405,
+                    fit: 'cover',
+                    format: 'webp',
+                    quality: 82,
+                  })
+                : '';
+
+              return (
+                <article
+                  class="group flex w-[85%] shrink-0 snap-start flex-col border border-artha-steel bg-artha-carbon sm:w-[48%] lg:w-[calc((100%-3rem)/3)]"
+                  data-carousel-card
+                >
+                  <a
+                    href={`/berita/${post?.slug}`}
+                    class="flex h-full flex-col"
+                  >
+                    <!-- Gambar 16:9 di Atas -->
+                    <div class="aspect-video w-full overflow-hidden bg-artha-carbon">
+                      {coverUrl ? (
+                        <img
+                          src={coverUrl}
+                          alt={post?.title || 'Sampul berita'}
+                          class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                          width="720"
+                          height="405"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <div class="flex h-full w-full items-end bg-[linear-gradient(to_right,#2a2f3722_1px,transparent_1px),linear-gradient(to_bottom,#2a2f3722_1px,transparent_1px)] bg-[size:16px_16px] p-4">
+                          <span class="font-mono text-[11px] uppercase tracking-wider text-artha-muted">
+                            {post?.category || 'PUBLIKASI'}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+
+                    <!-- Blok Solid Artha Gold + Teks Obsidian di Bawah -->
+                    <div class="flex flex-1 flex-col justify-between bg-artha-gold p-5 text-artha-obsidian transition-colors duration-150 group-hover:bg-artha-gold-highlight">
+                      <div>
+                        <p class="font-mono text-[11px] font-medium uppercase tracking-wider text-artha-obsidian/80">
+                          {formatDateID(post?.published_at)} • {post?.category || 'Umum'}
+                        </p>
+
+                        <h3 class="mt-2 font-display text-2xl font-bold uppercase leading-snug tracking-tight text-artha-obsidian">
+                          {post?.title || 'Judul berita'}
+                        </h3>
+
+                        <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-artha-obsidian/85">
+                          {post?.excerpt || 'Ringkasan berita belum tersedia.'}
+                        </p>
+                      </div>
+
+                      <div class="mt-4 flex items-center justify-between border-t border-artha-obsidian/20 pt-3 font-mono text-xs font-semibold uppercase tracking-wider text-artha-obsidian">
+                        <span>Baca Selengkapnya</span>
+                        <span aria-hidden="true">→</span>
+                      </div>
+                    </div>
+                  </a>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      ) : (
+        <div class="mt-10 rounded-sm border border-artha-steel bg-artha-carbon p-6 text-center">
+          <p class="text-sm text-artha-secondary">
+            Belum ada pengumuman atau berita yang dipublikasikan.
+          </p>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<script>
+  import '../../../scripts/announcement-carousel.js';
+</script>

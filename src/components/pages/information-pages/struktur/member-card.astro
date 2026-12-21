@@ -1,0 +1,170 @@
+---
+import { getAssetUrl } from '../../../../lib/directus';
+
+const { member = {}, featured = false } = Astro.props;
+
+const isHead = Boolean(featured || member?.is_head);
+const fullName = member?.full_name || 'Nama Anggota';
+const position = member?.position || 'Anggota Tim';
+const studyProgram = member?.study_program || '';
+const batchYear = member?.batch_year ? String(member.batch_year) : '';
+
+const photoUrl = member?.photo
+  ? getAssetUrl(member.photo, {
+      width: 480,
+      height: 640,
+      fit: 'cover',
+      format: 'webp',
+      quality: 82,
+    })
+  : '';
+
+function getInitials(name) {
+  const parts = String(name || '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (parts.length === 0) return 'AF';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
+const initials = getInitials(fullName);
+const hasSocials = Boolean(
+  member?.linkedin_url || member?.github_url || member?.instagram_url
+);
+---
+
+<article
+  class={`flex h-full flex-col border bg-artha-carbon ${
+    isHead
+      ? 'border-artha-steel border-t-2 border-t-artha-gold'
+      : 'border-artha-steel'
+  }`}
+>
+  <!-- Foto Rasio 3:4 -->
+  <div class="relative aspect-[3/4] w-full overflow-hidden border-b border-artha-steel bg-artha-gunmetal">
+    {
+      photoUrl ? (
+        <img
+          src={photoUrl}
+          alt={fullName}
+          class="h-full w-full object-cover object-top"
+          width="480"
+          height="640"
+          loading="lazy"
+        />
+      ) : (
+        <div class="flex h-full w-full flex-col justify-between bg-[linear-gradient(to_right,#2a2f3722_1px,transparent_1px),linear-gradient(to_bottom,#2a2f3722_1px,transparent_1px)] bg-[size:16px_16px] p-3 sm:p-4">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-artha-muted">
+            ID // ROSTER
+          </span>
+          <span class="my-auto text-center font-display text-4xl font-bold tracking-wider text-artha-secondary sm:text-5xl">
+            {initials}
+          </span>
+          <span class="font-mono text-[10px] uppercase tracking-wider text-artha-muted">
+            3:4
+          </span>
+        </div>
+      )
+    }
+  </div>
+
+  <!-- Informasi Pengurus -->
+  <div class="flex flex-1 flex-col justify-between p-3.5 sm:p-4">
+    <div>
+      <p
+        class={`font-mono text-[11px] uppercase tracking-wider ${
+          isHead ? 'text-artha-gold-highlight' : 'text-artha-secondary'
+        }`}
+      >
+        {position}
+      </p>
+
+      <h3 class="mt-1.5 font-display text-lg font-bold uppercase leading-snug tracking-tight text-artha-text sm:text-xl">
+        {fullName}
+      </h3>
+
+      {
+        (studyProgram || batchYear) && (
+          <p class="mt-2 font-mono text-[11px] text-artha-muted">
+            {[studyProgram, batchYear].filter(Boolean).join(' • ')}
+          </p>
+        )
+      }
+    </div>
+
+    {
+      hasSocials && (
+        <div class="mt-3 flex flex-wrap items-center gap-1.5 border-t border-artha-steel pt-3">
+          {member?.linkedin_url && (
+            <a
+              href={member.linkedin_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-artha-steel bg-artha-obsidian text-artha-secondary transition-colors duration-150 hover:border-artha-gold hover:text-artha-gold-highlight"
+              aria-label={`LinkedIn ${fullName}`}
+            >
+              <svg
+                class="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                aria-hidden="true"
+              >
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+            </a>
+          )}
+
+          {member?.github_url && (
+            <a
+              href={member.github_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-artha-steel bg-artha-obsidian text-artha-secondary transition-colors duration-150 hover:border-artha-gold hover:text-artha-gold-highlight"
+              aria-label={`GitHub ${fullName}`}
+            >
+              <svg
+                class="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                aria-hidden="true"
+              >
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+              </svg>
+            </a>
+          )}
+
+          {member?.instagram_url && (
+            <a
+              href={member.instagram_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-artha-steel bg-artha-obsidian text-artha-secondary transition-colors duration-150 hover:border-artha-gold hover:text-artha-gold-highlight"
+              aria-label={`Instagram ${fullName}`}
+            >
+              <svg
+                class="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                aria-hidden="true"
+              >
+                <rect x="2" y="2" width="20" height="20" rx="4" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+            </a>
+          )}
+        </div>
+      )
+    }
+  </div>
+</article>

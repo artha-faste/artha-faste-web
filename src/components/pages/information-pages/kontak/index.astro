@@ -1,0 +1,233 @@
+---
+import { buildWhatsAppUrl } from '../../../../lib/format';
+
+const { settings = {} } = Astro.props;
+
+const hasWhatsapp = Boolean(settings?.whatsapp_number);
+const whatsappHref = hasWhatsapp
+  ? buildWhatsAppUrl(
+      settings.whatsapp_number,
+      'Halo tim Artha Faste, saya ingin menghubungi sekretariat terkait informasi tim.'
+    )
+  : null;
+const whatsappLabel = settings?.whatsapp_label || 'Humas & Kemitraan';
+const email = settings?.email || null;
+const workshopAddress = settings?.workshop_address || null;
+const oprecOpen = Boolean(settings?.oprec_open);
+
+const socialLinks = [
+  { key: 'instagram', label: 'Instagram', url: settings?.instagram_url },
+  { key: 'linkedin', label: 'LinkedIn', url: settings?.linkedin_url },
+  { key: 'youtube', label: 'YouTube', url: settings?.youtube_url },
+  { key: 'github', label: 'GitHub', url: settings?.github_url },
+].filter((item) => Boolean(item.url));
+---
+
+<section
+  class="bg-artha-obsidian"
+  aria-labelledby="kontak-heading"
+>
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+    <!-- Header Technical Dossier -->
+    <header class="border-b border-artha-steel pb-8">
+      <div class="flex items-center gap-3">
+        <span class="h-px w-8 bg-artha-steel" aria-hidden="true"></span>
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-artha-gold">
+          KONTAK & SEKRETARIAT // ARTHA FASTE
+        </p>
+      </div>
+
+      <div class="mt-3 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <h1
+          id="kontak-heading"
+          class="font-display text-4xl font-bold uppercase leading-[1.02] tracking-tight text-artha-text sm:text-5xl"
+        >
+          Hubungi Tim Kami
+        </h1>
+        <p class="max-w-xl text-sm leading-relaxed text-artha-secondary sm:text-base">
+          Kanal komunikasi resmi untuk keperluan riset, sponsorship, kunjungan workshop, dan informasi keanggotaan.
+        </p>
+      </div>
+    </header>
+
+    <!-- Layout Split Asimetris -->
+    <div class="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+      <!-- Kolom Utama: Kanal Komunikasi Langsung -->
+      <div class="space-y-6 lg:col-span-7">
+        <div class="border border-artha-steel bg-artha-carbon p-6 sm:p-8">
+          <p class="font-mono text-xs uppercase tracking-[0.16em] text-artha-gold">
+            01 // Komunikasi Langsung
+          </p>
+          <h2 class="mt-2 font-display text-2xl font-bold uppercase tracking-tight text-artha-text">
+            WhatsApp & Email Resmi
+          </h2>
+
+          <div class="mt-6 space-y-5 divide-y divide-artha-steel">
+            <!-- WhatsApp -->
+            <div class="pt-1">
+              <p class="font-mono text-xs uppercase tracking-wider text-artha-muted">
+                WhatsApp ({whatsappLabel})
+              </p>
+              {
+                whatsappHref ? (
+                  <div class="mt-3">
+                    <a
+                      href={whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex min-h-11 items-center gap-2 rounded-sm bg-artha-gold px-5 py-2.5 text-sm font-semibold text-artha-obsidian transition-colors duration-150 hover:bg-artha-gold-highlight"
+                    >
+                      <span>Kirim Pesan WhatsApp</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                ) : (
+                  <p class="mt-2 text-sm text-artha-secondary">
+                    Nomor WhatsApp belum dikonfigurasi di CMS.
+                  </p>
+                )
+              }
+            </div>
+
+            <!-- Email -->
+            <div class="pt-5">
+              <div class="flex items-center justify-between gap-2">
+                <p class="font-mono text-xs uppercase tracking-wider text-artha-muted">
+                  Email Sekretariat
+                </p>
+                <span
+                  class="sr-only"
+                  aria-live="polite"
+                  data-copy-email-status
+                />
+              </div>
+
+              {
+                email ? (
+                  <div class="mt-3 flex flex-wrap items-center gap-3">
+                    <a
+                      href={`mailto:${email}`}
+                      class="inline-flex min-h-11 items-center rounded-sm border border-artha-steel bg-artha-obsidian px-4 py-2 font-mono text-xs text-artha-text transition-colors duration-150 hover:border-artha-bronze hover:text-artha-gold-highlight sm:text-sm"
+                    >
+                      {email}
+                    </a>
+
+                    <button
+                      type="button"
+                      class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-sm border border-artha-steel bg-artha-obsidian px-3.5 py-2 font-mono text-xs text-artha-secondary transition-colors duration-150 hover:border-artha-gold hover:text-artha-gold-highlight data-[copied=true]:border-artha-gold data-[copied=true]:bg-artha-gold data-[copied=true]:text-artha-obsidian"
+                      data-copy-email={email}
+                      data-default-label="Salin Email"
+                    >
+                      <svg
+                        class="h-3.5 w-3.5 shrink-0"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        aria-hidden="true"
+                      >
+                        <rect x="5" y="5" width="8" height="8" rx="1" />
+                        <path d="M3 11V3h8" />
+                      </svg>
+                      <span data-copy-email-label>Salin Email</span>
+                    </button>
+                  </div>
+                ) : (
+                  <p class="mt-2 text-sm text-artha-secondary">
+                    Alamat email resmi belum dikonfigurasi di CMS.
+                  </p>
+                )
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kolom Kedua: Alamat Workshop, Sosial Media, & Tautan Cepat -->
+      <div class="space-y-6 lg:col-span-5">
+        <!-- Alamat Workshop -->
+        <div class="border border-artha-steel bg-artha-carbon p-6">
+          <p class="font-mono text-xs uppercase tracking-[0.16em] text-artha-muted">
+            02 // Lokasi Workshop
+          </p>
+          <h2 class="mt-2 font-display text-2xl font-bold uppercase tracking-tight text-artha-text">
+            Sekretariat & Workshop
+          </h2>
+          {
+            workshopAddress ? (
+              <p class="mt-3 whitespace-pre-line text-sm leading-relaxed text-artha-secondary">
+                {workshopAddress}
+              </p>
+            ) : (
+              <p class="mt-3 text-sm text-artha-muted">
+                Alamat workshop belum ditambahkan di CMS.
+              </p>
+            )
+          }
+        </div>
+
+        <!-- Media Sosial Resmi (kondisional) -->
+        {
+          socialLinks.length > 0 && (
+            <div class="border border-artha-steel bg-artha-carbon p-6">
+              <p class="font-mono text-xs uppercase tracking-[0.16em] text-artha-muted">
+                03 // Kanal Publik
+              </p>
+              <h2 class="mt-2 font-display text-xl font-bold uppercase tracking-tight text-artha-text">
+                Media Sosial Resmi
+              </h2>
+
+              <ul class="mt-4 flex flex-wrap gap-2.5">
+                {socialLinks.map((social) => (
+                  <li>
+                    <a
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-artha-steel bg-artha-obsidian px-3.5 py-2 font-mono text-xs text-artha-secondary transition-colors duration-150 hover:border-artha-gold hover:text-artha-gold-highlight"
+                    >
+                      <span>{social.label}</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+
+        <!-- Tautan Silang Cepat -->
+        <div class="border border-artha-steel bg-artha-carbon p-6">
+          <p class="font-mono text-xs uppercase tracking-wider text-artha-muted">
+            Akses Cepat
+          </p>
+          <div class="mt-3 flex flex-wrap gap-3">
+            <a
+              href="/sponsor"
+              class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-artha-steel bg-artha-obsidian px-4 py-2 text-sm font-medium text-artha-text transition-colors duration-150 hover:border-artha-bronze hover:bg-artha-gunmetal"
+            >
+              <span>Sponsor & Kemitraan</span>
+              <span aria-hidden="true">→</span>
+            </a>
+
+            {
+              oprecOpen && (
+                <a
+                  href="/oprec"
+                  class="inline-flex min-h-11 items-center gap-2 rounded-sm bg-artha-gold px-4 py-2 text-sm font-semibold text-artha-obsidian transition-colors duration-150 hover:bg-artha-gold-highlight"
+                >
+                  <span>Open Recruitment</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              )
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../../../../scripts/copy-email.js';
+</script>

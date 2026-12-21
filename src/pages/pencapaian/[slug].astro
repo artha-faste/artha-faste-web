@@ -1,0 +1,37 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AchievementDetailPage from '../../components/pages/information-pages/pencapaian/detail.astro';
+import { getAchievements, getSiteSettings } from '../../lib/directus';
+
+export async function getStaticPaths() {
+  const [achievements, settings] = await Promise.all([
+    getAchievements(),
+    getSiteSettings(),
+  ]);
+
+  if (!Array.isArray(achievements) || achievements.length === 0) {
+    return [];
+  }
+
+  return achievements
+    .filter((item) => Boolean(item?.slug))
+    .map((achievement) => ({
+      params: { slug: achievement.slug },
+      props: {
+        achievement,
+        settings: settings ?? {},
+      },
+    }));
+}
+
+const { achievement, settings } = Astro.props;
+---
+
+<Layout
+  title={achievement?.title || 'Detail Pencapaian'}
+  description={achievement?.summary}
+  ogImageId={achievement?.cover_image}
+  settings={settings}
+>
+  <AchievementDetailPage achievement={achievement} />
+</Layout>

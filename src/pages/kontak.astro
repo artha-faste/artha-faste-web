@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import KontakPage from '../components/pages/information-pages/kontak/index.astro';
+import { getSiteSettings } from '../lib/directus';
+
+const settings = await getSiteSettings();
+---
+
+<Layout
+  title="Kontak & Sekretariat"
+  description="Kanal komunikasi resmi, alamat workshop, dan media sosial tim riset kapal Artha Faste."
+  settings={settings}
+>
+  <KontakPage settings={settings} />
+</Layout>

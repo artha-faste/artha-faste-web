@@ -1,0 +1,57 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import VesselDetailPage from '../../components/pages/information-pages/riset-purwarupa/detail.astro';
+import {
+  getAchievements,
+  getSiteSettings,
+  getVessels,
+} from '../../lib/directus';
+
+export async function getStaticPaths() {
+  const [vessels, settings, achievements] = await Promise.all([
+    getVessels(),
+    getSiteSettings(),
+    getAchievements(),
+  ]);
+
+  if (!Array.isArray(vessels) || vessels.length === 0) {
+    return [];
+  }
+
+  const safeAchievements = Array.isArray(achievements) ? achievements : [];
+
+  return vessels
+    .filter((vessel) => Boolean(vessel?.slug))
+    .map((vessel) => {
+      const relatedAchievements = safeAchievements.filter(
+        (item) =>
+          (item?.vessel?.id ?? item?.vessel) === vessel?.id ||
+          (vessel?.slug && item?.vessel?.slug === vessel.slug)
+      );
+
+      return {
+        params: { slug: vessel.slug },
+        props: {
+          vessel,
+          settings: settings ?? {},
+          relatedAchievements,
+        },
+      };
+    });
+}
+
+const { vessel, settings, relatedAchievements } = Astro.props;
+---
+
+<Layout
+  title={vessel?.name || 'Detail Purwarupa'}
+  description={vessel?.summary}
+  ogImageId={vessel?.cover_image}
+  settings={settings}
+>
+  <VesselDetailPage
+    vessel={vessel}
+    settings={settings}
+    relatedAchievements={relatedAchievements}
+  />
+</Layout>

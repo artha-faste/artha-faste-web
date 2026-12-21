@@ -1,0 +1,27 @@
+---
+import HeroSection from './hero-section.astro';
+import ProfileShort from './profile-short.astro';
+import DepartmentAccordion from './department-accordion.astro';
+import UpcomingEvents from './upcoming-events.astro';
+import LatestAnnouncements from './latest-announcements.astro';
+import ActivityRecaps from './activity-recaps.astro';
+import PartnerStrip from './partner-strip.astro';
+
+const {
+  settings = {},
+  featuredVessel = null,
+  departments = [],
+  members = [],
+  posts = [],
+  achievements = [],
+  partners = [],
+} = Astro.props;
+---
+
+<HeroSection settings={settings} />
+<ProfileShort settings={settings} vessel={featuredVessel} />
+<DepartmentAccordion departments={departments} members={members} />
+<UpcomingEvents posts={posts} milestones={featuredVessel?.milestones ?? []} />
+<LatestAnnouncements posts={posts} />
+<ActivityRecaps posts={posts} achievements={achievements} />
+<PartnerStrip partners={partners} />

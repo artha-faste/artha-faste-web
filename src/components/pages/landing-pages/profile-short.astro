@@ -1,0 +1,176 @@
+---
+import { getAssetUrl } from '../../../lib/directus';
+import { calcOverallProgress, getVesselStatusMeta } from '../../../lib/format';
+
+const { settings = {}, vessel = null } = Astro.props;
+
+const coverUrl = vessel?.cover_image
+  ? getAssetUrl(vessel.cover_image, {
+      width: 960,
+      height: 540,
+      fit: 'cover',
+      format: 'webp',
+      quality: 85,
+    })
+  : '';
+const statusMeta = getVesselStatusMeta(vessel?.development_status);
+const progress = calcOverallProgress(vessel?.milestones);
+const aboutShort =
+  settings?.about_short ||
+  'Tim riset kapal FASTE UIN Suska Riau yang berfokus pada perancangan lambung, sistem propulsi, dan navigasi otonom.';
+const hashtags = settings?.hashtags || '';
+---
+
+<section
+  id="profil-singkat"
+  class="border-b border-artha-steel bg-artha-obsidian"
+  aria-labelledby="profile-short-heading"
+>
+  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+    <!-- Heading Tengah -->
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="font-mono text-xs uppercase tracking-[0.18em] text-artha-gold">
+        01 // Identitas & Purwarupa
+      </p>
+      <h2
+        id="profile-short-heading"
+        class="mt-2 font-display text-3xl font-bold uppercase tracking-tight text-artha-text sm:text-4xl"
+      >
+        Profil Singkat.
+      </h2>
+      <p class="mt-2 text-sm text-artha-secondary sm:text-base">
+        Mengenal tim riset kapal Artha Faste dan perkembangan unit purwarupa aktif.
+      </p>
+    </div>
+
+    <!-- Split 2 Kolom -->
+    <div class="mt-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+      <!-- Kiri: Kartu Visual Purwarupa Gen-1 -->
+      <div class="lg:col-span-6">
+        {
+          vessel ? (
+            <article class="border border-artha-steel bg-artha-carbon">
+              <a
+                href={`/riset-purwarupa/${vessel?.slug}`}
+                class="block aspect-video w-full overflow-hidden border-b border-artha-steel bg-artha-obsidian"
+              >
+                {coverUrl ? (
+                  <img
+                    src={coverUrl}
+                    alt={`Purwarupa ${vessel?.name || 'Artha Faste'}`}
+                    class="h-full w-full object-cover"
+                    width="960"
+                    height="540"
+                    loading="lazy"
+                  />
+                ) : (
+                  <div class="flex h-full w-full flex-col justify-between bg-[linear-gradient(to_right,#2a2f3722_1px,transparent_1px),linear-gradient(to_bottom,#2a2f3722_1px,transparent_1px)] bg-[size:20px_20px] p-5">
+                    <div class="flex items-center justify-between font-mono text-xs text-artha-muted">
+                      <span>{vessel?.code || 'AF-G1'}</span>
+                      <span>{vessel?.generation || 'Gen-1'}</span>
+                    </div>
+                    <p class="my-auto font-display text-2xl uppercase text-artha-text">
+                      {vessel?.name || 'Artha Gen-1'}
+                    </p>
+                    <span class="font-mono text-[11px] text-artha-muted">
+                      16:9 RENDER / PHOTO PLACEHOLDER
+                    </span>
+                  </div>
+                )}
+              </a>
+
+              <div class="p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    {vessel?.code && (
+                      <span class="rounded-sm border border-artha-steel bg-artha-obsidian px-2 py-0.5 font-mono text-xs text-artha-text">
+                        {vessel.code}
+                      </span>
+                    )}
+                    <span
+                      class={`rounded-sm border px-2.5 py-0.5 font-mono text-xs ${statusMeta.badgeClass}`}
+                    >
+                      {statusMeta.label}
+                    </span>
+                  </div>
+
+                  <span class="font-mono text-xs font-semibold tabular-nums text-artha-gold-highlight">
+                    {progress}%
+                  </span>
+                </div>
+
+                <h3 class="mt-3 font-display text-2xl font-bold uppercase tracking-tight text-artha-text">
+                  {vessel?.name || 'Purwarupa'}
+                </h3>
+
+                <div
+                  class="mt-3 h-1.5 w-full overflow-hidden rounded-sm border border-artha-steel bg-artha-obsidian"
+                  role="progressbar"
+                  aria-valuenow={progress}
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-label={`Progres ${vessel?.name || 'purwarupa'}`}
+                >
+                  <div
+                    class="h-full bg-artha-gold"
+                    style={`width: ${progress}%`}
+                  />
+                </div>
+
+                <div class="mt-4">
+                  <a
+                    href={`/riset-purwarupa/${vessel?.slug}`}
+                    class="inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-wider text-artha-gold transition-colors duration-150 hover:text-artha-gold-highlight"
+                  >
+                    <span>Lihat Detail Purwarupa</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          ) : (
+            <div class="border border-artha-steel bg-artha-carbon p-6">
+              <p class="font-mono text-xs uppercase text-artha-muted">
+                EMPTY STATE // VESSEL
+              </p>
+              <p class="mt-2 text-sm text-artha-secondary">
+                Belum ada purwarupa unggulan yang dipublikasikan.
+              </p>
+            </div>
+          )
+        }
+      </div>
+
+      <!-- Kanan: Apa itu Artha Faste? -->
+      <div class="lg:col-span-6">
+        <div class="border-l-2 border-artha-gold pl-5 sm:pl-6">
+          <h3 class="font-display text-3xl font-bold uppercase tracking-tight text-artha-text sm:text-4xl">
+            Apa itu Artha Faste?
+          </h3>
+
+          <p class="mt-4 text-base leading-relaxed text-artha-secondary sm:text-lg">
+            {aboutShort}
+          </p>
+
+          {
+            hashtags && (
+              <p class="mt-4 font-mono text-xs tracking-wider text-artha-muted">
+                {hashtags}
+              </p>
+            )
+          }
+
+          <div class="mt-6">
+            <a
+              href="/tentang"
+              class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-artha-steel bg-artha-carbon px-5 py-2.5 text-sm font-medium text-artha-text transition-colors duration-150 hover:border-artha-gold hover:text-artha-gold-highlight"
+            >
+              <span>Selengkapnya Tentang Tim</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

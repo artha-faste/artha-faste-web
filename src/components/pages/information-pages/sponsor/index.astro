@@ -1,0 +1,302 @@
+---
+import { getAssetUrl } from '../../../../lib/directus';
+import { buildWhatsAppUrl, getPartnerTierLabel } from '../../../../lib/format';
+
+const { settings = {}, partners = [] } = Astro.props;
+const safePartners = Array.isArray(partners) ? partners : [];
+
+const tierOrder = ['utama', 'pendukung', 'kampus', 'media_partner'];
+const tierGroups = tierOrder
+  .map((tier) => ({
+    tier,
+    label: getPartnerTierLabel(tier),
+    items: safePartners.filter((p) => p?.tier === tier),
+  }))
+  .filter((group) => group.items.length > 0);
+
+const proposalUrl = settings?.proposal_pdf_url || null;
+const mediaKitUrl = settings?.media_kit_pdf_url || null;
+const hasWhatsapp = Boolean(settings?.whatsapp_number);
+const whatsappHref = hasWhatsapp
+  ? buildWhatsAppUrl(
+      settings.whatsapp_number,
+      'Halo tim Artha Faste, kami tertarik berdiskusi mengenai peluang sponsorship dan kemitraan.'
+    )
+  : null;
+const email = settings?.email || null;
+
+function getTierGridClass(tier) {
+  switch (tier) {
+    case 'utama':
+      return 'grid-cols-1 sm:grid-cols-2';
+    case 'pendukung':
+      return 'grid-cols-2 sm:grid-cols-3';
+    default:
+      return 'grid-cols-2 sm:grid-cols-4';
+  }
+}
+
+function getTierLogoHeightClass(tier) {
+  switch (tier) {
+    case 'utama':
+      return 'h-16 sm:h-20';
+    case 'pendukung':
+      return 'h-12 sm:h-14';
+    default:
+      return 'h-10 sm:h-12';
+  }
+}
+---
+
+<section
+  class="bg-artha-obsidian"
+  aria-labelledby="sponsor-heading"
+>
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+    <!-- Header Technical Dossier -->
+    <header class="border-b border-artha-steel pb-8">
+      <div class="flex items-center gap-3">
+        <span class="h-px w-8 bg-artha-steel" aria-hidden="true"></span>
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-artha-gold">
+          SPONSOR & KEMITRAAN // ARTHA FASTE
+        </p>
+      </div>
+
+      <div class="mt-3 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <h1
+          id="sponsor-heading"
+          class="font-display text-4xl font-bold uppercase leading-[1.02] tracking-tight text-artha-text sm:text-5xl"
+        >
+          Mitra & Dukungan Riset
+        </h1>
+        <p class="max-w-xl text-sm leading-relaxed text-artha-secondary sm:text-base">
+          Kolaborasi industri, dukungan institusi, dan kemitraan strategis yang menopang pengembangan purwarupa kapal otonom Artha Faste.
+        </p>
+      </div>
+    </header>
+
+    <!-- Daftar Mitra per Tier -->
+    <div class="mt-10">
+      {
+        tierGroups.length > 0 ? (
+          <div class="space-y-10">
+            {tierGroups.map((group) => (
+              <section aria-labelledby={`tier-${group.tier}`}>
+                <div class="mb-4 flex items-baseline justify-between border-b border-artha-steel pb-2.5">
+                  <h2
+                    id={`tier-${group.tier}`}
+                    class="font-mono text-xs uppercase tracking-[0.16em] text-artha-gold"
+                  >
+                    {group.label}
+                  </h2>
+                  <span class="font-mono text-xs tabular-nums text-artha-muted">
+                    {group.items.length} MITRA
+                  </span>
+                </div>
+
+                <ul class={`grid gap-4 ${getTierGridClass(group.tier)}`}>
+                  {group.items.map((partner) => {
+                    const logoUrl = partner?.logo
+                      ? getAssetUrl(partner.logo, {
+                          height: 160,
+                          format: 'webp',
+                          quality: 88,
+                        })
+                      : '';
+                    const logoHeightClass = getTierLogoHeightClass(group.tier);
+
+                    return (
+                      <li class="border border-artha-steel bg-artha-carbon">
+                        {partner?.website_url ? (
+                          <a
+                            href={partner.website_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="group flex h-full flex-col justify-between p-4 transition-colors duration-150 hover:bg-artha-gunmetal sm:p-5"
+                            aria-label={`${partner?.name || 'Mitra'} — kunjungi situs`}
+                          >
+                            <div class="flex min-h-24 items-center justify-center rounded-sm border border-artha-steel bg-[#D6D9DF] p-4">
+                              {logoUrl ? (
+                                <img
+                                  src={logoUrl}
+                                  alt={partner?.name || 'Logo mitra'}
+                                  class={`w-auto max-w-full object-contain ${logoHeightClass}`}
+                                  loading="lazy"
+                                />
+                              ) : (
+                                <span class="text-center font-display text-lg font-bold uppercase tracking-wide text-artha-obsidian">
+                                  {partner?.name || 'Mitra'}
+                                </span>
+                              )}
+                            </div>
+
+                            <div class="mt-3 flex items-center justify-between gap-2">
+                              <span class="text-xs font-medium text-artha-secondary group-hover:text-artha-text">
+                                {partner?.name || 'Mitra'}
+                              </span>
+                              <span
+                                class="font-mono text-xs text-artha-muted group-hover:text-artha-gold-highlight"
+                                aria-hidden="true"
+                              >
+                                ↗
+                              </span>
+                            </div>
+                          </a>
+                        ) : (
+                          <div class="flex h-full flex-col justify-between p-4 sm:p-5">
+                            <div class="flex min-h-24 items-center justify-center rounded-sm border border-artha-steel bg-[#D6D9DF] p-4">
+                              {logoUrl ? (
+                                <img
+                                  src={logoUrl}
+                                  alt={partner?.name || 'Logo mitra'}
+                                  class={`w-auto max-w-full object-contain ${logoHeightClass}`}
+                                  loading="lazy"
+                                />
+                              ) : (
+                                <span class="text-center font-display text-lg font-bold uppercase tracking-wide text-artha-obsidian">
+                                  {partner?.name || 'Mitra'}
+                                </span>
+                              )}
+                            </div>
+
+                            <p class="mt-3 text-xs font-medium text-artha-secondary">
+                              {partner?.name || 'Mitra'}
+                            </p>
+                          </div>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            ))}
+          </div>
+        ) : (
+          <div class="rounded-sm border border-artha-steel bg-artha-carbon p-6 sm:p-8">
+            <p class="font-mono text-xs uppercase tracking-wider text-artha-gold">
+              KEMITRAAN TERBUKA
+            </p>
+            <p class="mt-2 text-base font-medium text-artha-text">
+              Kami membuka peluang kolaborasi riset dan sponsorship untuk pengembangan purwarupa Artha Faste.
+            </p>
+            <p class="mt-1 text-sm text-artha-secondary">
+              Belum ada daftar mitra yang dipublikasikan saat ini. Hubungi tim humas kami melalui kanal di bawah untuk berdiskusi.
+            </p>
+          </div>
+        )
+      }
+    </div>
+
+    <!-- Panel Aksi Kemitraan (Asimetris Split) -->
+    <div class="mt-12 grid grid-cols-1 gap-6 border border-artha-steel bg-artha-carbon p-6 sm:p-8 lg:grid-cols-12 lg:gap-10">
+      <div class="lg:col-span-7">
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-artha-gold">
+          Dokumen & Diskusi Kemitraan
+        </p>
+        <h2 class="mt-2 font-display text-3xl font-bold uppercase tracking-tight text-artha-text">
+          Ajukan Kerja Sama atau Sponsorship
+        </h2>
+        <p class="mt-3 max-w-xl text-sm leading-relaxed text-artha-secondary">
+          Tinjau dokumen resmi tim atau lihat langsung perkembangan purwarupa kapal kami sebelum menjadwalkan diskusi kemitraan.
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          {
+            proposalUrl && (
+              <a
+                href={proposalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-11 items-center gap-2 rounded-sm bg-artha-gold px-5 py-2.5 text-sm font-semibold text-artha-obsidian transition-colors duration-150 hover:bg-artha-gold-highlight"
+              >
+                <span>Proposal Sponsorship</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            )
+          }
+
+          {
+            mediaKitUrl && (
+              <a
+                href={mediaKitUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-artha-steel bg-artha-obsidian px-5 py-2.5 text-sm font-medium text-artha-text transition-colors duration-150 hover:border-artha-bronze hover:bg-artha-gunmetal"
+              >
+                <span>Unduh Media Kit</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            )
+          }
+
+          <a
+            href="/riset-purwarupa"
+            class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-artha-steel bg-artha-obsidian px-5 py-2.5 text-sm font-medium text-artha-secondary transition-colors duration-150 hover:border-artha-bronze hover:text-artha-text"
+          >
+            <span>Lihat Progres Purwarupa</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        {
+          (!proposalUrl || !mediaKitUrl) && (
+            <p class="mt-4 font-mono text-xs text-artha-muted">
+              {!proposalUrl && !mediaKitUrl
+                ? 'Tautan Proposal Sponsorship dan Media Kit dapat diminta langsung melalui WhatsApp atau email resmi di samping.'
+                : !proposalUrl
+                  ? 'Proposal Sponsorship tersedia berdasarkan permintaan melalui kontak resmi tim.'
+                  : 'Media Kit tersedia berdasarkan permintaan melalui kontak resmi tim.'}
+            </p>
+          )
+        }
+      </div>
+
+      <div class="flex flex-col justify-between border-t border-artha-steel pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-wider text-artha-muted">
+            Kontak Kemitraan Langsung
+          </p>
+          <p class="mt-2 text-sm leading-relaxed text-artha-secondary">
+            Terhubung langsung dengan divisi Humas & Sponsorship untuk pengiriman proposal atau penjajakan dukungan teknis.
+          </p>
+        </div>
+
+        <div class="mt-6 flex flex-col gap-3">
+          {
+            whatsappHref && (
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-11 items-center justify-between rounded-sm border border-artha-bronze bg-artha-obsidian px-4 py-2.5 text-sm font-medium text-artha-gold-highlight transition-colors duration-150 hover:border-artha-gold hover:bg-artha-gunmetal"
+              >
+                <span>WhatsApp {settings?.whatsapp_label || 'Humas & Sponsorship'}</span>
+                <span class="font-mono text-xs" aria-hidden="true">↗</span>
+              </a>
+            )
+          }
+
+          {
+            email && (
+              <a
+                href={`mailto:${email}`}
+                class="inline-flex min-h-11 items-center justify-between rounded-sm border border-artha-steel bg-artha-obsidian px-4 py-2.5 font-mono text-xs text-artha-text transition-colors duration-150 hover:border-artha-bronze hover:bg-artha-gunmetal"
+              >
+                <span class="truncate">{email}</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            )
+          }
+
+          {
+            !whatsappHref && !email && (
+              <p class="text-xs text-artha-muted">
+                Kanal kontak langsung belum dikonfigurasi di CMS.
+              </p>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

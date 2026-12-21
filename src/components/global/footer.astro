@@ -1,0 +1,126 @@
+---
+import { buildWhatsAppUrl } from '../../lib/format';
+
+const { settings } = Astro.props;
+const siteName = settings?.site_name || 'Artha Faste';
+const aboutShort =
+  settings?.about_short ||
+  'Tim riset kapal FASTE UIN Suska Riau yang mengembangkan purwarupa kapal autonomus.';
+const address =
+  settings?.workshop_address ||
+  'Workshop FASTE, UIN Suska Riau, Pekanbaru';
+const email = settings?.email?.trim();
+const whatsappUrl = buildWhatsAppUrl(
+  settings?.whatsapp_number,
+  `Halo ${siteName}, saya ingin bertanya terkait informasi / kerja sama.`
+);
+const currentYear = new Date().getFullYear();
+
+const links = [
+  { href: '/tentang', label: 'Profil Tim' },
+  { href: '/riset-purwarupa', label: 'Riset Purwarupa' },
+  { href: '/berita', label: 'Berita' },
+  { href: '/sponsor', label: 'Sponsor' },
+  { href: '/kontak', label: 'Kontak' },
+];
+
+const socialLinks = [
+  { href: settings?.instagram_url, label: 'Instagram' },
+  { href: settings?.linkedin_url, label: 'LinkedIn' },
+  { href: settings?.youtube_url, label: 'YouTube' },
+  { href: settings?.github_url, label: 'GitHub' },
+].filter((item) => Boolean(item.href));
+---
+
+<footer class="border-t border-artha-steel bg-artha-carbon">
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
+    <div class="md:col-span-2 lg:col-span-2">
+      <p class="font-display text-2xl font-semibold uppercase tracking-wide text-artha-text">
+        {siteName}
+      </p>
+      <p class="mt-4 max-w-xl text-sm leading-6 text-artha-secondary">
+        {aboutShort}
+      </p>
+      <p class="mt-4 font-mono text-xs uppercase tracking-wider text-artha-muted">
+        FASTE UIN Suska Riau
+      </p>
+    </div>
+
+    <div>
+      <h2 class="font-mono text-xs uppercase tracking-widest text-artha-gold">
+        Navigasi
+      </h2>
+      <nav class="mt-4 flex flex-col" aria-label="Navigasi footer">
+        {
+          links.map((link) => (
+            <a
+              class="flex min-h-11 items-center text-sm text-artha-secondary hover:text-artha-text"
+              href={link.href}
+            >
+              {link.label}
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+
+    <div>
+      <h2 class="font-mono text-xs uppercase tracking-widest text-artha-gold">
+        Kontak
+      </h2>
+      <address class="mt-4 not-italic text-sm leading-6 text-artha-secondary">
+        {address}
+      </address>
+
+      {
+        email && (
+          <a
+            class="mt-4 flex min-h-11 items-center text-sm text-artha-secondary hover:text-artha-text"
+            href={`mailto:${email}`}
+          >
+            {email}
+          </a>
+        )
+      }
+
+      {
+        whatsappUrl !== '#' && (
+          <a
+            class="mt-4 inline-flex min-h-11 items-center rounded-md bg-artha-gold px-4 text-sm font-semibold text-artha-obsidian hover:bg-artha-gold-highlight"
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            WhatsApp
+          </a>
+        )
+      }
+
+      {
+        socialLinks.length > 0 && (
+          <div class="mt-5 flex flex-wrap gap-x-4">
+            {
+              socialLinks.map((item) => (
+                <a
+                  class="flex min-h-11 items-center text-sm text-artha-secondary hover:text-artha-text"
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {item.label}
+                </a>
+              ))
+            }
+          </div>
+        )
+      }
+    </div>
+  </div>
+
+  <div class="border-t border-artha-steel">
+    <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-artha-muted sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+      <p>© {currentYear} {siteName}. Semua hak dilindungi.</p>
+      <p>FASTE UIN Suska Riau</p>
+    </div>
+  </div>
+</footer>

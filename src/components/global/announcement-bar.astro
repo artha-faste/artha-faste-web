@@ -1,0 +1,28 @@
+---
+const { settings } = Astro.props;
+const enabled = settings?.announcement_enabled === true;
+const text = settings?.announcement_text?.trim();
+const url = settings?.announcement_url?.trim();
+---
+
+{
+  enabled && text && (
+    <aside
+      class="border-b border-artha-bronze/40 bg-artha-gold px-4 py-2 text-center text-sm font-medium text-artha-obsidian"
+      aria-label="Pengumuman"
+    >
+      {
+        url ? (
+          <a
+            class="inline-flex min-h-11 items-center justify-center underline decoration-artha-obsidian/50 underline-offset-4 hover:text-artha-obsidian"
+            href={url}
+          >
+            {text}
+          </a>
+        ) : (
+          <span class="inline-flex min-h-11 items-center justify-center">{text}</span>
+        )
+      }
+    </aside>
+  )
+}

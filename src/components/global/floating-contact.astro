@@ -1,0 +1,168 @@
+---
+import { buildWhatsAppUrl } from '../../lib/format';
+
+const { settings = {} } = Astro.props;
+
+const whatsappHref = settings?.whatsapp_number
+  ? buildWhatsAppUrl(
+      settings.whatsapp_number,
+      'Halo tim Artha Faste, saya ingin menghubungi tim terkait informasi riset / kemitraan.'
+    )
+  : null;
+const email = settings?.email || null;
+const instagramUrl = settings?.instagram_url || null;
+const linkedinUrl = settings?.linkedin_url || null;
+const mapsUrl = settings?.maps_url || null;
+
+const hasItems = Boolean(
+  whatsappHref || email || instagramUrl || linkedinUrl || mapsUrl
+);
+---
+
+{
+  hasItems && (
+    <div class="fixed bottom-4 right-4 z-40 sm:bottom-6 sm:right-6" data-floating-contact>
+      <div
+        id="floating-contact-panel"
+        class="mb-3 w-72 border border-artha-steel bg-artha-carbon p-4 shadow-2xl"
+        data-floating-panel
+        hidden
+        role="dialog"
+        aria-label="Kanal Kontak Artha Faste"
+      >
+        <div class="flex items-center justify-between border-b border-artha-steel pb-2.5">
+          <p class="font-mono text-xs uppercase tracking-wider text-artha-gold">
+            Temukan Kami
+          </p>
+          <button
+            type="button"
+            class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-sm text-artha-secondary hover:bg-artha-gunmetal hover:text-artha-text"
+            data-floating-close
+            aria-label="Tutup panel kontak"
+          >
+            ✕
+          </button>
+        </div>
+
+        <ul class="mt-3 space-y-1.5 text-sm">
+          {whatsappHref && (
+            <li>
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex min-h-10 items-center justify-between rounded-sm px-2.5 py-2 text-artha-text transition-colors hover:bg-artha-gunmetal hover:text-artha-gold-highlight"
+              >
+                <span>WhatsApp {settings?.whatsapp_label || 'Humas'}</span>
+                <span class="font-mono text-xs text-artha-muted" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          )}
+          {email && (
+            <li>
+              <a
+                href={`mailto:${email}`}
+                class="flex min-h-10 items-center justify-between gap-2 rounded-sm px-2.5 py-2 text-artha-secondary transition-colors hover:bg-artha-gunmetal hover:text-artha-text"
+              >
+                <span class="truncate font-mono text-xs">{email}</span>
+                <span class="font-mono text-xs text-artha-muted" aria-hidden="true">→</span>
+              </a>
+            </li>
+          )}
+          {instagramUrl && (
+            <li>
+              <a
+                href={instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex min-h-10 items-center justify-between rounded-sm px-2.5 py-2 text-artha-secondary transition-colors hover:bg-artha-gunmetal hover:text-artha-text"
+              >
+                <span>Instagram</span>
+                <span class="font-mono text-xs text-artha-muted" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          )}
+          {linkedinUrl && (
+            <li>
+              <a
+                href={linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex min-h-10 items-center justify-between rounded-sm px-2.5 py-2 text-artha-secondary transition-colors hover:bg-artha-gunmetal hover:text-artha-text"
+              >
+                <span>LinkedIn</span>
+                <span class="font-mono text-xs text-artha-muted" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          )}
+          {mapsUrl && (
+            <li>
+              <a
+                href={mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex min-h-10 items-center justify-between rounded-sm px-2.5 py-2 text-artha-secondary transition-colors hover:bg-artha-gunmetal hover:text-artha-text"
+              >
+                <span>Lokasi Workshop (Maps)</span>
+                <span class="font-mono text-xs text-artha-muted" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          )}
+        </ul>
+      </div>
+
+      <div class="flex justify-end">
+        <button
+          type="button"
+          class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-artha-bronze bg-artha-gold px-4 py-2.5 text-sm font-semibold text-artha-obsidian shadow-lg transition-colors duration-150 hover:bg-artha-gold-highlight"
+          data-floating-toggle
+          aria-expanded="false"
+          aria-controls="floating-contact-panel"
+        >
+          <svg
+            class="h-4 w-4 shrink-0"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+          <span>Temukan Kami</span>
+        </button>
+      </div>
+    </div>
+  )
+}
+
+<script>
+  const root = document.querySelector('[data-floating-contact]');
+  if (root) {
+    const toggle = root.querySelector('[data-floating-toggle]');
+    const panel = root.querySelector('[data-floating-panel]');
+    const closeBtn = root.querySelector('[data-floating-close]');
+
+    const setOpen = (open) => {
+      if (!panel || !toggle) return;
+      panel.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+
+    toggle?.addEventListener('click', () => {
+      setOpen(Boolean(panel?.hidden));
+    });
+
+    closeBtn?.addEventListener('click', () => {
+      setOpen(false);
+      toggle?.focus();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && panel && !panel.hidden) {
+        setOpen(false);
+        toggle?.focus();
+      }
+    });
+  }
+</script>

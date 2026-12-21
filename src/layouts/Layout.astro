@@ -1,23 +1,80 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+---
+import AnnouncementBar from '../components/global/announcement-bar.astro';
+import FloatingContact from '../components/global/floating-contact.astro';
+import Footer from '../components/global/footer.astro';
+import Navbar from '../components/global/navbar.astro';
+import { getAssetUrl, getSiteSettings } from '../lib/directus';
+import '../style/global.css';
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+const {
+  title,
+  description,
+  ogImageId,
+  settings: providedSettings,
+} = Astro.props;
+const settings = providedSettings ?? (await getSiteSettings()) ?? {};
+const siteName = settings?.site_name || 'Artha Faste';
+const siteUrl = (import.meta.env.PUBLIC_SITE_URL || '').replace(/\/$/, '');
+const canonicalUrl = siteUrl ? `${siteUrl}${Astro.url.pathname}` : Astro.url.href;
+const metaDesc =
+  description ||
+  settings?.about_short ||
+  'Tim riset kapal FASTE UIN Suska Riau.';
+const pageTitle = title || siteName;
+const fullTitle = pageTitle === siteName ? siteName : `${pageTitle} | ${siteName}`;
+const ogImageUrl =
+  getAssetUrl(ogImageId || settings?.hero_image, {
+  width: 1200,
+  height: 630,
+  fit: 'cover',
+  format: 'webp',
+  quality: 85,
+  }) || '/favicon.svg';
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={metaDesc} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <title>{fullTitle}</title>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={metaDesc} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content="id_ID" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={metaDesc} />
+    <meta name="twitter:image" content={ogImageUrl} />
+  </head>
+  <body class="min-h-screen bg-artha-obsidian font-body text-artha-text">
+    <a
+      class="fixed left-4 top-4 z-[60] -translate-y-24 rounded-md bg-artha-gold px-4 py-3 text-sm font-semibold text-artha-obsidian focus:translate-y-0"
+      href="#main-content"
+    >
+      Lewati ke konten utama
+    </a>
+
+    <AnnouncementBar settings={settings} />
+    <Navbar settings={settings} />
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <Footer settings={settings} />
+    <FloatingContact settings={settings} />
+
+  </body>
+</html>

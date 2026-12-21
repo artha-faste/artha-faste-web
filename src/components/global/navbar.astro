@@ -1,0 +1,155 @@
+---
+import { getAssetUrl } from '../../lib/directus';
+
+const { settings } = Astro.props;
+const logoSrc =
+  getAssetUrl(settings?.logo_primary, { height: 80, format: 'webp' }) ||
+  '/favicon.svg';
+const siteName = settings?.site_name || 'Artha Faste';
+const ctaHref = settings?.oprec_open ? '/oprec' : '/kontak';
+const ctaText = settings?.oprec_open ? 'Gabung' : 'Kontak';
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { href: '/riset-purwarupa', label: 'Riset' },
+  { href: '/berita', label: 'Berita' },
+  { href: '/pencapaian', label: 'Pencapaian' },
+  { href: '/sponsor', label: 'Sponsor' },
+];
+
+const aboutLinks = [
+  { href: '/tentang', label: 'Profil & Makna Logo' },
+  { href: '/departemen', label: 'Departemen' },
+  { href: '/struktur', label: 'Struktur Pengurus' },
+  { href: '/dosen-pembimbing', label: 'Dosen Pembimbing' },
+];
+---
+
+<nav
+  class="site-navbar sticky top-0 z-50 border-b border-transparent"
+  aria-label="Navigasi utama"
+  data-navbar
+  data-scrolled="false"
+>
+  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <a
+      class="flex min-h-11 items-center gap-3 text-artha-text"
+      href="/"
+      aria-label={`${siteName} — Beranda`}
+    >
+      <img
+        class="h-9 w-auto"
+        src={logoSrc}
+        alt={`Logo ${siteName}`}
+        width="36"
+        height="36"
+        loading="eager"
+      />
+      <span class="font-display text-xl font-semibold uppercase tracking-wide">
+        {siteName}
+      </span>
+    </a>
+
+    <div class="hidden items-center gap-1 lg:flex">
+      <details class="group relative" data-desktop-dropdown>
+        <summary
+          class="flex min-h-11 cursor-pointer list-none items-center gap-1 rounded-md px-3 text-sm font-medium text-artha-secondary hover:bg-artha-gunmetal hover:text-artha-text"
+          aria-label="Menu Tentang"
+        >
+          Tentang
+          <span aria-hidden="true" class="text-xs">⌄</span>
+        </summary>
+        <div
+          class="absolute left-0 top-full mt-2 w-64 border border-artha-steel bg-artha-carbon p-2 shadow-2xl"
+        >
+          {
+            aboutLinks.map((link) => (
+              <a
+                class="block rounded-md px-3 py-3 text-sm text-artha-secondary hover:bg-artha-gunmetal hover:text-artha-text"
+                href={link.href}
+                aria-current={currentPath === link.href ? 'page' : undefined}
+              >
+                {link.label}
+              </a>
+            ))
+          }
+        </div>
+      </details>
+
+      {
+        navLinks.map((link) => (
+          <a
+            class="flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-artha-secondary hover:bg-artha-gunmetal hover:text-artha-text"
+            href={link.href}
+            aria-current={currentPath === link.href ? 'page' : undefined}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+
+      <a
+        class="ml-2 inline-flex min-h-11 items-center rounded-md bg-artha-gold px-4 text-sm font-semibold text-artha-obsidian hover:bg-artha-gold-highlight"
+        href={ctaHref}
+      >
+        {ctaText}
+      </a>
+    </div>
+
+    <button
+      class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-artha-steel text-artha-text hover:bg-artha-gunmetal lg:hidden"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-navigation"
+      aria-label="Buka menu navigasi"
+      data-navbar-toggle
+    >
+      <span class="font-mono text-lg" aria-hidden="true">≡</span>
+    </button>
+  </div>
+
+  <div
+    id="mobile-navigation"
+    class="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-artha-steel bg-artha-obsidian px-4 py-4 lg:hidden"
+    data-navbar-menu
+    hidden
+  >
+    <div class="mx-auto flex max-w-7xl flex-col gap-1">
+      <p class="px-3 py-2 font-mono text-xs uppercase tracking-widest text-artha-muted">
+        Tentang
+      </p>
+      {
+        aboutLinks.map((link) => (
+          <a
+            class="flex min-h-11 items-center rounded-md px-3 text-base text-artha-secondary hover:bg-artha-gunmetal hover:text-artha-text"
+            href={link.href}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+
+      {
+        navLinks.map((link) => (
+          <a
+            class="flex min-h-11 items-center rounded-md px-3 text-base text-artha-secondary hover:bg-artha-gunmetal hover:text-artha-text"
+            href={link.href}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+
+      <a
+        class="mt-3 inline-flex min-h-11 items-center justify-center rounded-md bg-artha-gold px-4 text-sm font-semibold text-artha-obsidian hover:bg-artha-gold-highlight"
+        href={ctaHref}
+      >
+        {ctaText}
+      </a>
+    </div>
+  </div>
+</nav>
+
+<script>
+  import '../../scripts/navbar.js';
+</script>
