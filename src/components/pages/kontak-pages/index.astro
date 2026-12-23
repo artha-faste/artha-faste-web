@@ -1,0 +1,18 @@
+---
+import HeaderSection from './header-section.astro';
+import ContactChannels from './contact-channels.astro';
+import WorkshopInfo from './workshop-info.astro';
+
+const { settings = {} } = Astro.props;
+---
+
+<section class="bg-artha-obsidian" aria-labelledby="kontak-heading">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+    <HeaderSection />
+
+    <div class="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+      <ContactChannels settings={settings} />
+      <WorkshopInfo settings={settings} />
+    </div>
+  </div>
+</section>

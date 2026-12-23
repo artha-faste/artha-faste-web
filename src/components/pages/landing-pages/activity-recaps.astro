@@ -1,7 +1,10 @@
 ---
 import { getAssetUrl } from '../../../lib/directus';
+import { getLocaleFromUrl, localizePath, useTranslations } from '../../../i18n/utils';
 
 const { posts = [], achievements = [] } = Astro.props;
+const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale);
 
 const safePosts = Array.isArray(posts) ? posts : [];
 const safeAchievements = Array.isArray(achievements) ? achievements : [];
@@ -15,7 +18,7 @@ const activityPosts = safePosts
     badgeLabel: 'digelar',
     coverImage: p?.cover_image || null,
     docsUrl: p?.docs_url || null,
-    detailUrl: `/berita/${p?.slug}`,
+    detailUrl: localizePath(`/berita/${p?.slug}`, locale),
   }));
 
 const achievementItems = safeAchievements.map((a) => ({
@@ -25,7 +28,7 @@ const achievementItems = safeAchievements.map((a) => ({
   badgeLabel: a?.rank || 'prestasi',
   coverImage: a?.cover_image || null,
   docsUrl: a?.docs_url || null,
-  detailUrl: `/pencapaian/${a?.slug}`,
+  detailUrl: localizePath(`/pencapaian/${a?.slug}`, locale),
 }));
 
 const recapItems = [...activityPosts, ...achievementItems].slice(0, 3);
