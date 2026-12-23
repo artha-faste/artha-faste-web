@@ -1,0 +1,16 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContributorPage from '../components/pages/contributor-pages/index.astro';
+import { contributors } from '../lib/contributors';
+import { getSiteSettings } from '../lib/directus';
+
+const settings = await getSiteSettings();
+---
+
+<Layout
+  title="Kontributor Web"
+  description="Tim pengembang dan kontributor di balik website resmi Artha Faste."
+  settings={settings}
+>
+  <ContributorPage contributors={contributors} />
+</Layout>

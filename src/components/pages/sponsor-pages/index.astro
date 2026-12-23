@@ -1,0 +1,15 @@
+---
+import HeaderSection from './header-section.astro';
+import PartnerTiers from './partner-tiers.astro';
+import PartnershipCta from './partnership-cta.astro';
+
+const { settings = {}, partners = [] } = Astro.props;
+---
+
+<section class="bg-artha-obsidian" aria-labelledby="sponsor-heading">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+    <HeaderSection />
+    <PartnerTiers partners={partners} />
+    <PartnershipCta settings={settings} />
+  </div>
+</section>

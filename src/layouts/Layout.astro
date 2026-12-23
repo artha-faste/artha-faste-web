@@ -3,6 +3,7 @@ import AnnouncementBar from '../components/global/announcement-bar.astro';
 import FloatingContact from '../components/global/floating-contact.astro';
 import Footer from '../components/global/footer.astro';
 import Navbar from '../components/global/navbar.astro';
+import { getLocaleFromUrl, localizePath, useTranslations } from '../i18n/utils';
 import { getAssetUrl, getSiteSettings } from '../lib/directus';
 import '../style/global.css';
 
@@ -12,10 +13,18 @@ const {
   ogImageId,
   settings: providedSettings,
 } = Astro.props;
+const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale);
 const settings = providedSettings ?? (await getSiteSettings()) ?? {};
 const siteName = settings?.site_name || 'Artha Faste';
 const siteUrl = (import.meta.env.PUBLIC_SITE_URL || '').replace(/\/$/, '');
 const canonicalUrl = siteUrl ? `${siteUrl}${Astro.url.pathname}` : Astro.url.href;
+const altIdUrl = siteUrl
+  ? `${siteUrl}${localizePath(Astro.url.pathname, 'id')}`
+  : localizePath(Astro.url.pathname, 'id');
+const altEnUrl = siteUrl
+  ? `${siteUrl}${localizePath(Astro.url.pathname, 'en')}`
+  : localizePath(Astro.url.pathname, 'en');
 const metaDesc =
   description ||
   settings?.about_short ||
@@ -33,7 +42,7 @@ const ogImageUrl =
 ---
 
 <!doctype html>
-<html lang="id">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
@@ -41,6 +50,8 @@ const ogImageUrl =
     <meta name="description" content={metaDesc} />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="id" href={altIdUrl} />
+    <link rel="alternate" hreflang="en" href={altEnUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
 
@@ -51,7 +62,7 @@ const ogImageUrl =
     <meta property="og:description" content={metaDesc} />
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:locale" content="id_ID" />
+    <meta property="og:locale" content={locale === 'en' ? 'en_US' : 'id_ID'} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
@@ -63,7 +74,7 @@ const ogImageUrl =
       class="fixed left-4 top-4 z-[60] -translate-y-24 rounded-md bg-artha-gold px-4 py-3 text-sm font-semibold text-artha-obsidian focus:translate-y-0"
       href="#main-content"
     >
-      Lewati ke konten utama
+      {t('nav.skipToContent')}
     </a>
 
     <AnnouncementBar settings={settings} />
@@ -76,5 +87,8 @@ const ogImageUrl =
     <Footer settings={settings} />
     <FloatingContact settings={settings} />
 
+    <script>
+      import '../scripts/reveal.js';
+    </script>
   </body>
 </html>
