@@ -1,0 +1,43 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import LandingPage from '../../components/pages/landing-pages/index.astro';
+import {
+  getAchievements,
+  getDepartments,
+  getFeaturedVessel,
+  getMembers,
+  getPartners,
+  getPosts,
+  getSiteSettings,
+} from '../../lib/directus';
+
+const [
+  settings,
+  featuredVessel,
+  departments,
+  members,
+  posts,
+  achievements,
+  partners,
+] = await Promise.all([
+  getSiteSettings(),
+  getFeaturedVessel(),
+  getDepartments(),
+  getMembers(true),
+  getPosts(),
+  getAchievements(3),
+  getPartners(),
+]);
+---
+
+<Layout settings={settings}>
+  <LandingPage
+    settings={settings}
+    featuredVessel={featuredVessel}
+    departments={departments}
+    members={members}
+    posts={posts}
+    achievements={achievements}
+    partners={partners}
+  />
+</Layout>

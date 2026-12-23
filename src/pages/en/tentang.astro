@@ -1,0 +1,18 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import TentangPage from '../../components/pages/tentang-pages/index.astro';
+import { getLogoMeanings, getSiteSettings } from '../../lib/directus';
+
+const [settings, logoMeanings] = await Promise.all([
+  getSiteSettings(),
+  getLogoMeanings(),
+]);
+---
+
+<Layout
+  title="About & Logo Meaning"
+  description={settings?.about_short}
+  settings={settings}
+>
+  <TentangPage settings={settings} logoMeanings={logoMeanings} />
+</Layout>
