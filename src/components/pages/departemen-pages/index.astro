@@ -1,0 +1,41 @@
+---
+import HeaderSection from './header-section.astro';
+import CoreDepartments from './core-departments.astro';
+import TechDepartments from './tech-departments.astro';
+import NonTechDepartments from './non-tech-departments.astro';
+import RelatedLinks from './related-links.astro';
+
+const { settings = {}, departments = [] } = Astro.props;
+const safeDepartments = Array.isArray(departments) ? departments : [];
+const oprecOpen = Boolean(settings?.oprec_open);
+---
+
+<section class="bg-artha-obsidian" aria-labelledby="departments-heading">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+    <HeaderSection />
+
+    {
+      safeDepartments.length > 0 ? (
+        <div class="divide-y divide-artha-steel">
+          <CoreDepartments departments={safeDepartments} />
+          <TechDepartments departments={safeDepartments} />
+          <NonTechDepartments departments={safeDepartments} />
+        </div>
+      ) : (
+        <div class="my-10 rounded-sm border border-artha-steel bg-artha-carbon p-6 sm:p-8">
+          <p class="font-mono text-xs uppercase tracking-wider text-artha-muted">
+            EMPTY STATE // DEPARTMENTS
+          </p>
+          <p class="mt-2 text-base font-medium text-artha-text">
+            Belum ada data departemen yang dipublikasikan.
+          </p>
+          <p class="mt-1 text-sm text-artha-secondary">
+            Tambahkan entri pada koleksi <code class="font-mono text-artha-text">departments</code> di Directus.
+          </p>
+        </div>
+      )
+    }
+
+    <RelatedLinks oprecOpen={oprecOpen} />
+  </div>
+</section>

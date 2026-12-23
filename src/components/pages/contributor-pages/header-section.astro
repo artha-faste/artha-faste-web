@@ -1,0 +1,32 @@
+---
+import { getLocaleFromUrl, useTranslations } from '../../../i18n/utils';
+
+const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale);
+---
+
+<header class="animate-fade-up mx-auto max-w-3xl text-center">
+  <div class="inline-flex items-center justify-center rounded-full border border-artha-gold/60 bg-artha-carbon px-4 py-1.5">
+    <span class="font-mono text-xs font-medium uppercase tracking-widest text-artha-gold-highlight">
+      {t('contributor.badge')}
+    </span>
+  </div>
+
+  <h1
+    id="contributor-heading"
+    class="mt-6 font-display text-4xl font-bold leading-[1.08] tracking-tight text-artha-text sm:text-5xl lg:text-6xl"
+  >
+    <span>{t('contributor.titlePrefix')}</span>{' '}
+    <span class="relative inline-block px-1.5">
+      <span
+        class="absolute inset-x-0 bottom-1 h-3 bg-artha-gold/30 sm:h-4"
+        aria-hidden="true"
+      ></span>
+      <span class="relative">{t('contributor.titleHighlight')}</span>
+    </span>
+  </h1>
+
+  <p class="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-artha-secondary sm:text-base">
+    {t('contributor.desc')}
+  </p>
+</header>

@@ -1,0 +1,102 @@
+---
+import { getAssetUrl } from '../../../lib/directus';
+
+const { departments = [] } = Astro.props;
+const nonTechDepartments = (
+  Array.isArray(departments) ? departments : []
+).filter((d) => d?.type === 'non_teknis');
+---
+
+<section class="py-10 sm:py-12" aria-labelledby="dept-nonteknis-heading">
+  <div class="mb-6 flex flex-wrap items-baseline justify-between gap-2">
+    <div>
+      <p class="font-mono text-xs uppercase tracking-[0.16em] text-artha-muted">
+        03 // Media, Sponsorship & Manajemen
+      </p>
+      <h2
+        id="dept-nonteknis-heading"
+        class="mt-1 font-display text-2xl font-bold uppercase tracking-tight text-artha-text sm:text-3xl"
+      >
+        Divisi Non-Teknis
+      </h2>
+    </div>
+    <span class="font-mono text-xs text-artha-secondary">
+      {nonTechDepartments.length} DIVISI
+    </span>
+  </div>
+
+  {nonTechDepartments.length > 0 ? (
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+      {nonTechDepartments.map((dept, index) => {
+        const coverUrl = dept?.cover_image
+          ? getAssetUrl(dept.cover_image, {
+              width: 800,
+              height: 450,
+              fit: 'cover',
+              format: 'webp',
+              quality: 85,
+            })
+          : '';
+
+        return (
+          <article class="flex flex-col border border-artha-steel bg-artha-carbon p-5">
+            {coverUrl && (
+              <div class="mb-4 aspect-video w-full overflow-hidden border border-artha-steel bg-artha-obsidian">
+                <img
+                  src={coverUrl}
+                  alt={`Dokumentasi divisi ${dept?.name || 'non-teknis'}`}
+                  class="h-full w-full object-cover"
+                  width="800"
+                  height="450"
+                  loading="lazy"
+                />
+              </div>
+            )}
+
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-sm border border-artha-steel bg-artha-obsidian px-2 py-0.5 font-mono text-[11px] uppercase text-artha-secondary">
+                NON-TEKNIS
+              </span>
+              <span class="font-mono text-xs tabular-nums text-artha-muted">
+                OPS-{String(index + 1).padStart(2, '0')}
+              </span>
+            </div>
+
+            <h3 class="mt-3 font-display text-xl font-bold uppercase tracking-tight text-artha-text">
+              {dept?.name || 'Divisi Non-Teknis'}
+            </h3>
+
+            <p class="mt-2 text-sm leading-relaxed text-artha-secondary">
+              {dept?.short_description ||
+                'Deskripsi singkat divisi belum tersedia.'}
+            </p>
+
+            {dept?.description && (
+              <details class="group mt-4 border-t border-artha-steel pt-3">
+                <summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 font-mono text-xs uppercase tracking-wider text-artha-secondary hover:text-artha-gold-highlight">
+                  <span>Detail Operasional</span>
+                  <span
+                    aria-hidden="true"
+                    class="transition-transform duration-150 group-open:rotate-90"
+                  >
+                    →
+                  </span>
+                </summary>
+                <div
+                  class="prose mt-3 max-w-prose text-sm"
+                  set:html={dept.description}
+                />
+              </details>
+            )}
+          </article>
+        );
+      })}
+    </div>
+  ) : (
+    <div class="rounded-sm border border-artha-steel bg-artha-carbon p-5">
+      <p class="text-sm text-artha-secondary">
+        Belum ada divisi non-teknis yang dipublikasikan.
+      </p>
+    </div>
+  )}
+</section>
