@@ -1,0 +1,18 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import BeritaListPage from '../../../components/pages/berita-pages/index.astro';
+import { getPosts, getSiteSettings } from '../../../lib/directus';
+
+const [settings, posts] = await Promise.all([
+  getSiteSettings(),
+  getPosts(),
+]);
+---
+
+<Layout
+  title="News & Publications"
+  description="Research notes, activity logs, and official announcements from Artha Faste."
+  settings={settings}
+>
+  <BeritaListPage posts={posts} />
+</Layout>

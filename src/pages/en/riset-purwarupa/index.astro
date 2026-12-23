@@ -1,0 +1,18 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import VesselsListPage from '../../../components/pages/riset-purwarupa-pages/index.astro';
+import { getSiteSettings, getVessels } from '../../../lib/directus';
+
+const [settings, vessels] = await Promise.all([
+  getSiteSettings(),
+  getVessels(),
+]);
+---
+
+<Layout
+  title="Research & Prototypes"
+  description="Technical specifications, development status, and milestone progress of Artha Faste vessel prototypes."
+  settings={settings}
+>
+  <VesselsListPage vessels={vessels} />
+</Layout>

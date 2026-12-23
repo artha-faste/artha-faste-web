@@ -1,0 +1,49 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import BeritaDetailPage from '../../../components/pages/berita-pages/detail.astro';
+import { getPosts, getSiteSettings } from '../../../lib/directus';
+
+export async function getStaticPaths() {
+  const [posts, settings] = await Promise.all([
+    getPosts(),
+    getSiteSettings(),
+  ]);
+
+  if (!Array.isArray(posts) || posts.length === 0) {
+    return [];
+  }
+
+  return posts
+    .filter((post) => Boolean(post?.slug))
+    .map((post) => {
+      const others = posts.filter((p) => p?.slug !== post.slug);
+      const sameCategory = others.filter(
+        (p) => p?.category && p.category === post?.category
+      );
+      const differentCategory = others.filter(
+        (p) => !p?.category || p.category !== post?.category
+      );
+      const relatedPosts = [...sameCategory, ...differentCategory].slice(0, 3);
+
+      return {
+        params: { slug: post.slug },
+        props: {
+          post,
+          relatedPosts,
+          settings: settings ?? {},
+        },
+      };
+    });
+}
+
+const { post, relatedPosts, settings } = Astro.props;
+---
+
+<Layout
+  title={post?.title || 'Article Detail'}
+  description={post?.excerpt}
+  ogImageId={post?.cover_image}
+  settings={settings}
+>
+  <BeritaDetailPage post={post} relatedPosts={relatedPosts} />
+</Layout>
