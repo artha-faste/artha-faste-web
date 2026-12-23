@@ -1,0 +1,172 @@
+---
+import { getLocaleFromUrl, localizePath, useTranslations } from '../../../i18n/utils';
+
+const { achievements = [] } = Astro.props;
+const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale);
+const safeAchievements = Array.isArray(achievements) ? achievements : [];
+
+const uniqueYears = Array.from(
+  new Set(
+    safeAchievements
+      .map((item) => (item?.year ? String(item.year) : ''))
+      .filter(Boolean)
+  )
+).sort((a, b) => Number(b) - Number(a));
+
+const levels = [
+  { key: 'semua', label: 'Semua' },
+  { key: 'kampus', label: 'Kampus' },
+  { key: 'regional', label: 'Regional' },
+  { key: 'nasional', label: 'Nasional' },
+  { key: 'internasional', label: 'Internasional' },
+];
+---
+
+{
+  safeAchievements.length > 0 ? (
+    <div class="mt-8">
+      <div class="flex flex-col gap-4 border-b border-artha-steel pb-6 lg:flex-row lg:items-center lg:justify-between">
+        <div
+          class="flex flex-wrap items-center gap-2"
+          role="group"
+          aria-label="Filter tingkat pencapaian"
+        >
+          {levels.map((lvl, idx) => {
+            const isFirst = idx === 0;
+            return (
+              <button
+                type="button"
+                class={`inline-flex min-h-11 cursor-pointer items-center rounded-sm border px-3.5 py-2 font-mono text-xs font-medium uppercase tracking-wider transition-colors duration-150 ${
+                  isFirst
+                    ? 'border-artha-gold bg-artha-gold text-artha-obsidian'
+                    : 'border-artha-steel bg-artha-carbon text-artha-secondary hover:border-artha-bronze hover:text-artha-text'
+                }`}
+                data-filter-level={lvl.key}
+                aria-pressed={isFirst ? 'true' : 'false'}
+              >
+                {lvl.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <label
+            for="achievements-year-select"
+            class="font-mono text-xs uppercase tracking-wider text-artha-muted"
+          >
+            Tahun:
+          </label>
+          <select
+            id="achievements-year-select"
+            class="min-h-11 cursor-pointer rounded-sm border border-artha-steel bg-artha-carbon px-3.5 py-2 font-mono text-xs text-artha-text focus:border-artha-gold focus:outline-none"
+            data-filter-year
+          >
+            <option value="semua">Semua Tahun</option>
+            {uniqueYears.map((year) => (
+              <option value={year}>{year}</option>
+            ))}
+          </select>
+
+          <span
+            class="font-mono text-xs uppercase tracking-wider text-artha-secondary"
+            data-achievements-count
+          >
+            {safeAchievements.length} pencapaian
+          </span>
+        </div>
+      </div>
+
+      <div class="divide-y divide-artha-steel border-b border-artha-steel">
+        {safeAchievements.map((item) => {
+          const yearStr = item?.year ? String(item.year) : '';
+          const levelKey = (item?.level || '').toLowerCase();
+
+          return (
+            <a
+              href={localizePath(`/pencapaian/${item?.slug}`, locale)}
+              class="group grid grid-cols-1 gap-3 py-6 transition-colors duration-150 hover:bg-artha-carbon sm:px-4 lg:grid-cols-12 lg:items-center lg:gap-6"
+              data-achievement-row
+              data-year={yearStr}
+              data-level={levelKey}
+            >
+              <div class="flex flex-wrap items-center gap-2.5 lg:col-span-3">
+                <span class="font-mono text-sm font-semibold tabular-nums text-artha-secondary">
+                  {yearStr || '----'}
+                </span>
+                <span class="rounded-sm border border-artha-bronze bg-artha-carbon px-2.5 py-0.5 font-mono text-xs font-medium text-artha-gold-highlight">
+                  {item?.rank || 'Peserta'}
+                </span>
+                {item?.level && (
+                  <span class="rounded-sm border border-artha-steel bg-artha-obsidian px-2 py-0.5 font-mono text-[11px] uppercase text-artha-muted">
+                    {item.level}
+                  </span>
+                )}
+              </div>
+
+              <div class="lg:col-span-6">
+                <h2 class="font-display text-2xl font-bold uppercase tracking-tight text-artha-text transition-colors duration-150 group-hover:text-artha-gold-highlight">
+                  {item?.title || 'Pencapaian tanpa judul'}
+                </h2>
+                {item?.summary && (
+                  <p class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-artha-secondary">
+                    {item.summary}
+                  </p>
+                )}
+              </div>
+
+              <div class="flex items-center justify-between gap-3 text-xs text-artha-secondary lg:col-span-3 lg:justify-end">
+                <span class="lg:text-right">
+                  {item?.organizer || 'Penyelenggara belum dicatat'}
+                </span>
+                <span
+                  class="shrink-0 font-mono text-artha-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-artha-gold-highlight"
+                  aria-hidden="true"
+                >
+                  →
+                </span>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+
+      <div
+        class="mt-8 rounded-sm border border-artha-steel bg-artha-carbon p-6 sm:p-8"
+        data-achievements-empty
+        hidden
+      >
+        <p class="font-mono text-xs uppercase tracking-wider text-artha-muted">
+          FILTER // 0 HASIL
+        </p>
+        <p class="mt-2 text-base font-medium text-artha-text">
+          Tidak ada pencapaian yang cocok dengan filter tahun dan tingkat tersebut.
+        </p>
+        <button
+          type="button"
+          class="mt-4 inline-flex min-h-11 cursor-pointer items-center rounded-sm border border-artha-steel bg-artha-obsidian px-4 py-2 font-mono text-xs uppercase tracking-wider text-artha-gold transition-colors duration-150 hover:border-artha-gold hover:text-artha-gold-highlight"
+          data-achievements-reset
+        >
+          Reset Filter
+        </button>
+      </div>
+    </div>
+  ) : (
+    <div class="mt-10 rounded-sm border border-artha-steel bg-artha-carbon p-6 sm:p-8">
+      <p class="font-mono text-xs uppercase tracking-wider text-artha-muted">
+        EMPTY STATE // ACHIEVEMENTS
+      </p>
+      <p class="mt-2 text-base font-medium text-artha-text">
+        Belum ada pencapaian yang dipublikasikan.
+      </p>
+      <p class="mt-1 text-sm text-artha-secondary">
+        Publikasikan entri pada koleksi <code class="font-mono text-artha-text">achievements</code> di Directus.
+      </p>
+    </div>
+  )
+}
+
+<script>
+  import '../../../scripts/achievements-filter.js';
+</script>

@@ -1,0 +1,149 @@
+---
+import { getAssetUrl } from '../../../lib/directus';
+import { getPartnerTierLabel } from '../../../lib/format';
+
+const { partners = [] } = Astro.props;
+const safePartners = Array.isArray(partners) ? partners : [];
+
+const tierOrder = ['utama', 'pendukung', 'kampus', 'media_partner'];
+const tierGroups = tierOrder
+  .map((tier) => ({
+    tier,
+    label: getPartnerTierLabel(tier),
+    items: safePartners.filter((p) => p?.tier === tier),
+  }))
+  .filter((group) => group.items.length > 0);
+
+function getTierGridClass(tier) {
+  switch (tier) {
+    case 'utama':
+      return 'grid-cols-1 sm:grid-cols-2';
+    case 'pendukung':
+      return 'grid-cols-2 sm:grid-cols-3';
+    default:
+      return 'grid-cols-2 sm:grid-cols-4';
+  }
+}
+
+function getTierLogoHeightClass(tier) {
+  switch (tier) {
+    case 'utama':
+      return 'h-16 sm:h-20';
+    case 'pendukung':
+      return 'h-12 sm:h-14';
+    default:
+      return 'h-10 sm:h-12';
+  }
+}
+---
+
+<div class="mt-10">
+  {
+    tierGroups.length > 0 ? (
+      <div class="space-y-10">
+        {tierGroups.map((group) => (
+          <section aria-labelledby={`tier-${group.tier}`}>
+            <div class="mb-4 flex items-baseline justify-between border-b border-artha-steel pb-2.5">
+              <h2
+                id={`tier-${group.tier}`}
+                class="font-mono text-xs uppercase tracking-[0.16em] text-artha-gold"
+              >
+                {group.label}
+              </h2>
+              <span class="font-mono text-xs tabular-nums text-artha-muted">
+                {group.items.length} MITRA
+              </span>
+            </div>
+
+            <ul class={`grid gap-4 ${getTierGridClass(group.tier)}`}>
+              {group.items.map((partner) => {
+                const logoUrl = partner?.logo
+                  ? getAssetUrl(partner.logo, {
+                      height: 160,
+                      format: 'webp',
+                      quality: 88,
+                    })
+                  : '';
+                const logoHeightClass = getTierLogoHeightClass(group.tier);
+
+                return (
+                  <li class="border border-artha-steel bg-artha-carbon">
+                    {partner?.website_url ? (
+                      <a
+                        href={partner.website_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="group flex h-full flex-col justify-between p-4 transition-colors duration-150 hover:bg-artha-gunmetal sm:p-5"
+                        aria-label={`${partner?.name || 'Mitra'} — kunjungi situs`}
+                      >
+                        <div class="flex min-h-24 items-center justify-center rounded-sm border border-artha-steel bg-[#D6D9DF] p-4">
+                          {logoUrl ? (
+                            <img
+                              src={logoUrl}
+                              alt={partner?.name || 'Logo mitra'}
+                              class={`w-auto max-w-full object-contain ${logoHeightClass}`}
+                              loading="lazy"
+                            />
+                          ) : (
+                            <span class="text-center font-display text-lg font-bold uppercase tracking-wide text-artha-obsidian">
+                              {partner?.name || 'Mitra'}
+                            </span>
+                          )}
+                        </div>
+
+                        <div class="mt-3 flex items-center justify-between gap-2">
+                          <span class="text-xs font-medium text-artha-secondary group-hover:text-artha-text">
+                            {partner?.name || 'Mitra'}
+                          </span>
+                          <span
+                            class="font-mono text-xs text-artha-muted group-hover:text-artha-gold-highlight"
+                            aria-hidden="true"
+                          >
+                            ↗
+                          </span>
+                        </div>
+                      </a>
+                    ) : (
+                      <div class="flex h-full flex-col justify-between p-4 sm:p-5">
+                        <div class="flex min-h-24 items-center justify-center rounded-sm border border-artha-steel bg-[#D6D9DF] p-4">
+                          {logoUrl ? (
+                            <img
+                              src={logoUrl}
+                              alt={partner?.name || 'Logo mitra'}
+                              class={`w-auto max-w-full object-contain ${logoHeightClass}`}
+                              loading="lazy"
+                            />
+                          ) : (
+                            <span class="text-center font-display text-lg font-bold uppercase tracking-wide text-artha-obsidian">
+                              {partner?.name || 'Mitra'}
+                            </span>
+                          )}
+                        </div>
+
+                        <p class="mt-3 text-xs font-medium text-artha-secondary">
+                          {partner?.name || 'Mitra'}
+                        </p>
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
+      </div>
+    ) : (
+      <div class="rounded-sm border border-artha-steel bg-artha-carbon p-6 sm:p-8">
+        <p class="font-mono text-xs uppercase tracking-wider text-artha-gold">
+          KEMITRAAN TERBUKA
+        </p>
+        <p class="mt-2 text-base font-medium text-artha-text">
+          Kami membuka peluang kolaborasi riset dan sponsorship untuk pengembangan purwarupa Artha Faste.
+        </p>
+        <p class="mt-1 text-sm text-artha-secondary">
+          Belum ada daftar mitra yang dipublikasikan saat ini. Hubungi tim humas kami melalui kanal di bawah untuk berdiskusi.
+        </p>
+      </div>
+    )
+  }
+</div>

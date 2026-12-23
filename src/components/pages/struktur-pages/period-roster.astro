@@ -1,0 +1,162 @@
+---
+import MemberCard from './member-card.astro';
+
+const { periods = [], departments = [], members = [] } = Astro.props;
+
+const safePeriods = Array.isArray(periods) ? periods : [];
+const safeDepartments = Array.isArray(departments) ? departments : [];
+const safeMembers = Array.isArray(members) ? members : [];
+
+const defaultPeriod =
+  safePeriods.find((p) => p?.is_current === true) ?? safePeriods[0] ?? null;
+const defaultPeriodId = defaultPeriod ? String(defaultPeriod.id) : '';
+---
+
+{
+  safePeriods.length > 0 ? (
+    <div class="mt-8">
+      <div class="flex flex-col gap-4 border-b border-artha-steel pb-6 sm:flex-row sm:items-center sm:justify-between">
+        <div
+          class="flex flex-wrap items-center gap-2"
+          role="group"
+          aria-label="Pilih periode kepengurusan"
+        >
+          {safePeriods.map((period) => {
+            const pid = String(period.id);
+            const isSelected = pid === defaultPeriodId;
+
+            return (
+              <button
+                type="button"
+                class={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-sm border px-4 py-2 font-mono text-xs font-medium uppercase tracking-wider transition-colors duration-150 ${
+                  isSelected
+                    ? 'border-artha-gold bg-artha-gold text-artha-obsidian'
+                    : 'border-artha-steel bg-artha-carbon text-artha-secondary hover:border-artha-bronze hover:text-artha-text'
+                }`}
+                data-period-btn
+                data-period-id={pid}
+                data-cabinet-name={period?.cabinet_name || ''}
+                aria-pressed={isSelected ? 'true' : 'false'}
+              >
+                <span>{period?.label || 'Periode'}</span>
+                {period?.is_current && (
+                  <span
+                    class={`rounded-sm px-1.5 py-0.5 text-[10px] ${
+                      isSelected
+                        ? 'bg-artha-obsidian/15 text-artha-obsidian'
+                        : 'border border-artha-bronze text-artha-gold'
+                    }`}
+                  >
+                    Aktif
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        <div class="font-mono text-xs uppercase tracking-wider text-artha-secondary">
+          Kabinet:{' '}
+          <span class="text-artha-text" data-cabinet-display>
+            {defaultPeriod?.cabinet_name || 'Periode Kepengurusan'}
+          </span>
+        </div>
+      </div>
+
+      <div class="mt-8">
+        {safePeriods.map((period) => {
+          const pid = String(period.id);
+          const isSelected = pid === defaultPeriodId;
+          const periodMembers = safeMembers.filter(
+            (m) => String(m?.period?.id ?? m?.period) === pid
+          );
+
+          const departmentBlocks = safeDepartments
+            .map((dept) => {
+              const did = String(dept.id);
+              const deptMembers = periodMembers.filter(
+                (m) => String(m?.department?.id ?? m?.department) === did
+              );
+              return {
+                dept,
+                heads: deptMembers.filter((m) => m?.is_head === true),
+                staff: deptMembers.filter((m) => m?.is_head !== true),
+                total: deptMembers.length,
+              };
+            })
+            .filter((block) => block.total > 0);
+
+          return (
+            <div data-period-panel={pid} hidden={!isSelected}>
+              {departmentBlocks.length > 0 ? (
+                <div class="divide-y divide-artha-steel">
+                  {departmentBlocks.map((block) => (
+                    <section class="py-10 first:pt-2 last:pb-0">
+                      <div class="mb-6 flex flex-wrap items-baseline justify-between gap-2">
+                        <div>
+                          <p class="font-mono text-xs uppercase tracking-[0.16em] text-artha-gold">
+                            {block.dept?.type || 'DIVISI'}
+                          </p>
+                          <h2 class="mt-1 font-display text-2xl font-bold uppercase tracking-tight text-artha-text sm:text-3xl">
+                            {block.dept?.name || 'Departemen'}
+                          </h2>
+                        </div>
+                        <span class="font-mono text-xs tabular-nums text-artha-muted">
+                          {block.total} PERSONEL
+                        </span>
+                      </div>
+
+                      {block.heads.length > 0 && (
+                        <div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                          {block.heads.map((member) => (
+                            <MemberCard member={member} featured={true} />
+                          ))}
+                        </div>
+                      )}
+
+                      {block.staff.length > 0 && (
+                        <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+                          {block.staff.map((member) => (
+                            <MemberCard member={member} featured={false} />
+                          ))}
+                        </div>
+                      )}
+                    </section>
+                  ))}
+                </div>
+              ) : (
+                <div class="rounded-sm border border-artha-steel bg-artha-carbon p-6 sm:p-8">
+                  <p class="font-mono text-xs uppercase tracking-wider text-artha-muted">
+                    EMPTY STATE // PERIOD {period?.label || pid}
+                  </p>
+                  <p class="mt-2 text-base font-medium text-artha-text">
+                    Belum ada data pengurus yang dipublikasikan pada periode ini.
+                  </p>
+                  <p class="mt-1 text-sm text-artha-secondary">
+                    Tambahkan anggota dengan relasi periode ini pada koleksi <code class="font-mono text-artha-text">members</code> di Directus.
+                  </p>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  ) : (
+    <div class="mt-10 rounded-sm border border-artha-steel bg-artha-carbon p-6 sm:p-8">
+      <p class="font-mono text-xs uppercase tracking-wider text-artha-muted">
+        EMPTY STATE // STRUCTURE
+      </p>
+      <p class="mt-2 text-base font-medium text-artha-text">
+        Belum ada periode kepengurusan yang tersedia.
+      </p>
+      <p class="mt-1 text-sm text-artha-secondary">
+        Tambahkan data periode di koleksi <code class="font-mono text-artha-text">periods</code> pada Directus.
+      </p>
+    </div>
+  )
+}
+
+<script>
+  import '../../../scripts/structure-filter.js';
+</script>
