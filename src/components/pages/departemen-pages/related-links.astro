@@ -1,0 +1,40 @@
+---
+import { getLocaleFromUrl, localizePath, useTranslations } from '../../../i18n/utils';
+
+const { oprecOpen = false } = Astro.props;
+const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale);
+---
+
+<div class="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-artha-steel pt-8">
+  <div>
+    <p class="font-mono text-xs uppercase tracking-wider text-artha-muted">
+      {t('departemen.relatedTitle')}
+    </p>
+    <p class="mt-1 text-sm text-artha-secondary">
+      {t('departemen.relatedDesc')}
+    </p>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-3">
+    <a
+      href={localizePath('/struktur', locale)}
+      class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-artha-steel bg-artha-carbon px-5 py-2.5 text-sm font-medium text-artha-text transition-colors duration-150 hover:border-artha-bronze hover:bg-artha-gunmetal"
+    >
+      <span>{t('departemen.viewMembers')}</span>
+      <span aria-hidden="true">→</span>
+    </a>
+
+    {
+      oprecOpen && (
+        <a
+          href={localizePath('/oprec', locale)}
+          class="inline-flex min-h-11 items-center gap-2 rounded-sm bg-artha-gold px-5 py-2.5 text-sm font-semibold text-artha-obsidian transition-colors duration-150 hover:bg-artha-gold-highlight"
+        >
+          <span>{t('departemen.joinOprec')}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      )
+    }
+  </div>
+</div>

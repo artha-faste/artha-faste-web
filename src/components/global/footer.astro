@@ -1,7 +1,10 @@
 ---
 import { buildWhatsAppUrl } from '../../lib/format';
+import { getLocaleFromUrl, localizePath, useTranslations } from '../../i18n/utils';
 
 const { settings } = Astro.props;
+const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale);
 const siteName = settings?.site_name || 'Artha Faste';
 const aboutShort =
   settings?.about_short ||
@@ -17,11 +20,12 @@ const whatsappUrl = buildWhatsAppUrl(
 const currentYear = new Date().getFullYear();
 
 const links = [
-  { href: '/tentang', label: 'Profil Tim' },
-  { href: '/riset-purwarupa', label: 'Riset Purwarupa' },
-  { href: '/berita', label: 'Berita' },
-  { href: '/sponsor', label: 'Sponsor' },
-  { href: '/kontak', label: 'Kontak' },
+  { href: localizePath('/tentang', locale), label: t('footer.profile') },
+  { href: localizePath('/riset-purwarupa', locale), label: t('footer.research') },
+  { href: localizePath('/berita', locale), label: t('footer.news') },
+  { href: localizePath('/sponsor', locale), label: t('footer.sponsor') },
+  { href: localizePath('/contributor', locale), label: t('contributor.badge') },
+  { href: localizePath('/kontak', locale), label: t('footer.contactLink') },
 ];
 
 const socialLinks = [
@@ -48,9 +52,9 @@ const socialLinks = [
 
     <div>
       <h2 class="font-mono text-xs uppercase tracking-widest text-artha-gold">
-        Navigasi
+        {t('footer.navigation')}
       </h2>
-      <nav class="mt-4 flex flex-col" aria-label="Navigasi footer">
+      <nav class="mt-4 flex flex-col" aria-label={t('footer.navigation')}>
         {
           links.map((link) => (
             <a
@@ -66,7 +70,7 @@ const socialLinks = [
 
     <div>
       <h2 class="font-mono text-xs uppercase tracking-widest text-artha-gold">
-        Kontak
+        {t('footer.contact')}
       </h2>
       <address class="mt-4 not-italic text-sm leading-6 text-artha-secondary">
         {address}
@@ -119,7 +123,7 @@ const socialLinks = [
 
   <div class="border-t border-artha-steel">
     <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-artha-muted sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
-      <p>© {currentYear} {siteName}. Semua hak dilindungi.</p>
+      <p>© {currentYear} {siteName}. {t('footer.rights')}</p>
       <p>FASTE UIN Suska Riau</p>
     </div>
   </div>

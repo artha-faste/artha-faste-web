@@ -1,7 +1,10 @@
 ---
 import { buildWhatsAppUrl } from '../../lib/format';
+import { getLocaleFromUrl, useTranslations } from '../../i18n/utils';
 
 const { settings = {} } = Astro.props;
+const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale);
 
 const whatsappHref = settings?.whatsapp_number
   ? buildWhatsAppUrl(
@@ -24,7 +27,7 @@ const hasItems = Boolean(
     <div class="fixed bottom-4 right-4 z-40 sm:bottom-6 sm:right-6" data-floating-contact>
       <div
         id="floating-contact-panel"
-        class="mb-3 w-72 border border-artha-steel bg-artha-carbon p-4 shadow-2xl"
+        class="mb-3 w-[calc(100vw-2rem)] max-w-72 border border-artha-steel bg-artha-carbon p-4 shadow-2xl"
         data-floating-panel
         hidden
         role="dialog"
@@ -32,15 +35,24 @@ const hasItems = Boolean(
       >
         <div class="flex items-center justify-between border-b border-artha-steel pb-2.5">
           <p class="font-mono text-xs uppercase tracking-wider text-artha-gold">
-            Temukan Kami
+            {t('floating.findUs')}
           </p>
           <button
             type="button"
-            class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-sm text-artha-secondary hover:bg-artha-gunmetal hover:text-artha-text"
+            class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-sm text-artha-secondary transition-colors duration-150 hover:bg-artha-gunmetal hover:text-artha-text"
             data-floating-close
-            aria-label="Tutup panel kontak"
+            aria-label={t('floating.close')}
           >
-            ✕
+            <svg
+              class="h-4 w-4"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              aria-hidden="true"
+            >
+              <path d="M4 4l8 8M12 4l-8 8" stroke-linecap="square" />
+            </svg>
           </button>
         </div>
 
@@ -103,7 +115,7 @@ const hasItems = Boolean(
                 rel="noopener noreferrer"
                 class="flex min-h-10 items-center justify-between rounded-sm px-2.5 py-2 text-artha-secondary transition-colors hover:bg-artha-gunmetal hover:text-artha-text"
               >
-                <span>Lokasi Workshop (Maps)</span>
+                <span>{t('floating.maps')}</span>
                 <span class="font-mono text-xs text-artha-muted" aria-hidden="true">↗</span>
               </a>
             </li>
@@ -129,7 +141,7 @@ const hasItems = Boolean(
           >
             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
           </svg>
-          <span>Temukan Kami</span>
+          <span>{t('floating.findUs')}</span>
         </button>
       </div>
     </div>
