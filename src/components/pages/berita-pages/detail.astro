@@ -1,0 +1,121 @@
+---
+import { getAssetUrl } from '../../../lib/directus';
+import { formatDateID } from '../../../lib/format';
+import ShareButtons from '../shared-pages/share-buttons.astro';
+import RelatedPosts from './related-posts.astro';
+
+const { post = {}, relatedPosts = [] } = Astro.props;
+
+const coverUrl = post?.cover_image
+  ? getAssetUrl(post.cover_image, {
+      width: 1280,
+      height: 720,
+      fit: 'cover',
+      format: 'webp',
+      quality: 85,
+    })
+  : '';
+const authorName = post?.author_name || 'Tim Media Artha Faste';
+const safeRelated = Array.isArray(relatedPosts) ? relatedPosts : [];
+---
+
+<article class="bg-artha-obsidian">
+  <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="mb-6">
+      <ol class="flex flex-wrap items-center gap-2 font-mono text-xs text-artha-muted">
+        <li>
+          <a href="/" class="transition-colors duration-150 hover:text-artha-text">
+            Beranda
+          </a>
+        </li>
+        <li aria-hidden="true">/</li>
+        <li>
+          <a
+            href="/berita"
+            class="transition-colors duration-150 hover:text-artha-text"
+          >
+            Berita
+          </a>
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="line-clamp-1 text-artha-secondary" aria-current="page">
+          {post?.title || 'Detail'}
+        </li>
+      </ol>
+    </nav>
+
+    <!-- Header Artikel -->
+    <header class="border-b border-artha-steel pb-8">
+      <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
+        <span class="rounded-sm border border-artha-bronze bg-artha-carbon px-2.5 py-0.5 uppercase text-artha-gold-highlight">
+          {post?.category || 'Umum'}
+        </span>
+        <time class="text-artha-secondary" datetime={post?.published_at || ''}>
+          {formatDateID(post?.published_at)}
+        </time>
+        <span class="text-artha-muted" aria-hidden="true">•</span>
+        <span class="text-artha-secondary">Oleh {authorName}</span>
+      </div>
+
+      <h1 class="mt-4 font-display text-3xl font-bold uppercase leading-[1.05] tracking-tight text-artha-text sm:text-5xl">
+        {post?.title || 'Judul Artikel'}
+      </h1>
+
+      {post?.excerpt && (
+        <p class="mt-4 max-w-3xl text-base leading-relaxed text-artha-secondary sm:text-lg">
+          {post.excerpt}
+        </p>
+      )}
+    </header>
+
+    <!-- Cover 16:9 (Tanpa Lazy Load untuk LCP) -->
+    {coverUrl && (
+      <figure class="mt-8 border border-artha-steel bg-artha-carbon p-2">
+        <div class="aspect-video w-full overflow-hidden bg-artha-obsidian">
+          <img
+            src={coverUrl}
+            alt={post?.title || 'Sampul artikel Artha Faste'}
+            class="h-full w-full object-cover"
+            width="1280"
+            height="720"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+      </figure>
+    )}
+
+    <!-- Konten WYSIWYG -->
+    <div class="mt-8 border-b border-artha-steel pb-10">
+      {
+        post?.content ? (
+          <div
+            class="prose max-w-prose text-[#D6D9DF]"
+            set:html={post.content}
+          />
+        ) : (
+          <div class="prose max-w-prose text-[#D6D9DF]">
+            <p>{post?.excerpt || 'Konten lengkap artikel belum tersedia.'}</p>
+          </div>
+        )
+      }
+    </div>
+
+    <!-- Footer Artikel -->
+    <footer class="mt-8 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+      <ShareButtons title={post?.title} url={Astro.url.href} />
+
+      <a
+        href="/berita"
+        class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-artha-steel bg-artha-carbon px-4 py-2 text-sm font-medium text-artha-text transition-colors duration-150 hover:border-artha-bronze hover:bg-artha-gunmetal"
+      >
+        <span aria-hidden="true">←</span>
+        <span>Kembali ke Berita</span>
+      </a>
+    </footer>
+
+    <!-- Artikel Terkait (hanya tampil bila ada artikel lain) -->
+    <RelatedPosts relatedPosts={safeRelated} />
+  </div>
+</article>

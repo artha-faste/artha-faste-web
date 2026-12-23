@@ -1,0 +1,40 @@
+---
+import HeaderSection from './header-section.astro';
+import FeaturedPost from './featured-post.astro';
+import PostsGrid from './posts-grid.astro';
+
+const { posts = [] } = Astro.props;
+const safePosts = Array.isArray(posts) ? posts : [];
+const featuredPost = safePosts.find((p) => p?.is_featured === true) ?? null;
+---
+
+<section
+  class="bg-artha-obsidian"
+  aria-labelledby="posts-heading"
+  data-posts-root
+>
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+    <HeaderSection />
+
+    {
+      safePosts.length > 0 ? (
+        <div class="mt-8 space-y-10">
+          <FeaturedPost featuredPost={featuredPost} />
+          <PostsGrid posts={safePosts} />
+        </div>
+      ) : (
+        <div class="mt-10 rounded-sm border border-artha-steel bg-artha-carbon p-6 sm:p-8">
+          <p class="font-mono text-xs uppercase tracking-wider text-artha-muted">
+            EMPTY STATE // POSTS
+          </p>
+          <p class="mt-2 text-base font-medium text-artha-text">
+            Belum ada berita atau publikasi yang diterbitkan.
+          </p>
+          <p class="mt-1 text-sm text-artha-secondary">
+            Publikasikan entri pada koleksi <code class="font-mono text-artha-text">posts</code> di Directus.
+          </p>
+        </div>
+      )
+    }
+  </div>
+</section>

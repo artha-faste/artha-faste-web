@@ -1,0 +1,158 @@
+---
+import { getAssetUrl } from '../../../lib/directus';
+import { formatDateID } from '../../../lib/format';
+import { getLocaleFromUrl, localizePath, useTranslations } from '../../../i18n/utils';
+
+const { posts = [] } = Astro.props;
+const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale);
+const safePosts = Array.isArray(posts) ? posts : [];
+
+const categories = [
+  { key: 'semua', label: 'Semua' },
+  { key: 'riset', label: 'Riset' },
+  { key: 'kegiatan', label: 'Kegiatan' },
+  { key: 'prestasi', label: 'Prestasi' },
+  { key: 'pengumuman', label: 'Pengumuman' },
+  { key: 'edukasi', label: 'Edukasi' },
+];
+---
+
+<div class="flex flex-col gap-4 border-y border-artha-steel py-5 lg:flex-row lg:items-center lg:justify-between">
+  <div
+    class="flex flex-wrap items-center gap-2"
+    role="group"
+    aria-label="Filter kategori berita"
+  >
+    {categories.map((cat, idx) => {
+      const isFirst = idx === 0;
+      return (
+        <button
+          type="button"
+          class={`inline-flex min-h-11 cursor-pointer items-center rounded-sm border px-3.5 py-2 font-mono text-xs font-medium uppercase tracking-wider transition-colors duration-150 ${
+            isFirst
+              ? 'border-artha-gold bg-artha-gold text-artha-obsidian'
+              : 'border-artha-steel bg-artha-carbon text-artha-secondary hover:border-artha-bronze hover:text-artha-text'
+          }`}
+          data-filter-cat={cat.key}
+          aria-pressed={isFirst ? 'true' : 'false'}
+        >
+          {cat.label}
+        </button>
+      );
+    })}
+  </div>
+
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+    <label class="sr-only" for="posts-search-input">
+      Cari berita
+    </label>
+    <input
+      id="posts-search-input"
+      type="search"
+      placeholder={t('posts.searchPlaceholder')}
+      class="min-h-11 w-full rounded-sm border border-artha-steel bg-artha-carbon px-3.5 py-2 text-sm text-artha-text placeholder:text-artha-muted focus:border-artha-gold focus:outline-none sm:w-64"
+      data-posts-search
+    />
+    <span
+      class="shrink-0 font-mono text-xs uppercase tracking-wider text-artha-secondary"
+      data-posts-count
+    >
+      {safePosts.length} artikel
+    </span>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+  {safePosts.map((post) => {
+    const catKey = (post?.category || 'umum').toLowerCase();
+    const searchIndex = `${post?.title || ''} ${post?.excerpt || ''}`.toLowerCase();
+
+    return (
+      <article
+        class="group flex flex-col border border-artha-steel bg-artha-carbon transition-colors duration-150 hover:border-artha-bronze"
+        data-post-card
+        data-category={catKey}
+        data-search={searchIndex}
+      >
+        <a href={localizePath(`/berita/${post?.slug}`, locale)} class="flex h-full flex-col">
+          <div class="aspect-video w-full overflow-hidden border-b border-artha-steel bg-artha-obsidian">
+            {post?.cover_image ? (
+              <img
+                src={getAssetUrl(post.cover_image, {
+                  width: 720,
+                  height: 405,
+                  fit: 'cover',
+                  format: 'webp',
+                  quality: 82,
+                })}
+                alt={post?.title || 'Sampul berita'}
+                class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                width="720"
+                height="405"
+                loading="lazy"
+              />
+            ) : (
+              <div class="flex h-full w-full items-end bg-[linear-gradient(to_right,#2a2f3722_1px,transparent_1px),linear-gradient(to_bottom,#2a2f3722_1px,transparent_1px)] bg-[size:16px_16px] p-4">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-artha-muted">
+                  {post?.category || 'PUBLIKASI'}
+                </span>
+              </div>
+            )}
+          </div>
+
+          <div class="flex flex-1 flex-col justify-between p-5">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] text-artha-secondary">
+                <span class="uppercase text-artha-gold">
+                  {post?.category || 'Umum'}
+                </span>
+                <span aria-hidden="true">•</span>
+                <time datetime={post?.published_at || ''}>
+                  {formatDateID(post?.published_at)}
+                </time>
+              </div>
+
+              <h3 class="mt-2.5 font-display text-xl font-bold uppercase leading-snug tracking-tight text-artha-text transition-colors duration-150 group-hover:text-artha-gold-highlight">
+                {post?.title || 'Judul berita'}
+              </h3>
+
+              <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-artha-secondary">
+                {post?.excerpt || 'Ringkasan berita belum tersedia.'}
+              </p>
+            </div>
+
+            <div class="mt-5 flex items-center justify-between border-t border-artha-steel pt-3 font-mono text-xs uppercase tracking-wider text-artha-secondary group-hover:text-artha-text">
+              <span>{t('common.readMore')}</span>
+              <span aria-hidden="true">→</span>
+            </div>
+          </div>
+        </a>
+      </article>
+    );
+  })}
+</div>
+
+<div
+  class="rounded-sm border border-artha-steel bg-artha-carbon p-6 sm:p-8"
+  data-posts-empty
+  hidden
+>
+  <p class="font-mono text-xs uppercase tracking-wider text-artha-muted">
+    FILTER // 0 HASIL
+  </p>
+  <p class="mt-2 text-base font-medium text-artha-text">
+    Tidak ada artikel yang cocok dengan kategori atau kata kunci tersebut.
+  </p>
+  <button
+    type="button"
+    class="mt-4 inline-flex min-h-11 cursor-pointer items-center rounded-sm border border-artha-steel bg-artha-obsidian px-4 py-2 font-mono text-xs uppercase tracking-wider text-artha-gold transition-colors duration-150 hover:border-artha-gold hover:text-artha-gold-highlight"
+    data-posts-reset
+  >
+    Reset Filter
+  </button>
+</div>
+
+<script>
+  import '../../../scripts/posts-filter.js';
+</script>

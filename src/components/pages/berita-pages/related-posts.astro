@@ -1,0 +1,73 @@
+---
+import { getAssetUrl } from '../../../lib/directus';
+import { formatDateID } from '../../../lib/format';
+
+const { relatedPosts = [] } = Astro.props;
+const safeRelated = Array.isArray(relatedPosts) ? relatedPosts : [];
+---
+
+{
+  safeRelated.length > 0 && (
+    <section
+      class="mt-14 border-t border-artha-steel pt-10"
+      aria-labelledby="related-posts-heading"
+    >
+      <div class="mb-6 flex items-baseline justify-between gap-4">
+        <h2
+          id="related-posts-heading"
+          class="font-display text-2xl font-bold uppercase tracking-tight text-artha-text sm:text-3xl"
+        >
+          Artikel Terkait
+        </h2>
+        <a
+          href="/berita"
+          class="font-mono text-xs uppercase tracking-wider text-artha-secondary hover:text-artha-gold-highlight"
+        >
+          Semua →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {safeRelated.map((item) => (
+          <article class="group flex flex-col border border-artha-steel bg-artha-carbon transition-colors duration-150 hover:border-artha-bronze">
+            <a href={`/berita/${item?.slug}`} class="flex h-full flex-col">
+              <div class="aspect-video w-full overflow-hidden border-b border-artha-steel bg-artha-obsidian">
+                {item?.cover_image ? (
+                  <img
+                    src={getAssetUrl(item.cover_image, {
+                      width: 640,
+                      height: 360,
+                      fit: 'cover',
+                      format: 'webp',
+                      quality: 80,
+                    })}
+                    alt={item?.title || 'Sampul artikel terkait'}
+                    class="h-full w-full object-cover"
+                    width="640"
+                    height="360"
+                    loading="lazy"
+                  />
+                ) : (
+                  <div class="flex h-full w-full items-end bg-artha-obsidian p-3">
+                    <span class="font-mono text-[11px] uppercase text-artha-muted">
+                      {item?.category || 'Berita'}
+                    </span>
+                  </div>
+                )}
+              </div>
+
+              <div class="p-4">
+                <p class="font-mono text-[11px] uppercase text-artha-gold">
+                  {item?.category || 'Umum'} • {formatDateID(item?.published_at)}
+                </p>
+                <h3 class="mt-2 font-display text-lg font-bold uppercase leading-snug text-artha-text group-hover:text-artha-gold-highlight">
+                  {item?.title || 'Judul artikel'}
+                </h3>
+              </div>
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
