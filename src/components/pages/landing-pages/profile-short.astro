@@ -1,8 +1,11 @@
 ---
 import { getAssetUrl } from '../../../lib/directus';
 import { calcOverallProgress, getVesselStatusMeta } from '../../../lib/format';
+import { getLocaleFromUrl, localizePath, useTranslations } from '../../../i18n/utils';
 
 const { settings = {}, vessel = null } = Astro.props;
+const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale);
 
 const coverUrl = vessel?.cover_image
   ? getAssetUrl(vessel.cover_image, {
@@ -13,7 +16,7 @@ const coverUrl = vessel?.cover_image
       quality: 85,
     })
   : '';
-const statusMeta = getVesselStatusMeta(vessel?.development_status);
+const statusMeta = getVesselStatusMeta(vessel?.development_status, locale);
 const progress = calcOverallProgress(vessel?.milestones);
 const aboutShort =
   settings?.about_short ||
@@ -26,17 +29,17 @@ const hashtags = settings?.hashtags || '';
   class="border-b border-artha-steel bg-artha-obsidian"
   aria-labelledby="profile-short-heading"
 >
-  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20" data-reveal>
     <!-- Heading Tengah -->
     <div class="mx-auto max-w-2xl text-center">
       <p class="font-mono text-xs uppercase tracking-[0.18em] text-artha-gold">
-        01 // Identitas & Purwarupa
+        {t('landing.profileKicker')}
       </p>
       <h2
         id="profile-short-heading"
         class="mt-2 font-display text-3xl font-bold uppercase tracking-tight text-artha-text sm:text-4xl"
       >
-        Profil Singkat.
+        {t('footer.profile')}
       </h2>
       <p class="mt-2 text-sm text-artha-secondary sm:text-base">
         Mengenal tim riset kapal Artha Faste dan perkembangan unit purwarupa aktif.
@@ -51,7 +54,7 @@ const hashtags = settings?.hashtags || '';
           vessel ? (
             <article class="border border-artha-steel bg-artha-carbon">
               <a
-                href={`/riset-purwarupa/${vessel?.slug}`}
+                href={localizePath(`/riset-purwarupa/${vessel?.slug}`, locale)}
                 class="block aspect-video w-full overflow-hidden border-b border-artha-steel bg-artha-obsidian"
               >
                 {coverUrl ? (
@@ -119,10 +122,10 @@ const hashtags = settings?.hashtags || '';
 
                 <div class="mt-4">
                   <a
-                    href={`/riset-purwarupa/${vessel?.slug}`}
+                    href={localizePath(`/riset-purwarupa/${vessel?.slug}`, locale)}
                     class="inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-wider text-artha-gold transition-colors duration-150 hover:text-artha-gold-highlight"
                   >
-                    <span>Lihat Detail Purwarupa</span>
+                    <span>{t('landing.vesselSpec')}</span>
                     <span aria-hidden="true">→</span>
                   </a>
                 </div>
@@ -162,10 +165,10 @@ const hashtags = settings?.hashtags || '';
 
           <div class="mt-6">
             <a
-              href="/tentang"
+              href={localizePath('/tentang', locale)}
               class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-artha-steel bg-artha-carbon px-5 py-2.5 text-sm font-medium text-artha-text transition-colors duration-150 hover:border-artha-gold hover:text-artha-gold-highlight"
             >
-              <span>Selengkapnya Tentang Tim</span>
+              <span>{t('landing.profileMore')}</span>
               <span aria-hidden="true">→</span>
             </a>
           </div>

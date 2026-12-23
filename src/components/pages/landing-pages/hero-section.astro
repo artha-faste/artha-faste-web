@@ -1,21 +1,30 @@
 ---
 import { getAssetUrl } from '../../../lib/directus';
+import { getLocaleFromUrl, localizePath, useTranslations } from '../../../i18n/utils';
 
 const { settings = {} } = Astro.props;
+const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale);
 
 const siteName = settings?.site_name || 'Artha Faste';
 const headline =
   settings?.tagline ||
-  'Riset kapal autonomus dengan presisi teknik maritim.';
+  (locale === 'en'
+    ? 'Autonomous vessel research with maritime engineering precision.'
+    : 'Riset kapal autonomus dengan presisi teknik maritim.');
 const hashtags = settings?.hashtags || '';
 
 const oprecOpen = Boolean(settings?.oprec_open);
-const primaryHref = oprecOpen ? '/oprec' : '/riset-purwarupa';
-const primaryLabel = oprecOpen ? 'Daftar Oprec' : 'Riset Gen-1';
+const primaryHref = localizePath(oprecOpen ? '/oprec' : '/riset-purwarupa', locale);
+const primaryLabel = oprecOpen
+  ? t('departemen.joinOprec')
+  : t('hero.ctaPrimary');
 
 const proposalUrl = settings?.proposal_pdf_url || null;
 const tertiaryHref = proposalUrl || '#pengumuman';
-const tertiaryLabel = proposalUrl ? 'Proposal Sponsorship' : 'Lihat Pengumuman';
+const tertiaryLabel = proposalUrl
+  ? t('sponsor.proposal')
+  : t('landing.announcementsTitle');
 
 const heroImageUrl = settings?.hero_image
   ? getAssetUrl(settings.hero_image, {
@@ -58,7 +67,7 @@ const heroImageUrl = settings?.hero_image
   />
 
   <!-- Konten Tengah -->
-  <div class="relative z-10 mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 lg:px-8">
+  <div class="animate-fade-up relative z-10 mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 lg:px-8">
     <p class="font-mono text-xs uppercase tracking-[0.22em] text-artha-gold">
       FASTE UIN SUSKA RIAU // {siteName.toUpperCase()}
     </p>
@@ -84,7 +93,7 @@ const heroImageUrl = settings?.hero_image
         href="#profil-singkat"
         class="inline-flex min-h-11 items-center justify-center rounded-sm border border-artha-steel bg-artha-obsidian/80 px-5 py-2.5 text-sm font-medium text-artha-text transition-colors duration-150 hover:border-artha-bronze hover:bg-artha-gunmetal"
       >
-        Kenal Lebih Dekat
+        {t('hero.ctaSecondary')}
       </a>
 
       <a

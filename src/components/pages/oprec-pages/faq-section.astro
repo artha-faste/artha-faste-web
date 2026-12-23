@@ -1,0 +1,50 @@
+---
+const { faqs = [] } = Astro.props;
+
+const safeFaqs = (Array.isArray(faqs) ? faqs : []).filter((item) => {
+  const cat = (item?.category || '').toLowerCase();
+  return !cat || cat === 'oprec' || cat === 'umum';
+});
+---
+
+{
+  safeFaqs.length > 0 && (
+    <section
+      class="mt-12 border-t border-artha-steel pt-10"
+      aria-labelledby="oprec-faq-heading"
+    >
+      <p class="font-mono text-xs uppercase tracking-[0.18em] text-artha-gold">
+        Pertanyaan Umum
+      </p>
+      <h2
+        id="oprec-faq-heading"
+        class="mt-1 font-display text-2xl font-bold uppercase tracking-tight text-artha-text sm:text-3xl"
+      >
+        FAQ Rekrutmen
+      </h2>
+
+      <div class="mt-6 divide-y divide-artha-steel border-y border-artha-steel">
+        {safeFaqs.map((faq) => (
+          <details class="group py-4">
+            <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-left font-medium text-artha-text hover:text-artha-gold-highlight">
+              <span>{faq?.question || 'Pertanyaan'}</span>
+              <span
+                class="shrink-0 font-mono text-sm text-artha-muted transition-transform duration-150 group-open:rotate-45"
+                aria-hidden="true"
+              >
+                +
+              </span>
+            </summary>
+            <div class="mt-3 max-w-prose text-sm leading-relaxed text-artha-secondary">
+              {faq?.answer ? (
+                <div class="prose" set:html={faq.answer} />
+              ) : (
+                <p>Jawaban belum tersedia.</p>
+              )}
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+  )
+}

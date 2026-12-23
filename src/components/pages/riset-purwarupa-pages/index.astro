@@ -1,0 +1,13 @@
+---
+import HeaderSection from './header-section.astro';
+import VesselList from './vessel-list.astro';
+
+const { vessels = [] } = Astro.props;
+---
+
+<section class="bg-artha-obsidian" aria-labelledby="vessels-heading">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+    <HeaderSection />
+    <VesselList vessels={vessels} />
+  </div>
+</section>

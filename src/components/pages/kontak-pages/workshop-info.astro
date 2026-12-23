@@ -1,0 +1,91 @@
+---
+const { settings = {} } = Astro.props;
+
+const workshopAddress = settings?.workshop_address || null;
+const oprecOpen = Boolean(settings?.oprec_open);
+
+const socialLinks = [
+  { key: 'instagram', label: 'Instagram', url: settings?.instagram_url },
+  { key: 'linkedin', label: 'LinkedIn', url: settings?.linkedin_url },
+  { key: 'youtube', label: 'YouTube', url: settings?.youtube_url },
+  { key: 'github', label: 'GitHub', url: settings?.github_url },
+].filter((item) => Boolean(item.url));
+---
+
+<div class="space-y-6 lg:col-span-5">
+  <div class="border border-artha-steel bg-artha-carbon p-6">
+    <p class="font-mono text-xs uppercase tracking-[0.16em] text-artha-muted">
+      02 // Lokasi Workshop
+    </p>
+    <h2 class="mt-2 font-display text-2xl font-bold uppercase tracking-tight text-artha-text">
+      Sekretariat & Workshop
+    </h2>
+    {
+      workshopAddress ? (
+        <p class="mt-3 whitespace-pre-line text-sm leading-relaxed text-artha-secondary">
+          {workshopAddress}
+        </p>
+      ) : (
+        <p class="mt-3 text-sm text-artha-muted">
+          Alamat workshop belum ditambahkan di CMS.
+        </p>
+      )
+    }
+  </div>
+
+  {
+    socialLinks.length > 0 && (
+      <div class="border border-artha-steel bg-artha-carbon p-6">
+        <p class="font-mono text-xs uppercase tracking-[0.16em] text-artha-muted">
+          03 // Kanal Publik
+        </p>
+        <h2 class="mt-2 font-display text-xl font-bold uppercase tracking-tight text-artha-text">
+          Media Sosial Resmi
+        </h2>
+
+        <ul class="mt-4 flex flex-wrap gap-2.5">
+          {socialLinks.map((social) => (
+            <li>
+              <a
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-artha-steel bg-artha-obsidian px-3.5 py-2 font-mono text-xs text-artha-secondary transition-colors duration-150 hover:border-artha-gold hover:text-artha-gold-highlight"
+              >
+                <span>{social.label}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+
+  <div class="border border-artha-steel bg-artha-carbon p-6">
+    <p class="font-mono text-xs uppercase tracking-wider text-artha-muted">
+      Akses Cepat
+    </p>
+    <div class="mt-3 flex flex-wrap gap-3">
+      <a
+        href="/sponsor"
+        class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-artha-steel bg-artha-obsidian px-4 py-2 text-sm font-medium text-artha-text transition-colors duration-150 hover:border-artha-bronze hover:bg-artha-gunmetal"
+      >
+        <span>Sponsor & Kemitraan</span>
+        <span aria-hidden="true">→</span>
+      </a>
+
+      {
+        oprecOpen && (
+          <a
+            href="/oprec"
+            class="inline-flex min-h-11 items-center gap-2 rounded-sm bg-artha-gold px-4 py-2 text-sm font-semibold text-artha-obsidian transition-colors duration-150 hover:bg-artha-gold-highlight"
+          >
+            <span>Open Recruitment</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        )
+      }
+    </div>
+  </div>
+</div>

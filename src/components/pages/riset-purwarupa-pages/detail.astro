@@ -1,8 +1,9 @@
 ---
-import { getVesselStatusMeta } from '../../../../lib/format';
+import { getVesselStatusMeta } from '../../../lib/format';
 import GallerySlider from './gallery-slider.astro';
 import SpecTable from './spec-table.astro';
 import ProgressTracker from './progress-tracker.astro';
+import RelatedAchievements from './related-achievements.astro';
 
 const {
   vessel = {},
@@ -139,77 +140,7 @@ const safeRelated = Array.isArray(relatedAchievements)
     </div>
 
     <!-- Pencapaian Terkait (hanya tampil jika ada) -->
-    {
-      safeRelated.length > 0 && (
-        <section
-          class="mt-12 border-t border-artha-steel pt-10"
-          aria-labelledby="related-achievements-heading"
-        >
-          <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p class="font-mono text-xs uppercase tracking-[0.18em] text-artha-gold">
-                Rekam Jejak Unit
-              </p>
-              <h2
-                id="related-achievements-heading"
-                class="mt-1 font-display text-2xl font-bold uppercase tracking-tight text-artha-text sm:text-3xl"
-              >
-                Pencapaian Terkait
-              </h2>
-            </div>
-
-            <a
-              href="/pencapaian"
-              class="inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-wider text-artha-secondary transition-colors duration-150 hover:text-artha-gold-highlight"
-            >
-              <span>Semua pencapaian</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-
-          <div class="border-t border-artha-steel">
-            {safeRelated.map((item) => (
-              <a
-                href={`/pencapaian/${item?.slug}`}
-                class="group grid grid-cols-1 gap-3 border-b border-artha-steel py-5 transition-colors duration-150 hover:bg-artha-carbon sm:px-3 md:grid-cols-12 md:items-center md:gap-4"
-              >
-                <div class="flex items-center gap-3 md:col-span-3">
-                  <span class="font-mono text-sm font-medium tabular-nums text-artha-secondary">
-                    {item?.year || '----'}
-                  </span>
-                  <span class="rounded-sm border border-artha-bronze bg-artha-carbon px-2.5 py-0.5 font-mono text-xs font-medium text-artha-gold-highlight">
-                    {item?.rank || 'Peserta'}
-                  </span>
-                </div>
-
-                <div class="md:col-span-5">
-                  <h3 class="font-display text-xl font-semibold uppercase tracking-tight text-artha-text transition-colors duration-150 group-hover:text-artha-gold-highlight">
-                    {item?.title || 'Pencapaian tanpa judul'}
-                  </h3>
-                </div>
-
-                <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-artha-secondary md:col-span-4">
-                  <div class="flex flex-wrap items-center gap-2">
-                    {item?.level && (
-                      <span class="rounded-sm border border-artha-steel bg-artha-obsidian px-2 py-0.5 font-mono text-[11px] uppercase text-artha-secondary">
-                        {item.level}
-                      </span>
-                    )}
-                    <span>{item?.organizer || 'Penyelenggara belum dicatat'}</span>
-                  </div>
-                  <span
-                    class="font-mono text-artha-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-artha-gold-highlight"
-                    aria-hidden="true"
-                  >
-                    →
-                  </span>
-                </div>
-              </a>
-            ))}
-          </div>
-        </section>
-      )
-    }
+    <RelatedAchievements relatedAchievements={safeRelated} />
 
     <!-- Navigasi Bawah -->
     <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-artha-steel pt-8">

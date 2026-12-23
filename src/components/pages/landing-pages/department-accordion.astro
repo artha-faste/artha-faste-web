@@ -1,7 +1,10 @@
 ---
 import { getAssetUrl } from '../../../lib/directus';
+import { getLocaleFromUrl, useTranslations } from '../../../i18n/utils';
 
 const { departments = [], members = [] } = Astro.props;
+const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale);
 
 const safeDepartments = Array.isArray(departments) ? departments : [];
 const safeMembers = Array.isArray(members) ? members : [];
@@ -31,17 +34,17 @@ function getInitials(name) {
   class="border-b border-artha-steel bg-artha-obsidian"
   aria-labelledby="departments-accordion-heading"
 >
-  <div class="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+  <div class="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20" data-reveal>
     <!-- Heading Tengah -->
     <div class="mx-auto max-w-2xl text-center">
       <p class="font-mono text-xs uppercase tracking-[0.18em] text-artha-gold">
-        02 // Struktur Divisi
+        {t('landing.deptKicker')}
       </p>
       <h2
         id="departments-accordion-heading"
         class="mt-2 font-display text-3xl font-bold uppercase tracking-tight text-artha-text sm:text-4xl"
       >
-        Departemen.
+        {t('landing.deptTitle')}
       </h2>
       <p class="mt-2 text-sm text-artha-secondary sm:text-base">
         Divisi kerja yang menopang riset teknis, navigasi, hingga kemitraan tim.

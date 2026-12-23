@@ -1,7 +1,10 @@
 ---
 import { getAssetUrl } from '../../../lib/directus';
+import { getLocaleFromUrl, useTranslations } from '../../../i18n/utils';
 
 const { partners = [] } = Astro.props;
+const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale);
 const safePartners = Array.isArray(partners) ? partners : [];
 ---
 
@@ -11,13 +14,13 @@ const safePartners = Array.isArray(partners) ? partners : [];
       class="bg-artha-obsidian"
       aria-labelledby="partner-strip-heading"
     >
-      <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8" data-reveal>
         <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <h2
             id="partner-strip-heading"
             class="shrink-0 font-mono text-xs uppercase tracking-[0.18em] text-artha-muted"
           >
-            Mitra & Dukungan
+            {t('landing.partnersTitle')}
           </h2>
 
           <ul class="flex flex-wrap items-center gap-6 sm:gap-8">

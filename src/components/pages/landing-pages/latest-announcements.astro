@@ -1,8 +1,11 @@
 ---
 import { getAssetUrl } from '../../../lib/directus';
 import { formatDateID } from '../../../lib/format';
+import { getLocaleFromUrl, localizePath, useTranslations } from '../../../i18n/utils';
 
 const { posts = [] } = Astro.props;
+const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale);
 const safePosts = Array.isArray(posts) ? posts : [];
 ---
 
@@ -12,17 +15,17 @@ const safePosts = Array.isArray(posts) ? posts : [];
   aria-labelledby="announcements-heading"
   data-announcement-carousel
 >
-  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20" data-reveal>
     <!-- Heading Tengah -->
     <div class="mx-auto max-w-2xl text-center">
       <p class="font-mono text-xs uppercase tracking-[0.18em] text-artha-gold">
-        04 // Informasi Publik
+        {t('landing.announcementsKicker')}
       </p>
       <h2
         id="announcements-heading"
         class="mt-2 font-display text-3xl font-bold uppercase tracking-tight text-artha-text sm:text-4xl"
       >
-        Pengumuman & Berita.
+        {t('landing.announcementsTitle')}
       </h2>
       <p class="mt-2 text-sm text-artha-secondary sm:text-base">
         Publikasi terbaru seputar riset, pengumuman, dan aktivitas tim Artha Faste.
@@ -35,10 +38,10 @@ const safePosts = Array.isArray(posts) ? posts : [];
           <!-- Kontrol Panah Kiri/Kanan -->
           <div class="mb-4 flex items-center justify-between gap-4">
             <a
-              href="/berita"
+              href={localizePath('/berita', locale)}
               class="inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-wider text-artha-secondary hover:text-artha-gold-highlight"
             >
-              <span>Semua berita</span>
+              <span>{t('landing.announcementsAll')}</span>
               <span aria-hidden="true">→</span>
             </a>
 
