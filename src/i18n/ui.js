@@ -42,8 +42,11 @@ export const ui = {
     'common.resetFilter': 'Reset Filter',
 
     'hero.kicker': 'TIM RISET KAPAL AUTONOMUS // FASTE UIN SUSKA RIAU',
-    'hero.ctaPrimary': 'Lihat Purwarupa Gen-1',
-    'hero.ctaSecondary': 'Tentang Tim',
+    'hero.headline': 'Navigate Beyond Boundaries',
+    'hero.subheadline':
+      'Building Connections, Exploring Opportunities, and Moving Forward Together.',
+    'hero.ctaPrimary': 'Explore ARTHA',
+    'hero.ctaSecondary': 'Discover Our Community',
     'hero.scrollHint': 'Gulir ke bawah',
 
     'landing.profileKicker': '01 // PROFIL & PURWARUPA',
@@ -236,8 +239,11 @@ export const ui = {
     'common.resetFilter': 'Reset Filter',
 
     'hero.kicker': 'AUTONOMOUS VESSEL RESEARCH TEAM // FASTE UIN SUSKA RIAU',
-    'hero.ctaPrimary': 'Explore Gen-1 Prototype',
-    'hero.ctaSecondary': 'About the Team',
+    'hero.headline': 'Navigate Beyond Boundaries',
+    'hero.subheadline':
+      'Building Connections, Exploring Opportunities, and Moving Forward Together.',
+    'hero.ctaPrimary': 'Explore ARTHA',
+    'hero.ctaSecondary': 'Discover Our Community',
     'hero.scrollHint': 'Scroll down',
 
     'landing.profileKicker': '01 // PROFILE & PROTOTYPE',

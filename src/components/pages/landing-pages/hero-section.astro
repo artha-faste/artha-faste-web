@@ -7,26 +7,13 @@ const locale = getLocaleFromUrl(Astro.url);
 const t = useTranslations(locale);
 
 const siteName = settings?.site_name || 'Artha Faste';
-const headline =
-  settings?.tagline ||
-  (locale === 'en'
-    ? 'Autonomous vessel research with maritime engineering precision.'
-    : 'Riset kapal autonomus dengan presisi teknik maritim.');
 const hashtags = settings?.hashtags || '';
-
 const oprecOpen = Boolean(settings?.oprec_open);
-const primaryHref = localizePath(oprecOpen ? '/oprec' : '/riset-purwarupa', locale);
-const primaryLabel = oprecOpen
-  ? t('departemen.joinOprec')
-  : t('hero.ctaPrimary');
 
-const proposalUrl = settings?.proposal_pdf_url || null;
-const tertiaryHref = proposalUrl || '#pengumuman';
-const tertiaryLabel = proposalUrl
-  ? t('sponsor.proposal')
-  : t('landing.announcementsTitle');
+const exploreHref = '#profil-singkat';
+const communityHref = localizePath(oprecOpen ? '/oprec' : '/struktur', locale);
 
-const heroImageUrl = settings?.hero_image
+const cmsHeroUrl = settings?.hero_image
   ? getAssetUrl(settings.hero_image, {
       width: 1600,
       height: 900,
@@ -35,92 +22,99 @@ const heroImageUrl = settings?.hero_image
       quality: 85,
     })
   : '';
+const heroSrc = cmsHeroUrl || '/images/hero-vessel-3d.jpg';
 ---
 
 <section
-  class="relative flex min-h-[90vh] items-center justify-center overflow-hidden border-b border-artha-steel bg-artha-obsidian"
+  class="relative flex min-h-[90vh] items-center overflow-hidden bg-navy-deep"
   aria-labelledby="hero-heading"
 >
-  <!-- Background Image + Dark Gradient Overlay (Tanpa Lazy Load) -->
-  {
-    heroImageUrl ? (
-      <img
-        src={heroImageUrl}
-        alt={`Dokumentasi tim riset kapal ${siteName}`}
-        class="absolute inset-0 h-full w-full object-cover"
-        width="1600"
-        height="900"
-        loading="eager"
-        fetchpriority="high"
-      />
-    ) : (
-      <div
-        class="absolute inset-0 bg-[linear-gradient(to_right,#2a2f3726_1px,transparent_1px),linear-gradient(to_bottom,#2a2f3726_1px,transparent_1px)] bg-[size:32px_32px]"
-        aria-hidden="true"
-      />
-    )
-  }
+  <!-- True Interactive 3D Autonomous Research Vessel & Ocean Environment -->
+  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <!-- Static Fallback Image (visible only if WebGL is unsupported or while 3D model loads) -->
+    <img
+      src={heroSrc}
+      alt={`Kapal riset autonomus ${siteName} di lautan`}
+      class="h-full w-full scale-[1.04] object-cover object-[70%_center] transition-opacity duration-700 lg:object-center"
+      width="1920"
+      height="1080"
+      loading="eager"
+      fetchpriority="high"
+      data-hero-fallback
+    />
 
-  <div
-    class="absolute inset-0 bg-gradient-to-b from-artha-obsidian/85 via-artha-obsidian/75 to-artha-obsidian"
-    aria-hidden="true"
-  />
+    <!-- WebGL Three.js Canvas Mount -->
+    <div
+      data-hero-3d
+      class="absolute inset-0 h-full w-full"
+    />
 
-  <!-- Konten Tengah -->
-  <div class="animate-fade-up relative z-10 mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 lg:px-8">
-    <p class="font-mono text-xs uppercase tracking-[0.22em] text-artha-gold">
-      FASTE UIN SUSKA RIAU // {siteName.toUpperCase()}
-    </p>
+    <!-- Directional Atmospheric Depth & Readability Scrim (Left-weighted, leaves vessel crisp) -->
+    <div
+      class="absolute inset-0 bg-gradient-to-r from-navy-deep/90 via-navy-deep/50 to-navy-deep/10 lg:via-navy-deep/35 lg:to-transparent"
+    />
+    <div
+      class="absolute inset-0 bg-gradient-to-t from-navy-deep via-transparent to-navy-deep/30"
+    />
+    <!-- Subtle Sea Mist Near Lower Horizon -->
+    <div
+      class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-navy-deep via-navy-deep/60 to-transparent"
+    />
+  </div>
 
-    <h1
-      id="hero-heading"
-      class="mt-4 font-display text-4xl font-bold uppercase leading-[1.02] tracking-tight text-artha-text sm:text-6xl lg:text-7xl"
-    >
-      {headline}
-    </h1>
+  <!-- Left Content Column -->
+  <div class="relative z-10 mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+    <div class="animate-fade-up max-w-xl lg:max-w-2xl">
+      <div class="inline-flex items-center gap-2.5 rounded-full border border-pearl-white/20 bg-navy-deep/60 px-4 py-1.5 backdrop-blur-md">
+        <span class="h-2 w-2 rounded-full bg-royal-gold" aria-hidden="true" />
+        <span class="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-pearl-white/95">
+          {t('hero.kicker')}
+        </span>
+      </div>
 
-    {
-      hashtags && (
-        <p class="mt-4 font-mono text-xs tracking-wider text-artha-secondary sm:text-sm">
-          {hashtags}
-        </p>
-      )
-    }
-
-    <!-- Maksimal 3 Tombol -->
-    <div class="mt-9 flex flex-wrap items-center justify-center gap-3">
-      <a
-        href="#profil-singkat"
-        class="inline-flex min-h-11 items-center justify-center rounded-sm border border-artha-steel bg-artha-obsidian/80 px-5 py-2.5 text-sm font-medium text-artha-text transition-colors duration-150 hover:border-artha-bronze hover:bg-artha-gunmetal"
+      <h1
+        id="hero-heading"
+        class="mt-6 font-display text-4xl font-extrabold uppercase leading-[1.06] tracking-tight text-pearl-white sm:text-5xl lg:text-6xl"
       >
-        {t('hero.ctaSecondary')}
-      </a>
+        NAVIGATE <span class="text-royal-gold">BEYOND</span> BOUNDARIES
+      </h1>
 
-      <a
-        href={primaryHref}
-        class="inline-flex min-h-11 items-center justify-center gap-2 rounded-sm bg-artha-gold px-5 py-2.5 text-sm font-semibold text-artha-obsidian transition-colors duration-150 hover:bg-artha-gold-highlight"
-      >
-        <span>{primaryLabel}</span>
-        <span aria-hidden="true">→</span>
-      </a>
+      <p class="mt-5 max-w-lg text-base leading-relaxed text-pearl-white/85 sm:text-lg">
+        {t('hero.subheadline')}
+      </p>
 
-      <a
-        href={tertiaryHref}
-        target={proposalUrl ? '_blank' : undefined}
-        rel={proposalUrl ? 'noopener noreferrer' : undefined}
-        class="inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border border-artha-steel bg-artha-carbon px-5 py-2.5 text-sm font-medium text-artha-text transition-colors duration-150 hover:border-artha-bronze hover:bg-artha-gunmetal"
-      >
-        <span>{tertiaryLabel}</span>
-        {proposalUrl && <span aria-hidden="true">↗</span>}
-      </a>
+      {
+        hashtags && (
+          <p class="mt-4 font-mono text-xs tracking-wider text-sky-blue">
+            {hashtags}
+          </p>
+        )
+      }
+
+      <div class="mt-8 flex flex-wrap items-center gap-3.5">
+        <a
+          href={exploreHref}
+          class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-royal-gold px-6 py-3 text-sm font-semibold text-navy-deep shadow-[var(--shadow-gold-glow)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-artha-gold-highlight"
+        >
+          <span>{t('hero.ctaPrimary')}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+
+        <a
+          href={communityHref}
+          class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-pearl-white/25 bg-navy-deep/55 px-6 py-3 text-sm font-semibold text-pearl-white backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-royal-gold/70 hover:bg-navy-deep/80"
+        >
+          <span>{t('hero.ctaSecondary')}</span>
+        </a>
+      </div>
     </div>
   </div>
 
-  <!-- Indikator Panah Bawah -->
+  <!-- Smooth Scroll Cue -->
   <a
     href="#profil-singkat"
-    class="absolute bottom-6 left-1/2 z-10 inline-flex h-11 w-11 -translate-x-1/2 items-center justify-center rounded-full border border-artha-steel bg-artha-carbon/80 text-artha-secondary transition-colors duration-150 hover:border-artha-gold hover:text-artha-gold-highlight"
-    aria-label="Gulir ke Profil Singkat"
+    class="absolute bottom-6 left-1/2 z-10 inline-flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border border-pearl-white/20 bg-navy-deep/60 text-pearl-white/80 backdrop-blur-md transition-all duration-150 hover:border-royal-gold hover:text-royal-gold"
+    aria-label={t('hero.scrollHint')}
   >
     <svg
       class="h-4 w-4"
@@ -130,7 +124,16 @@ const heroImageUrl = settings?.hero_image
       stroke-width="1.75"
       aria-hidden="true"
     >
-      <path d="M8 3v10M4 9l4 4 4-4" stroke-linecap="square" />
+      <path d="M8 3v10M4 9l4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
     </svg>
   </a>
 </section>
+
+<script>
+  import { initHeroOcean3D } from '../../../scripts/hero-ocean-3d.js';
+
+  const hero3dContainer = document.querySelector('[data-hero-3d]');
+  if (hero3dContainer) {
+    initHeroOcean3D(hero3dContainer);
+  }
+</script>

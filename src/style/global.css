@@ -1,24 +1,42 @@
-@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap");
 @import "tailwindcss";
 
 @theme {
-  --color-artha-obsidian: #0a0b0d;
-  --color-artha-carbon: #121418;
-  --color-artha-gunmetal: #1a1e24;
-  --color-artha-steel: #2a2f37;
-  --color-artha-gold: #d9a520;
-  --color-artha-gold-highlight: #f2c94c;
-  --color-artha-bronze: #8c6209;
-  --color-artha-text: #f1f2f4;
-  --color-artha-secondary: #9ba1aa;
-  --color-artha-muted: #858d98;
-  --color-artha-success: #22c55e;
-  --color-artha-warning: #f2c94c;
-  --color-artha-info: #38bdf8;
+  /* Core ARTHA Maritime Palette */
+  --color-navy-deep: #0b1420;
+  --color-royal-gold: #d9a52e;
+  --color-ocean-blue: #1264b5;
+  --color-sky-blue: #79b9ef;
+  --color-pearl-white: #f5f3ed;
+  --color-silver-grey: #a7b1bc;
 
-  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
-  --font-body: "IBM Plex Sans", Arial, sans-serif;
+  /* Semantic & Existing Token Mapping */
+  --color-artha-obsidian: #0b1420;
+  --color-artha-carbon: #111d2e;
+  --color-artha-gunmetal: #18273c;
+  --color-artha-steel: #273b54;
+  --color-artha-gold: #d9a52e;
+  --color-artha-gold-highlight: #ecc154;
+  --color-artha-bronze: #9e7316;
+  --color-artha-ocean: #1264b5;
+  --color-artha-sky: #79b9ef;
+  --color-artha-pearl: #f5f3ed;
+  --color-artha-text: #f5f3ed;
+  --color-artha-secondary: #a7b1bc;
+  --color-artha-muted: #7f8c9a;
+  --color-artha-success: #22c55e;
+  --color-artha-warning: #ecc154;
+  --color-artha-info: #79b9ef;
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", "Manrope", Arial, sans-serif;
+  --font-body: "Manrope", "Plus Jakarta Sans", Arial, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
+
+  /* Shadows & Radii */
+  --shadow-maritime: 0 18px 40px -15px rgba(11, 20, 32, 0.35);
+  --shadow-pearl: 0 14px 34px -12px rgba(11, 20, 32, 0.12);
+  --shadow-gold-glow: 0 10px 28px -8px rgba(217, 165, 46, 0.32);
 }
 
 @layer base {
@@ -30,7 +48,7 @@
 
   html {
     color-scheme: dark;
-    background: #0a0b0d;
+    background: #0b1420;
     scroll-behavior: smooth;
   }
 
@@ -38,9 +56,9 @@
     min-width: 320px;
     margin: 0;
     overflow-x: hidden;
-    background: #0a0b0d;
-    color: #f1f2f4;
-    font-family: "IBM Plex Sans", Arial, sans-serif;
+    background: #0b1420;
+    color: #f5f3ed;
+    font-family: "Manrope", "Plus Jakarta Sans", Arial, sans-serif;
     text-rendering: optimizeLegibility;
   }
 
@@ -51,10 +69,10 @@
   h5,
   h6 {
     margin: 0;
-    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
-    font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: 0.015em;
+    font-family: "Plus Jakarta Sans", "Manrope", Arial, sans-serif;
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
     overflow-wrap: break-word;
   }
 
@@ -76,43 +94,145 @@
   }
 
   :focus-visible {
-    outline: 2px solid #f2c94c;
+    outline: 2px solid #d9a52e;
     outline-offset: 3px;
   }
 
   ::selection {
-    background: #d9a520;
-    color: #0a0b0d;
+    background: #d9a52e;
+    color: #0b1420;
   }
 
+  /* Glassmorphic Sticky Navbar */
   .site-navbar {
-    background: transparent;
+    background: rgba(11, 20, 32, 0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom-color: rgba(121, 185, 239, 0.14);
     transition:
-      background-color 180ms ease,
-      border-color 180ms ease;
+      background-color 220ms ease,
+      border-color 220ms ease,
+      box-shadow 220ms ease;
   }
 
   .site-navbar[data-scrolled="true"] {
-    background: rgba(10, 11, 13, 0.95);
-    border-bottom-color: #2a2f37;
+    background: rgba(11, 20, 32, 0.9);
+    border-bottom-color: rgba(121, 185, 239, 0.22);
+    box-shadow: 0 10px 30px -12px rgba(5, 10, 18, 0.65);
   }
 
   [hidden] {
     display: none !important;
   }
 
+  /* Design System Surfaces & Cards */
+  .surface-navy {
+    background: #0b1420;
+    color: #f5f3ed;
+  }
+
+  .surface-ocean {
+    background: linear-gradient(160deg, #1264b5 0%, #0d3d73 55%, #0b1420 100%);
+    color: #f5f3ed;
+  }
+
+  .surface-pearl {
+    background: #f5f3ed;
+    color: #0b1420;
+  }
+
+  .glass-navy {
+    background: rgba(17, 29, 46, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(121, 185, 239, 0.18);
+    box-shadow: var(--shadow-maritime);
+  }
+
+  .glass-ocean {
+    background: rgba(11, 20, 32, 0.42);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(245, 243, 237, 0.18);
+    box-shadow: var(--shadow-maritime);
+  }
+
+  .card-pearl {
+    background: #ffffff;
+    border: 1px solid rgba(11, 20, 32, 0.1);
+    box-shadow: var(--shadow-pearl);
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 220ms ease;
+  }
+
+  .card-pearl:hover {
+    transform: translateY(-3px);
+    border-color: rgba(18, 100, 181, 0.35);
+    box-shadow: 0 20px 40px -15px rgba(11, 20, 32, 0.18);
+  }
+
+  .card-maritime {
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 220ms ease,
+      box-shadow 220ms ease;
+  }
+
+  .card-maritime:hover {
+    transform: translateY(-3px);
+    border-color: rgba(217, 165, 46, 0.55);
+    box-shadow: var(--shadow-maritime);
+  }
+
+  /* Unified Layout & Blueprint Grid Utilities */
+  .container-artha {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-artha {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-artha {
+      padding-inline: 2rem;
+    }
+  }
+
+  .bg-nautical-grid {
+    background-image:
+      linear-gradient(to right, rgba(121, 185, 239, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(121, 185, 239, 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .bg-nautical-grid-light {
+    background-image:
+      linear-gradient(to right, rgba(18, 100, 181, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(18, 100, 181, 0.07) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* Prose Content Styling */
   .prose {
     max-width: 65ch;
     overflow-wrap: break-word;
-    color: #d6d9df;
-    font-family: "IBM Plex Sans", Arial, sans-serif;
+    color: #dbe3ec;
+    font-family: "Manrope", Arial, sans-serif;
     line-height: 1.75;
   }
 
   .prose :where(h2, h3, h4) {
-    color: #f1f2f4;
-    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
-    line-height: 1.15;
+    color: #f5f3ed;
+    font-family: "Plus Jakarta Sans", Arial, sans-serif;
+    line-height: 1.2;
   }
 
   .prose :where(h2) {
@@ -130,41 +250,41 @@
   }
 
   .prose :where(a) {
-    color: #d9a520;
-    text-decoration-color: #8c6209;
+    color: #d9a52e;
+    text-decoration-color: #9e7316;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
   }
 
   .prose :where(a:hover) {
-    color: #f2c94c;
+    color: #ecc154;
   }
 
   .prose :where(strong, b) {
-    color: #f1f2f4;
+    color: #f5f3ed;
   }
 
   .prose :where(blockquote) {
-    border-left: 2px solid #d9a520;
+    border-left: 2px solid #d9a52e;
     padding-left: 1rem;
-    color: #f1f2f4;
+    color: #f5f3ed;
   }
 
   .prose :where(code) {
-    border: 1px solid #2a2f37;
+    border: 1px solid #273b54;
     border-radius: 0.25rem;
-    background: #121418;
+    background: #111d2e;
     padding: 0.125rem 0.375rem;
-    color: #f2c94c;
+    color: #ecc154;
     font-family: "JetBrains Mono", monospace;
     font-size: 0.875em;
   }
 
   .prose :where(pre) {
     overflow-x: auto;
-    border: 1px solid #2a2f37;
-    border-radius: 0.375rem;
-    background: #121418;
+    border: 1px solid #273b54;
+    border-radius: 0.5rem;
+    background: #111d2e;
     padding: 1rem;
   }
 
@@ -177,8 +297,8 @@
   .prose :where(img) {
     max-width: 100%;
     height: auto;
-    border: 1px solid #2a2f37;
-    border-radius: 0.375rem;
+    border: 1px solid #273b54;
+    border-radius: 0.5rem;
   }
 
   .prose :where(table) {
@@ -190,21 +310,21 @@
   }
 
   .prose :where(th, td) {
-    border: 1px solid #2a2f37;
+    border: 1px solid #273b54;
     padding: 0.625rem 0.75rem;
     text-align: left;
   }
 
   .prose :where(th) {
-    background: #121418;
-    color: #f1f2f4;
+    background: #111d2e;
+    color: #f5f3ed;
   }
 
   /* Lightweight GPU-composited animations */
   @keyframes arthaFadeUp {
     from {
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(12px);
     }
     to {
       opacity: 1;
@@ -212,20 +332,70 @@
     }
   }
 
-  .animate-fade-up {
-    animation: arthaFadeUp 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  @keyframes arthaFloatShip {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) rotate(-0.6deg);
+    }
+    50% {
+      transform: translate3d(0, -7px, 0) rotate(0.8deg);
+    }
   }
 
-  html[data-reveal-ready='true'] [data-reveal] {
+  @keyframes arthaWaveDrift {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(-24px, 3px, 0);
+    }
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes arthaBeaconPulse {
+    0%,
+    100% {
+      opacity: 0.45;
+      transform: scale(0.95);
+    }
+    50% {
+      opacity: 0.95;
+      transform: scale(1.12);
+    }
+  }
+
+  .animate-fade-up {
+    animation: arthaFadeUp 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-float-ship {
+    animation: arthaFloatShip 5.5s ease-in-out infinite;
+  }
+
+  .animate-wave-slow {
+    animation: arthaWaveDrift 9s ease-in-out infinite;
+  }
+
+  .animate-wave-fast {
+    animation: arthaWaveDrift 6.5s ease-in-out infinite reverse;
+  }
+
+  .animate-beacon {
+    animation: arthaBeaconPulse 3.2s ease-in-out infinite;
+  }
+
+  html[data-reveal-ready="true"] [data-reveal] {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(14px);
     transition:
-      opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 440ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 440ms cubic-bezier(0.22, 1, 0.36, 1);
     transition-delay: var(--reveal-delay, 0ms);
   }
 
-  html[data-reveal-ready='true'] [data-reveal='visible'] {
+  html[data-reveal-ready="true"] [data-reveal="visible"] {
     opacity: 1;
     transform: translateY(0);
   }

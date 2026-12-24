@@ -32,7 +32,7 @@ const safeVessels = Array.isArray(vessels) ? vessels : [];
         const progress = calcOverallProgress(vessel?.milestones);
 
         return (
-          <article class="group grid grid-cols-1 border border-artha-steel bg-artha-carbon transition-colors duration-150 hover:border-artha-bronze lg:grid-cols-12" data-reveal>
+          <article class="glass-navy card-maritime group grid grid-cols-1 overflow-hidden rounded-2xl lg:grid-cols-12" data-reveal>
             <div class="border-b border-artha-steel bg-artha-obsidian lg:col-span-7 lg:border-b-0 lg:border-r">
               <a
                 href={localizePath(`/riset-purwarupa/${vessel?.slug}`, locale)}

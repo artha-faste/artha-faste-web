@@ -7,140 +7,283 @@ const { posts = [] } = Astro.props;
 const locale = getLocaleFromUrl(Astro.url);
 const t = useTranslations(locale);
 const safePosts = Array.isArray(posts) ? posts : [];
+
+const leadPost = safePosts.find((p) => p?.is_featured === true) ?? safePosts[0] ?? null;
+const otherPosts = leadPost
+  ? safePosts.filter((p) => p?.slug !== leadPost?.slug).slice(0, 6)
+  : [];
+
+const categoryVisual = {
+  riset: { label: 'RESEARCH LOG', accent: 'from-[#0B1420] via-[#102A49] to-[#1264B5]' },
+  kegiatan: { label: 'FIELD ACTIVITY', accent: 'from-[#0B1420] via-[#133554] to-[#1A5280]' },
+  pengumuman: { label: 'ANNOUNCEMENT', accent: 'from-[#111D2E] via-[#19304C] to-[#234368]' },
+  edukasi: { label: 'TECHNICAL BRIEF', accent: 'from-[#0B1420] via-[#11314E] to-[#0E4A80]' },
+  prestasi: { label: 'ACHIEVEMENT', accent: 'from-[#0B1420] via-[#1A293D] to-[#7A5610]/70' },
+};
 ---
 
 <section
   id="pengumuman"
-  class="border-b border-artha-steel bg-artha-obsidian"
+  class="surface-pearl border-b border-navy-deep/10"
   aria-labelledby="announcements-heading"
   data-announcement-carousel
 >
-  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20" data-reveal>
-    <!-- Heading Tengah -->
-    <div class="mx-auto max-w-2xl text-center">
-      <p class="font-mono text-xs uppercase tracking-[0.18em] text-artha-gold">
-        {t('landing.announcementsKicker')}
-      </p>
-      <h2
-        id="announcements-heading"
-        class="mt-2 font-display text-3xl font-bold uppercase tracking-tight text-artha-text sm:text-4xl"
-      >
-        {t('landing.announcementsTitle')}
-      </h2>
-      <p class="mt-2 text-sm text-artha-secondary sm:text-base">
-        Publikasi terbaru seputar riset, pengumuman, dan aktivitas tim Artha Faste.
-      </p>
+  <div class="container-artha py-16 sm:py-20 lg:py-24" data-reveal>
+    <div class="flex flex-col gap-4 border-b border-navy-deep/10 pb-8 lg:flex-row lg:items-end lg:justify-between">
+      <div>
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-ocean-blue">
+          {t('landing.announcementsKicker')}
+        </p>
+        <h2
+          id="announcements-heading"
+          class="mt-2 font-display text-3xl font-bold tracking-tight text-navy-deep sm:text-4xl lg:text-5xl"
+        >
+          {t('landing.announcementsTitle')}
+        </h2>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a
+          href={localizePath('/berita', locale)}
+          class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-navy-deep/15 bg-white px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-ocean-blue shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:border-ocean-blue"
+        >
+          <span>{t('landing.announcementsAll')}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
     </div>
 
     {
-      safePosts.length > 0 ? (
-        <div class="mt-10">
-          <!-- Kontrol Panah Kiri/Kanan -->
-          <div class="mb-4 flex items-center justify-between gap-4">
+      leadPost ? (
+        <div class="mt-10 space-y-8">
+          <!-- Editorial Lead Article (12-Column Horizontal Spotlight) -->
+          <article class="card-pearl group grid grid-cols-1 overflow-hidden rounded-2xl lg:grid-cols-12">
             <a
-              href={localizePath('/berita', locale)}
-              class="inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-wider text-artha-secondary hover:text-artha-gold-highlight"
+              href={localizePath(`/berita/${leadPost?.slug}`, locale)}
+              class="relative block aspect-video w-full overflow-hidden bg-navy-deep lg:col-span-7 lg:aspect-auto lg:min-h-[340px]"
             >
-              <span>{t('landing.announcementsAll')}</span>
-              <span aria-hidden="true">→</span>
-            </a>
-
-            <div class="flex items-center gap-2">
-              <button
-                type="button"
-                class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-sm border border-artha-steel bg-artha-carbon text-artha-text transition-colors duration-150 hover:border-artha-gold hover:text-artha-gold-highlight"
-                data-carousel-prev
-                aria-label="Geser berita sebelumnya"
-              >
-                ←
-              </button>
-              <button
-                type="button"
-                class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-sm border border-artha-steel bg-artha-carbon text-artha-text transition-colors duration-150 hover:border-artha-gold hover:text-artha-gold-highlight"
-                data-carousel-next
-                aria-label="Geser berita berikutnya"
-              >
-                →
-              </button>
-            </div>
-          </div>
-
-          <!-- Horizontal Carousel Track -->
-          <div
-            class="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2"
-            data-carousel-track
-          >
-            {safePosts.map((post) => {
-              const coverUrl = post?.cover_image
-                ? getAssetUrl(post.cover_image, {
-                    width: 720,
-                    height: 405,
+              {leadPost?.cover_image ? (
+                <img
+                  src={getAssetUrl(leadPost.cover_image, {
+                    width: 1080,
+                    height: 608,
                     fit: 'cover',
                     format: 'webp',
-                    quality: 82,
-                  })
-                : '';
-
-              return (
-                <article
-                  class="group flex w-[85%] shrink-0 snap-start flex-col border border-artha-steel bg-artha-carbon sm:w-[48%] lg:w-[calc((100%-3rem)/3)]"
-                  data-carousel-card
-                >
-                  <a
-                    href={`/berita/${post?.slug}`}
-                    class="flex h-full flex-col"
+                    quality: 85,
+                  })}
+                  alt={leadPost?.title || 'Artikel utama'}
+                  class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  width="1080"
+                  height="608"
+                  loading="lazy"
+                />
+              ) : (
+                <div class="relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-navy-deep via-[#102A49] to-ocean-blue/80 p-7">
+                  <svg
+                    class="pointer-events-none absolute -bottom-6 -right-6 h-56 w-80 text-sky-blue/20"
+                    viewBox="0 0 320 200"
+                    fill="none"
+                    aria-hidden="true"
                   >
-                    <!-- Gambar 16:9 di Atas -->
-                    <div class="aspect-video w-full overflow-hidden bg-artha-carbon">
-                      {coverUrl ? (
-                        <img
-                          src={coverUrl}
-                          alt={post?.title || 'Sampul berita'}
-                          class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                          width="720"
-                          height="405"
-                          loading="lazy"
-                        />
-                      ) : (
-                        <div class="flex h-full w-full items-end bg-[linear-gradient(to_right,#2a2f3722_1px,transparent_1px),linear-gradient(to_bottom,#2a2f3722_1px,transparent_1px)] bg-[size:16px_16px] p-4">
-                          <span class="font-mono text-[11px] uppercase tracking-wider text-artha-muted">
-                            {post?.category || 'PUBLIKASI'}
-                          </span>
-                        </div>
-                      )}
-                    </div>
+                    <circle cx="220" cy="100" r="76" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" />
+                    <circle cx="220" cy="100" r="46" stroke="#D9A52E" stroke-opacity="0.4" stroke-width="1.25" />
+                    <path d="M24 148 L96 140 L256 140 L294 128 L272 162 L44 162 Z" stroke="currentColor" stroke-width="1.5" />
+                    <path d="M108 140 L124 114 L204 114 L222 140" stroke="#D9A52E" stroke-opacity="0.55" stroke-width="1.25" />
+                    <path d="M12 176 Q 88 162, 164 176 T 310 172" stroke="currentColor" stroke-width="1.25" opacity="0.65" />
+                  </svg>
 
-                    <!-- Blok Solid Artha Gold + Teks Obsidian di Bawah -->
-                    <div class="flex flex-1 flex-col justify-between bg-artha-gold p-5 text-artha-obsidian transition-colors duration-150 group-hover:bg-artha-gold-highlight">
-                      <div>
-                        <p class="font-mono text-[11px] font-medium uppercase tracking-wider text-artha-obsidian/80">
-                          {formatDateID(post?.published_at)} • {post?.category || 'Umum'}
-                        </p>
+                  <div class="relative z-10 flex items-center justify-between font-mono text-xs text-sky-blue">
+                    <span>ARTHA FASTE // {leadPost?.category?.toUpperCase() || 'RISET'}</span>
+                    <span class="rounded-full border border-royal-gold/40 bg-royal-gold/15 px-3 py-0.5 text-royal-gold">
+                      {t('posts.featured')}
+                    </span>
+                  </div>
 
-                        <h3 class="mt-2 font-display text-2xl font-bold uppercase leading-snug tracking-tight text-artha-obsidian">
-                          {post?.title || 'Judul berita'}
-                        </h3>
+                  <div class="relative z-10 my-auto max-w-md border-l-2 border-royal-gold pl-4">
+                    <p class="font-mono text-[11px] uppercase tracking-widest text-royal-gold">
+                      Maritime Research Dispatch
+                    </p>
+                    <p class="mt-1 font-display text-2xl font-bold text-pearl-white">
+                      {leadPost?.title}
+                    </p>
+                  </div>
 
-                        <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-artha-obsidian/85">
-                          {post?.excerpt || 'Ringkasan berita belum tersedia.'}
-                        </p>
-                      </div>
+                  <span class="relative z-10 font-mono text-[11px] text-silver-grey">
+                    {formatDateID(leadPost?.published_at, locale)}
+                  </span>
+                </div>
+              )}
+            </a>
 
-                      <div class="mt-4 flex items-center justify-between border-t border-artha-obsidian/20 pt-3 font-mono text-xs font-semibold uppercase tracking-wider text-artha-obsidian">
-                        <span>Baca Selengkapnya</span>
-                        <span aria-hidden="true">→</span>
-                      </div>
-                    </div>
+            <div class="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+                  <span class="rounded-md bg-royal-gold px-2.5 py-0.5 font-semibold uppercase text-navy-deep">
+                    {t('posts.featured')}
+                  </span>
+                  <span class="rounded-md bg-ocean-blue/10 px-2.5 py-0.5 font-semibold uppercase text-ocean-blue">
+                    {leadPost?.category || 'Umum'}
+                  </span>
+                  <span class="text-navy-deep/55">
+                    {formatDateID(leadPost?.published_at, locale)}
+                  </span>
+                </div>
+
+                <h3 class="mt-4 font-display text-2xl font-bold leading-snug tracking-tight text-navy-deep sm:text-3xl">
+                  <a
+                    href={localizePath(`/berita/${leadPost?.slug}`, locale)}
+                    class="transition-colors group-hover:text-ocean-blue"
+                  >
+                    {leadPost?.title}
                   </a>
-                </article>
-              );
-            })}
-          </div>
+                </h3>
+
+                {leadPost?.excerpt && (
+                  <p class="mt-3 text-sm leading-relaxed text-navy-deep/75 sm:text-base">
+                    {leadPost.excerpt}
+                  </p>
+                )}
+              </div>
+
+              <div class="mt-6 border-t border-navy-deep/10 pt-4">
+                <a
+                  href={localizePath(`/berita/${leadPost?.slug}`, locale)}
+                  class="inline-flex min-h-11 items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-ocean-blue transition-colors hover:text-royal-gold"
+                >
+                  <span>{t('posts.readFeatured')}</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Balanced Grid / Carousel for Remaining Articles -->
+          {otherPosts.length > 0 && (
+            <div>
+              <div class="mb-4 flex items-center justify-end gap-2">
+                <button
+                  type="button"
+                  class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-navy-deep/15 bg-white text-navy-deep shadow-sm transition-colors hover:border-ocean-blue hover:text-ocean-blue"
+                  data-carousel-prev
+                  aria-label="Geser berita sebelumnya"
+                >
+                  ←
+                </button>
+                <button
+                  type="button"
+                  class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-navy-deep/15 bg-white text-navy-deep shadow-sm transition-colors hover:border-ocean-blue hover:text-ocean-blue"
+                  data-carousel-next
+                  aria-label="Geser berita berikutnya"
+                >
+                  →
+                </button>
+              </div>
+
+              <div
+                class="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2"
+                data-carousel-track
+              >
+                {otherPosts.map((post) => {
+                  const coverUrl = post?.cover_image
+                    ? getAssetUrl(post.cover_image, {
+                        width: 720,
+                        height: 405,
+                        fit: 'cover',
+                        format: 'webp',
+                        quality: 82,
+                      })
+                    : '';
+                  const catKey = (post?.category || 'riset').toLowerCase();
+                  const visual = categoryVisual[catKey] ?? categoryVisual.riset;
+
+                  return (
+                    <article
+                      class="card-pearl group flex w-[85%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl sm:w-[48%] lg:w-[calc((100%-3rem)/3)]"
+                      data-carousel-card
+                    >
+                      <a
+                        href={localizePath(`/berita/${post?.slug}`, locale)}
+                        class="flex h-full flex-col"
+                      >
+                        <div class="relative aspect-video w-full overflow-hidden bg-navy-deep">
+                          {coverUrl ? (
+                            <img
+                              src={coverUrl}
+                              alt={post?.title || 'Sampul berita'}
+                              class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                              width="720"
+                              height="405"
+                              loading="lazy"
+                            />
+                          ) : (
+                            <div class={`relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br ${visual.accent} p-5`}>
+                              <!-- Minimalist Technical Maritime Illustration -->
+                              <svg
+                                class="pointer-events-none absolute -bottom-4 -right-4 h-36 w-52 text-sky-blue/20"
+                                viewBox="0 0 220 140"
+                                fill="none"
+                                aria-hidden="true"
+                              >
+                                <circle cx="150" cy="70" r="54" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" />
+                                <circle cx="150" cy="70" r="32" stroke="#D9A52E" stroke-opacity="0.35" stroke-width="1" />
+                                <path d="M18 112 Q 70 96, 120 112 T 215 108" stroke="currentColor" stroke-width="1.5" />
+                                <path d="M36 126 Q 90 112, 145 124 T 215 120" stroke="currentColor" stroke-width="1" opacity="0.6" />
+                              </svg>
+
+                              <span class="relative z-10 font-mono text-[10px] uppercase tracking-widest text-royal-gold">
+                                {visual.label}
+                              </span>
+                              <span class="relative z-10 font-display text-lg font-bold leading-snug text-pearl-white">
+                                {post?.title}
+                              </span>
+                            </div>
+                          )}
+                        </div>
+
+                        <div class="flex flex-1 flex-col justify-between p-6">
+                          <div>
+                            <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                              <span class="rounded-md bg-ocean-blue/10 px-2.5 py-0.5 font-semibold uppercase text-ocean-blue">
+                                {post?.category || 'Umum'}
+                              </span>
+                              <span class="text-navy-deep/55">
+                                {formatDateID(post?.published_at, locale)}
+                              </span>
+                            </div>
+
+                            <h3 class="mt-3 font-display text-xl font-bold leading-snug tracking-tight text-navy-deep transition-colors group-hover:text-ocean-blue">
+                              {post?.title || 'Judul pengumuman'}
+                            </h3>
+
+                            {post?.excerpt && (
+                              <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-navy-deep/70">
+                                {post.excerpt}
+                              </p>
+                            )}
+                          </div>
+
+                          <div class="mt-5 flex items-center justify-between border-t border-navy-deep/10 pt-3 font-mono text-xs font-semibold uppercase tracking-wider text-ocean-blue">
+                            <span>{t('common.readMore')}</span>
+                            <span
+                              class="transition-transform duration-150 group-hover:translate-x-1"
+                              aria-hidden="true"
+                            >
+                              →
+                            </span>
+                          </div>
+                        </div>
+                      </a>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </div>
       ) : (
-        <div class="mt-10 rounded-sm border border-artha-steel bg-artha-carbon p-6 text-center">
-          <p class="text-sm text-artha-secondary">
-            Belum ada pengumuman atau berita yang dipublikasikan.
+        <div class="card-pearl mt-10 rounded-2xl p-8 text-center">
+          <p class="text-sm text-navy-deep/75">
+            Belum ada berita atau pengumuman yang diterbitkan.
           </p>
         </div>
       )

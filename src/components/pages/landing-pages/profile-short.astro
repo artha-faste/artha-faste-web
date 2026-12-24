@@ -15,7 +15,7 @@ const coverUrl = vessel?.cover_image
       format: 'webp',
       quality: 85,
     })
-  : '';
+  : '/images/hero-vessel-3d.jpg';
 const statusMeta = getVesselStatusMeta(vessel?.development_status, locale);
 const progress = calcOverallProgress(vessel?.milestones);
 const aboutShort =
@@ -26,104 +26,96 @@ const hashtags = settings?.hashtags || '';
 
 <section
   id="profil-singkat"
-  class="border-b border-artha-steel bg-artha-obsidian"
+  class="surface-pearl border-b border-navy-deep/10"
   aria-labelledby="profile-short-heading"
 >
-  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20" data-reveal>
-    <!-- Heading Tengah -->
-    <div class="mx-auto max-w-2xl text-center">
-      <p class="font-mono text-xs uppercase tracking-[0.18em] text-artha-gold">
-        {t('landing.profileKicker')}
-      </p>
-      <h2
-        id="profile-short-heading"
-        class="mt-2 font-display text-3xl font-bold uppercase tracking-tight text-artha-text sm:text-4xl"
-      >
-        {t('footer.profile')}
-      </h2>
-      <p class="mt-2 text-sm text-artha-secondary sm:text-base">
-        Mengenal tim riset kapal Artha Faste dan perkembangan unit purwarupa aktif.
+  <div class="container-artha py-16 sm:py-20 lg:py-24" data-reveal>
+    <div class="flex flex-col gap-4 border-b border-navy-deep/10 pb-8 lg:flex-row lg:items-end lg:justify-between">
+      <div>
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-ocean-blue">
+          {t('landing.profileKicker')}
+        </p>
+        <h2
+          id="profile-short-heading"
+          class="mt-2 font-display text-3xl font-bold tracking-tight text-navy-deep sm:text-4xl lg:text-5xl"
+        >
+          {t('footer.profile')}
+        </h2>
+      </div>
+      <p class="max-w-lg text-sm leading-relaxed text-navy-deep/70 sm:text-base">
+        Mengenal tim riset kapal otonom Artha Faste dan perkembangan unit purwarupa aktif.
       </p>
     </div>
 
-    <!-- Split 2 Kolom -->
-    <div class="mt-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-      <!-- Kiri: Kartu Visual Purwarupa Gen-1 -->
-      <div class="lg:col-span-6">
+    <div class="mt-10 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
+      <!-- Kiri: Kartu Purwarupa Unggulan -->
+      <div class="flex lg:col-span-6">
         {
           vessel ? (
-            <article class="border border-artha-steel bg-artha-carbon">
+            <article class="card-pearl flex w-full flex-col overflow-hidden rounded-2xl">
               <a
                 href={localizePath(`/riset-purwarupa/${vessel?.slug}`, locale)}
-                class="block aspect-video w-full overflow-hidden border-b border-artha-steel bg-artha-obsidian"
+                class="relative block aspect-video w-full overflow-hidden bg-navy-deep"
               >
-                {coverUrl ? (
-                  <img
-                    src={coverUrl}
-                    alt={`Purwarupa ${vessel?.name || 'Artha Faste'}`}
-                    class="h-full w-full object-cover"
-                    width="960"
-                    height="540"
-                    loading="lazy"
-                  />
-                ) : (
-                  <div class="flex h-full w-full flex-col justify-between bg-[linear-gradient(to_right,#2a2f3722_1px,transparent_1px),linear-gradient(to_bottom,#2a2f3722_1px,transparent_1px)] bg-[size:20px_20px] p-5">
-                    <div class="flex items-center justify-between font-mono text-xs text-artha-muted">
-                      <span>{vessel?.code || 'AF-G1'}</span>
-                      <span>{vessel?.generation || 'Gen-1'}</span>
-                    </div>
-                    <p class="my-auto font-display text-2xl uppercase text-artha-text">
-                      {vessel?.name || 'Artha Gen-1'}
-                    </p>
-                    <span class="font-mono text-[11px] text-artha-muted">
-                      16:9 RENDER / PHOTO PLACEHOLDER
+                <img
+                  src={coverUrl}
+                  alt={`Purwarupa ${vessel?.name || 'Artha Faste'}`}
+                  class="h-full w-full object-cover transition-transform duration-300 hover:scale-[1.03]"
+                  width="960"
+                  height="540"
+                  loading="lazy"
+                />
+                <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-navy-deep/70 to-transparent" />
+                <div class="absolute bottom-3 left-4 flex items-center gap-2">
+                  {vessel?.code && (
+                    <span class="rounded-md bg-navy-deep/85 px-2.5 py-1 font-mono text-xs font-semibold text-pearl-white backdrop-blur-md">
+                      {vessel.code}
                     </span>
-                  </div>
-                )}
-              </a>
-
-              <div class="p-5 sm:p-6">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div class="flex items-center gap-2">
-                    {vessel?.code && (
-                      <span class="rounded-sm border border-artha-steel bg-artha-obsidian px-2 py-0.5 font-mono text-xs text-artha-text">
-                        {vessel.code}
-                      </span>
-                    )}
-                    <span
-                      class={`rounded-sm border px-2.5 py-0.5 font-mono text-xs ${statusMeta.badgeClass}`}
-                    >
-                      {statusMeta.label}
-                    </span>
-                  </div>
-
-                  <span class="font-mono text-xs font-semibold tabular-nums text-artha-gold-highlight">
-                    {progress}%
+                  )}
+                  <span
+                    class={`rounded-md border px-2.5 py-1 font-mono text-xs font-medium backdrop-blur-md ${statusMeta.badgeClass} bg-navy-deep/85`}
+                  >
+                    {statusMeta.label}
                   </span>
                 </div>
+              </a>
 
-                <h3 class="mt-3 font-display text-2xl font-bold uppercase tracking-tight text-artha-text">
-                  {vessel?.name || 'Purwarupa'}
-                </h3>
+              <div class="flex flex-1 flex-col justify-between p-6 sm:p-8">
+                <div>
+                  <div class="flex items-baseline justify-between gap-4">
+                    <h3 class="font-display text-2xl font-bold tracking-tight text-navy-deep sm:text-3xl">
+                      {vessel?.name || 'Purwarupa Gen-1'}
+                    </h3>
+                    <span class="font-mono text-sm font-bold tabular-nums text-ocean-blue">
+                      {progress}%
+                    </span>
+                  </div>
 
-                <div
-                  class="mt-3 h-1.5 w-full overflow-hidden rounded-sm border border-artha-steel bg-artha-obsidian"
-                  role="progressbar"
-                  aria-valuenow={progress}
-                  aria-valuemin="0"
-                  aria-valuemax="100"
-                  aria-label={`Progres ${vessel?.name || 'purwarupa'}`}
-                >
+                  {vessel?.summary && (
+                    <p class="mt-2.5 text-sm leading-relaxed text-navy-deep/75">
+                      {vessel.summary}
+                    </p>
+                  )}
+
                   <div
-                    class="h-full bg-artha-gold"
-                    style={`width: ${progress}%`}
-                  />
+                    class="mt-5 h-2 w-full overflow-hidden rounded-full bg-navy-deep/10"
+                    role="progressbar"
+                    aria-valuenow={progress}
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-label={`Progres ${vessel?.name || 'purwarupa'}`}
+                  >
+                    <div
+                      class="h-full rounded-full bg-gradient-to-r from-ocean-blue to-sky-blue"
+                      style={`width: ${progress}%`}
+                    />
+                  </div>
                 </div>
 
-                <div class="mt-4">
+                <div class="mt-6 border-t border-navy-deep/10 pt-4">
                   <a
                     href={localizePath(`/riset-purwarupa/${vessel?.slug}`, locale)}
-                    class="inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-wider text-artha-gold transition-colors duration-150 hover:text-artha-gold-highlight"
+                    class="inline-flex min-h-11 items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-ocean-blue transition-colors duration-150 hover:text-royal-gold"
                   >
                     <span>{t('landing.vesselSpec')}</span>
                     <span aria-hidden="true">→</span>
@@ -132,11 +124,8 @@ const hashtags = settings?.hashtags || '';
               </div>
             </article>
           ) : (
-            <div class="border border-artha-steel bg-artha-carbon p-6">
-              <p class="font-mono text-xs uppercase text-artha-muted">
-                EMPTY STATE // VESSEL
-              </p>
-              <p class="mt-2 text-sm text-artha-secondary">
+            <div class="card-pearl flex w-full items-center justify-center rounded-2xl p-8 text-center">
+              <p class="text-sm text-navy-deep/70">
                 Belum ada purwarupa unggulan yang dipublikasikan.
               </p>
             </div>
@@ -144,32 +133,67 @@ const hashtags = settings?.hashtags || '';
         }
       </div>
 
-      <!-- Kanan: Apa itu Artha Faste? -->
-      <div class="lg:col-span-6">
-        <div class="border-l-2 border-artha-gold pl-5 sm:pl-6">
-          <h3 class="font-display text-3xl font-bold uppercase tracking-tight text-artha-text sm:text-4xl">
-            Apa itu Artha Faste?
-          </h3>
+      <!-- Kanan: Editorial Profil Organisasi -->
+      <div class="flex lg:col-span-6">
+        <div class="flex w-full flex-col justify-between rounded-2xl border border-navy-deep/10 bg-white p-7 shadow-[var(--shadow-pearl)] sm:p-9">
+          <div>
+            <div class="inline-flex items-center gap-2 rounded-full bg-ocean-blue/10 px-3.5 py-1">
+              <span class="h-1.5 w-1.5 rounded-full bg-royal-gold" aria-hidden="true" />
+              <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-ocean-blue">
+                {settings?.site_name || 'Artha Faste'}
+              </span>
+            </div>
 
-          <p class="mt-4 text-base leading-relaxed text-artha-secondary sm:text-lg">
-            {aboutShort}
-          </p>
+            <h3 class="mt-5 font-display text-3xl font-bold tracking-tight text-navy-deep sm:text-4xl">
+              Riset Kapal Otonom Berbasis Kolaborasi Teknik
+            </h3>
 
-          {
-            hashtags && (
-              <p class="mt-4 font-mono text-xs tracking-wider text-artha-muted">
-                {hashtags}
-              </p>
-            )
-          }
+            <p class="mt-4 text-base leading-relaxed text-navy-deep/80 sm:text-lg">
+              {aboutShort}
+            </p>
 
-          <div class="mt-6">
+            <div class="mt-6 grid grid-cols-2 gap-4 border-y border-navy-deep/10 py-5">
+              <div>
+                <p class="font-mono text-[11px] uppercase tracking-wider text-navy-deep/55">
+                  Fokus Utama
+                </p>
+                <p class="mt-1 font-display text-base font-bold text-navy-deep">
+                  Autonomous Navigation
+                </p>
+              </div>
+              <div>
+                <p class="font-mono text-[11px] uppercase tracking-wider text-navy-deep/55">
+                  Platform Riset
+                </p>
+                <p class="mt-1 font-display text-base font-bold text-navy-deep">
+                  Marine &amp; Hull Engineering
+                </p>
+              </div>
+            </div>
+
+            {
+              hashtags && (
+                <p class="mt-5 font-mono text-xs tracking-wider text-ocean-blue">
+                  {hashtags}
+                </p>
+              )
+            }
+          </div>
+
+          <div class="mt-7 flex flex-wrap gap-3">
             <a
               href={localizePath('/tentang', locale)}
-              class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-artha-steel bg-artha-carbon px-5 py-2.5 text-sm font-medium text-artha-text transition-colors duration-150 hover:border-artha-gold hover:text-artha-gold-highlight"
+              class="inline-flex min-h-11 items-center gap-2 rounded-xl bg-navy-deep px-5 py-2.5 text-sm font-semibold text-pearl-white transition-all duration-150 hover:-translate-y-0.5 hover:bg-ocean-blue"
             >
               <span>{t('landing.profileMore')}</span>
               <span aria-hidden="true">→</span>
+            </a>
+
+            <a
+              href={localizePath('/riset-purwarupa', locale)}
+              class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-navy-deep/15 bg-pearl-white px-5 py-2.5 text-sm font-semibold text-navy-deep transition-all duration-150 hover:-translate-y-0.5 hover:border-ocean-blue"
+            >
+              <span>{t('footer.research')}</span>
             </a>
           </div>
         </div>

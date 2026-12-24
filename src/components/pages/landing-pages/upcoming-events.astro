@@ -1,6 +1,6 @@
 ---
 import { getAssetUrl } from '../../../lib/directus';
-import { getLocaleFromUrl, useTranslations } from '../../../i18n/utils';
+import { getLocaleFromUrl, localizePath, useTranslations } from '../../../i18n/utils';
 
 const { posts = [], milestones = [] } = Astro.props;
 const locale = getLocaleFromUrl(Astro.url);
@@ -19,7 +19,9 @@ function getMonthDay(dateStr) {
   if (Number.isNaN(date.getTime())) {
     return { month: 'TARGET', day: '—' };
   }
-  const month = new Intl.DateTimeFormat('id-ID', { month: 'short' })
+  const month = new Intl.DateTimeFormat(locale === 'en' ? 'en-US' : 'id-ID', {
+    month: 'short',
+  })
     .format(date)
     .toUpperCase();
   const day = String(date.getDate()).padStart(2, '0');
@@ -27,143 +29,279 @@ function getMonthDay(dateStr) {
 }
 
 const fallbackMilestones = safeMilestones.slice(0, 3);
+const hasEvents = eventPosts.length > 0;
+const activeItems = hasEvents ? eventPosts : fallbackMilestones;
+const isSingle = activeItems.length === 1;
+const gridColsClass =
+  activeItems.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3';
 ---
 
 <section
-  class="border-b border-artha-steel bg-artha-obsidian"
+  class="surface-ocean border-b border-white/10"
   aria-labelledby="upcoming-events-heading"
 >
-  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20" data-reveal>
-    <!-- Heading Tengah -->
-    <div class="mx-auto max-w-2xl text-center">
-      <p class="font-mono text-xs uppercase tracking-[0.18em] text-artha-gold">
-        {t('landing.upcomingKicker')}
-      </p>
-      <h2
-        id="upcoming-events-heading"
-        class="mt-2 font-display text-3xl font-bold uppercase tracking-tight text-artha-text sm:text-4xl"
-      >
-        {t('landing.upcomingTitle')}
-      </h2>
-      <p class="mt-2 text-sm text-artha-secondary sm:text-base">
-        Agenda kegiatan mendatang atau target tahapan pengembangan purwarupa terdekat.
+  <div class="container-artha py-16 sm:py-20 lg:py-24" data-reveal>
+    <div class="flex flex-col gap-4 border-b border-white/15 pb-8 lg:flex-row lg:items-end lg:justify-between">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-royal-gold">
+          {t('landing.upcomingKicker')}
+        </p>
+        <h2
+          id="upcoming-events-heading"
+          class="mt-2 font-display text-3xl font-bold tracking-tight text-pearl-white sm:text-4xl lg:text-5xl"
+        >
+          {t('landing.upcomingTitle')}
+        </h2>
+      </div>
+      <p class="max-w-lg text-sm leading-relaxed text-pearl-white/80 sm:text-base">
+        Linimasa kegiatan riset dan tahapan pengembangan purwarupa kapal Artha Faste.
       </p>
     </div>
 
     {
-      eventPosts.length > 0 ? (
-        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {eventPosts.map((item) => {
+      hasEvents ? (
+        isSingle ? (
+          /* Featured Event Layout when only 1 agenda is available */
+          (() => {
+            const item = eventPosts[0];
             const { month, day } = getMonthDay(item?.event_date);
             const coverUrl = item?.cover_image
               ? getAssetUrl(item.cover_image, {
-                  width: 720,
-                  height: 480,
+                  width: 960,
+                  height: 540,
                   fit: 'cover',
                   format: 'webp',
-                  quality: 82,
+                  quality: 85,
                 })
               : '';
 
             return (
-              <article class="group relative flex min-h-80 flex-col justify-between overflow-hidden border border-artha-steel bg-artha-carbon p-5 transition-colors duration-150 hover:border-artha-bronze">
-                {coverUrl ? (
-                  <img
-                    src={coverUrl}
-                    alt={item?.title || 'Agenda Artha Faste'}
-                    class="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                    width="720"
-                    height="480"
-                    loading="lazy"
-                  />
-                ) : (
-                  <div
-                    class="absolute inset-0 bg-[linear-gradient(to_right,#2a2f3722_1px,transparent_1px),linear-gradient(to_bottom,#2a2f3722_1px,transparent_1px)] bg-[size:20px_20px]"
-                    aria-hidden="true"
-                  />
-                )}
-
-                <div
-                  class="absolute inset-0 bg-gradient-to-t from-artha-obsidian via-artha-obsidian/80 to-artha-obsidian/45"
+              <div class="relative mt-10 border-l-2 border-royal-gold pl-5 sm:pl-7">
+                <span
+                  class="absolute -left-[7px] top-6 h-3 w-3 rounded-full border-2 border-royal-gold bg-navy-deep"
                   aria-hidden="true"
                 />
 
-                <!-- Pojok Kiri Atas: Bulan + Angka Tanggal Besar -->
-                <div class="relative z-10 flex items-start justify-between">
-                  <div class="border border-artha-steel bg-artha-obsidian/90 px-3 py-2 text-center">
-                    <span class="block font-mono text-[10px] uppercase tracking-widest text-artha-secondary">
-                      {month}
-                    </span>
-                    <span class="block font-display text-3xl font-bold leading-none text-artha-gold-highlight">
-                      {day}
-                    </span>
+                <article class="glass-ocean card-maritime grid grid-cols-1 overflow-hidden rounded-2xl lg:grid-cols-12">
+                  <div class="relative flex flex-col justify-between bg-navy-deep/70 p-6 sm:p-8 lg:col-span-5">
+                    {coverUrl ? (
+                      <img
+                        src={coverUrl}
+                        alt={item?.title || 'Agenda Artha Faste'}
+                        class="absolute inset-0 h-full w-full object-cover opacity-45"
+                        width="960"
+                        height="540"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div
+                        class="absolute inset-0 bg-gradient-to-br from-ocean-blue/40 via-navy-deep to-navy-deep"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <div class="relative z-10 flex items-center justify-between gap-3">
+                      <div class="inline-flex items-center gap-2.5 rounded-xl border border-white/20 bg-navy-deep/85 px-4 py-2 font-mono text-sm backdrop-blur-md">
+                        <span class="text-xl font-bold text-royal-gold">{day}</span>
+                        <span class="text-xs uppercase tracking-wider text-sky-blue">{month}</span>
+                      </div>
+
+                      <span class="rounded-full border border-royal-gold/40 bg-navy-deep/80 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-royal-gold">
+                        {item?.event_htm ? `HTM: ${item.event_htm}` : 'Terjadwal'}
+                      </span>
+                    </div>
+
+                    <div class="relative z-10 mt-10 space-y-1.5 font-mono text-xs text-pearl-white/85">
+                      {item?.event_location && <p>Lokasi: {item.event_location}</p>}
+                      {item?.event_time && <p>Waktu: {item.event_time}</p>}
+                    </div>
                   </div>
 
-                  {item?.event_htm && (
-                    <span class="rounded-sm border border-artha-bronze bg-artha-obsidian/90 px-2.5 py-1 font-mono text-[11px] uppercase text-artha-gold-highlight">
-                      HTM: {item.event_htm}
-                    </span>
-                  )}
-                </div>
+                  <div class="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
+                    <div>
+                      <p class="font-mono text-xs uppercase tracking-wider text-sky-blue">
+                        Agenda Terdekat
+                      </p>
+                      <h3 class="mt-2 font-display text-2xl font-bold leading-snug tracking-tight text-pearl-white sm:text-3xl">
+                        <a
+                          href={localizePath(`/berita/${item?.slug}`, locale)}
+                          class="transition-colors duration-150 hover:text-royal-gold"
+                        >
+                          {item?.title || 'Agenda Kegiatan'}
+                        </a>
+                      </h3>
+                      {item?.excerpt && (
+                        <p class="mt-3 text-sm leading-relaxed text-pearl-white/85 sm:text-base">
+                          {item.excerpt}
+                        </p>
+                      )}
+                    </div>
 
-                <!-- Bawah: Judul, Lokasi, Waktu -->
-                <div class="relative z-10 mt-10">
-                  <h3 class="font-display text-2xl font-bold uppercase leading-snug tracking-tight text-artha-text">
-                    <a
-                      href={`/berita/${item?.slug}`}
-                      class="transition-colors duration-150 hover:text-artha-gold-highlight"
-                    >
-                      {item?.title || 'Agenda Kegiatan'}
-                    </a>
-                  </h3>
-
-                  <div class="mt-3 space-y-1 font-mono text-xs text-artha-secondary">
-                    {item?.event_location && <p>Lokasi: {item.event_location}</p>}
-                    {item?.event_time && <p>Waktu: {item.event_time}</p>}
+                    <div class="mt-6 border-t border-white/15 pt-4">
+                      <a
+                        href={localizePath(`/berita/${item?.slug}`, locale)}
+                        class="inline-flex min-h-11 items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-royal-gold transition-colors hover:text-pearl-white"
+                      >
+                        <span>{t('common.readMore')}</span>
+                        <span aria-hidden="true">→</span>
+                      </a>
+                    </div>
                   </div>
-                </div>
-              </article>
+                </article>
+              </div>
             );
-          })}
-        </div>
+          })()
+        ) : (
+          /* Adaptive 2-col or 3-col Timeline */
+          <div class="relative mt-12">
+            <div
+              class="pointer-events-none absolute inset-x-6 top-6 hidden h-px bg-gradient-to-r from-royal-gold/60 via-sky-blue/50 to-white/20 md:block"
+              aria-hidden="true"
+            />
+
+            <div class={`grid grid-cols-1 gap-6 ${gridColsClass}`}>
+              {eventPosts.map((item, idx) => {
+                const { month, day } = getMonthDay(item?.event_date);
+                const coverUrl = item?.cover_image
+                  ? getAssetUrl(item.cover_image, {
+                      width: 720,
+                      height: 405,
+                      fit: 'cover',
+                      format: 'webp',
+                      quality: 82,
+                    })
+                  : '';
+
+                return (
+                  <div class="relative pt-0 md:pt-12">
+                    <div
+                      class="absolute left-6 top-4 hidden h-4 w-4 -translate-x-1/2 items-center justify-center rounded-full border-2 border-royal-gold bg-navy-deep md:flex"
+                      aria-hidden="true"
+                    >
+                      <span class="h-1.5 w-1.5 rounded-full bg-royal-gold" />
+                    </div>
+
+                    <article class="glass-ocean card-maritime flex h-full flex-col overflow-hidden rounded-2xl">
+                      {coverUrl && (
+                        <div class="aspect-video w-full overflow-hidden bg-navy-deep">
+                          <img
+                            src={coverUrl}
+                            alt={item?.title || 'Agenda Artha Faste'}
+                            class="h-full w-full object-cover"
+                            width="720"
+                            height="405"
+                            loading="lazy"
+                          />
+                        </div>
+                      )}
+
+                      <div class="flex flex-1 flex-col justify-between p-6">
+                        <div>
+                          <div class="flex items-center justify-between gap-3">
+                            <div class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-navy-deep/75 px-3 py-1.5 font-mono text-xs">
+                              <span class="font-bold text-royal-gold">{day}</span>
+                              <span class="text-sky-blue">{month}</span>
+                            </div>
+
+                            {item?.event_htm ? (
+                              <span class="rounded-full border border-royal-gold/40 bg-navy-deep/70 px-3 py-1 font-mono text-[11px] uppercase text-royal-gold">
+                                HTM: {item.event_htm}
+                              </span>
+                            ) : (
+                              <span class="font-mono text-[11px] uppercase text-pearl-white/60">
+                                FASE {String(idx + 1).padStart(2, '0')}
+                              </span>
+                            )}
+                          </div>
+
+                          <h3 class="mt-4 font-display text-2xl font-bold leading-snug tracking-tight text-pearl-white">
+                            <a
+                              href={localizePath(`/berita/${item?.slug}`, locale)}
+                              class="transition-colors duration-150 hover:text-royal-gold"
+                            >
+                              {item?.title || 'Agenda Kegiatan'}
+                            </a>
+                          </h3>
+
+                          <div class="mt-3 space-y-1 font-mono text-xs text-pearl-white/75">
+                            {item?.event_location && <p>{item.event_location}</p>}
+                            {item?.event_time && <p>{item.event_time}</p>}
+                          </div>
+                        </div>
+
+                        <div class="mt-5 border-t border-white/15 pt-4">
+                          <a
+                            href={localizePath(`/berita/${item?.slug}`, locale)}
+                            class="inline-flex min-h-10 items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-royal-gold transition-colors hover:text-pearl-white"
+                          >
+                            <span>{t('common.readMore')}</span>
+                            <span aria-hidden="true">→</span>
+                          </a>
+                        </div>
+                      </div>
+                    </article>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )
       ) : fallbackMilestones.length > 0 ? (
-        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {fallbackMilestones.map((ms, idx) => (
-            <article class="flex min-h-64 flex-col justify-between border border-artha-steel bg-artha-carbon p-6">
-              <div class="flex items-start justify-between gap-2">
-                <div class="border border-artha-steel bg-artha-obsidian px-3 py-2 text-center">
-                  <span class="block font-mono text-[10px] uppercase tracking-widest text-artha-secondary">
-                    TAHAP
-                  </span>
-                  <span class="block font-display text-3xl font-bold leading-none text-artha-gold-highlight">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
+        <div class="relative mt-12">
+          <div
+            class="pointer-events-none absolute inset-x-6 top-6 hidden h-px bg-gradient-to-r from-royal-gold/60 via-sky-blue/50 to-white/20 md:block"
+            aria-hidden="true"
+          />
+
+          <div class={`grid grid-cols-1 gap-6 ${gridColsClass}`}>
+            {fallbackMilestones.map((m, idx) => (
+              <div class="relative pt-0 md:pt-12">
+                <div
+                  class="absolute left-6 top-4 hidden h-4 w-4 -translate-x-1/2 items-center justify-center rounded-full border-2 border-royal-gold bg-navy-deep md:flex"
+                  aria-hidden="true"
+                >
+                  <span class="h-1.5 w-1.5 rounded-full bg-royal-gold" />
                 </div>
 
-                {ms?.target_period && (
-                  <span class="rounded-sm border border-artha-steel bg-artha-obsidian px-2.5 py-1 font-mono text-xs text-artha-secondary">
-                    {ms.target_period}
-                  </span>
-                )}
-              </div>
+                <article class="glass-ocean card-maritime flex h-full flex-col justify-between rounded-2xl p-6">
+                  <div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="rounded-lg border border-white/15 bg-navy-deep/75 px-3 py-1 font-mono text-xs font-bold text-royal-gold">
+                        FASE {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <span class="font-mono text-xs text-sky-blue">
+                        {m?.target_date || '2026/2027'}
+                      </span>
+                    </div>
 
-              <div class="mt-6">
-                <h3 class="font-display text-2xl font-bold uppercase leading-snug text-artha-text">
-                  {ms?.title || 'Tahapan Riset'}
-                </h3>
-                {ms?.description && (
-                  <p class="mt-2 text-sm leading-relaxed text-artha-secondary">
-                    {ms.description}
-                  </p>
-                )}
+                    <h3 class="mt-4 font-display text-2xl font-bold leading-snug tracking-tight text-pearl-white">
+                      {m?.title || 'Tahapan Riset'}
+                    </h3>
+
+                    {m?.notes && (
+                      <p class="mt-2.5 text-sm leading-relaxed text-pearl-white/80">
+                        {m.notes}
+                      </p>
+                    )}
+                  </div>
+
+                  <div class="mt-6 border-t border-white/15 pt-4">
+                    <a
+                      href={localizePath('/riset-purwarupa', locale)}
+                      class="inline-flex min-h-10 items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-royal-gold transition-colors hover:text-pearl-white"
+                    >
+                      <span>{t('landing.vesselSpec')}</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                </article>
               </div>
-            </article>
-          ))}
+            ))}
+          </div>
         </div>
       ) : (
-        <div class="mt-10 rounded-sm border border-artha-steel bg-artha-carbon p-6 text-center">
-          <p class="text-sm text-artha-secondary">
-            Belum ada agenda kegiatan atau tahapan riset mendatang.
+        <div class="glass-ocean mt-10 rounded-2xl p-8 text-center">
+          <p class="text-sm text-pearl-white/85">
+            Belum ada agenda atau tahapan terdekat yang dipublikasikan.
           </p>
         </div>
       )
