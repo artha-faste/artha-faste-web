@@ -1,28 +1,42 @@
 ---
+import { getLocaleFromUrl, localizePath } from '../../i18n/utils';
+
 const { settings } = Astro.props;
+const locale = getLocaleFromUrl(Astro.url);
 const enabled = settings?.announcement_enabled === true;
-const text = settings?.announcement_text?.trim();
+const rawText = settings?.announcement_text?.trim() || '';
+const text = rawText.replace(/^DATA DUMMY\s*[—-]\s*/i, '');
 const url = settings?.announcement_url?.trim();
+const href = url ? localizePath(url, locale) : null;
 ---
 
 {
   enabled && text && (
     <aside
-      class="border-b border-artha-bronze/40 bg-artha-gold px-4 py-2 text-center text-sm font-medium text-artha-obsidian"
+      class="relative z-50 border-b border-royal-gold/25 bg-navy-deep px-4 py-2 text-center text-xs font-medium text-pearl-white sm:text-sm"
       aria-label="Pengumuman"
     >
-      {
-        url ? (
-          <a
-            class="inline-flex min-h-11 items-center justify-center underline decoration-artha-obsidian/50 underline-offset-4 hover:text-artha-obsidian"
-            href={url}
-          >
-            {text}
-          </a>
-        ) : (
-          <span class="inline-flex min-h-11 items-center justify-center">{text}</span>
-        )
-      }
+      <div class="mx-auto flex max-w-7xl items-center justify-center gap-2.5">
+        <span
+          class="h-1.5 w-1.5 shrink-0 rounded-full bg-royal-gold"
+          aria-hidden="true"
+        />
+        {
+          href ? (
+            <a
+              class="inline-flex min-h-8 items-center justify-center gap-1.5 text-pearl-white/90 transition-colors hover:text-royal-gold"
+              href={href}
+            >
+              <span>{text}</span>
+              <span class="font-mono text-xs text-royal-gold" aria-hidden="true">→</span>
+            </a>
+          ) : (
+            <span class="inline-flex min-h-8 items-center justify-center text-pearl-white/90">
+              {text}
+            </span>
+          )
+        }
+      </div>
     </aside>
   )
 }

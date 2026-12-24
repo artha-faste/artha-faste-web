@@ -11,10 +11,10 @@ const logoSrc =
 const siteName = settings?.site_name || 'Artha Faste';
 const ctaHref = localizePath(settings?.oprec_open ? '/oprec' : '/kontak', locale);
 const ctaText = settings?.oprec_open ? t('nav.join') : t('nav.contact');
-const currentPath = Astro.url.pathname;
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 
-const idHref = localizePath(currentPath, 'id');
-const enHref = localizePath(currentPath, 'en');
+const idHref = localizePath(Astro.url.pathname, 'id');
+const enHref = localizePath(Astro.url.pathname, 'en');
 
 const navLinks = [
   { href: localizePath('/riset-purwarupa', locale), label: t('nav.research') },
@@ -30,51 +30,80 @@ const aboutLinks = [
   { href: localizePath('/dosen-pembimbing', locale), label: t('nav.aboutAdvisors') },
   { href: localizePath('/contributor', locale), label: t('nav.aboutContributors') },
 ];
+
+const isActive = (href) => {
+  const normalized = href.replace(/\/$/, '') || '/';
+  return currentPath === normalized || (normalized !== '/' && normalized !== '/en' && currentPath.startsWith(`${normalized}/`));
+};
+
+const isAboutActive = aboutLinks.some((link) => isActive(link.href));
 ---
 
 <nav
-  class="site-navbar sticky top-0 z-50 border-b border-transparent"
+  class="site-navbar sticky top-0 z-50 border-b"
   aria-label="Navigasi utama"
   data-navbar
   data-scrolled="false"
 >
-  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+  <div class="mx-auto flex h-15 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
     <a
-      class="flex min-h-11 items-center gap-3 text-artha-text"
+      class="group flex min-h-11 items-center gap-3 text-pearl-white"
       href={localizePath('/', locale)}
       aria-label={`${siteName} — ${t('nav.homeLabel')}`}
     >
       <img
-        class="h-9 w-auto"
+        class="h-9 w-auto transition-transform duration-200 group-hover:scale-105"
         src={logoSrc}
         alt={`Logo ${siteName}`}
         width="36"
         height="36"
         loading="eager"
       />
-      <span class="font-display text-xl font-semibold uppercase tracking-wide">
-        {siteName}
-      </span>
+      <div class="flex flex-col">
+        <span class="font-display text-xl font-bold uppercase tracking-wider text-pearl-white">
+          {siteName}
+        </span>
+        <span class="hidden font-mono text-[9px] uppercase tracking-[0.2em] text-sky-blue/80 sm:block">
+          Maritime Research
+        </span>
+      </div>
     </a>
 
-    <div class="hidden items-center gap-1 lg:flex">
+    <div class="hidden items-center gap-1.5 lg:flex">
       <details class="group relative" data-desktop-dropdown>
         <summary
-          class="flex min-h-11 cursor-pointer list-none items-center gap-1 rounded-md px-3 text-sm font-medium text-artha-secondary hover:bg-artha-gunmetal hover:text-artha-text"
+          class={`flex min-h-10 cursor-pointer list-none items-center gap-1.5 rounded-lg px-3.5 text-sm font-medium transition-colors duration-150 ${
+            isAboutActive
+              ? 'bg-white/10 text-royal-gold'
+              : 'text-silver-grey hover:bg-white/5 hover:text-pearl-white'
+          }`}
           aria-label={`Menu ${t('nav.about')}`}
         >
-          {t('nav.about')}
-          <span aria-hidden="true" class="text-xs">⌄</span>
+          <span>{t('nav.about')}</span>
+          <svg
+            class="h-3.5 w-3.5 transition-transform duration-150 group-open:rotate-180"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            aria-hidden="true"
+          >
+            <path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
         </summary>
         <div
-          class="absolute left-0 top-full mt-2 w-64 border border-artha-steel bg-artha-carbon p-2 shadow-2xl"
+          class="glass-navy absolute left-0 top-full mt-2.5 w-60 rounded-xl p-1.5"
         >
           {
             aboutLinks.map((link) => (
               <a
-                class="block rounded-md px-3 py-3 text-sm text-artha-secondary hover:bg-artha-gunmetal hover:text-artha-text"
+                class={`block rounded-lg px-3.5 py-2.5 text-sm transition-colors duration-150 ${
+                  isActive(link.href)
+                    ? 'bg-royal-gold/15 font-medium text-royal-gold'
+                    : 'text-silver-grey hover:bg-white/5 hover:text-pearl-white'
+                }`}
                 href={link.href}
-                aria-current={currentPath === link.href ? 'page' : undefined}
+                aria-current={isActive(link.href) ? 'page' : undefined}
               >
                 {link.label}
               </a>
@@ -84,28 +113,41 @@ const aboutLinks = [
       </details>
 
       {
-        navLinks.map((link) => (
-          <a
-            class="flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-artha-secondary hover:bg-artha-gunmetal hover:text-artha-text"
-            href={link.href}
-            aria-current={currentPath === link.href ? 'page' : undefined}
-          >
-            {link.label}
-          </a>
-        ))
+        navLinks.map((link) => {
+          const active = isActive(link.href);
+          return (
+            <a
+              class={`relative flex min-h-10 items-center rounded-lg px-3.5 text-sm font-medium transition-colors duration-150 ${
+                active
+                  ? 'text-pearl-white'
+                  : 'text-silver-grey hover:bg-white/5 hover:text-pearl-white'
+              }`}
+              href={link.href}
+              aria-current={active ? 'page' : undefined}
+            >
+              <span>{link.label}</span>
+              {active && (
+                <span
+                  class="absolute inset-x-3.5 bottom-1 h-0.5 rounded-full bg-royal-gold"
+                  aria-hidden="true"
+                />
+              )}
+            </a>
+          );
+        })
       }
 
       <div
-        class="ml-2 flex items-center rounded-md border border-artha-steel bg-artha-carbon p-0.5 font-mono text-xs"
+        class="ml-2 flex items-center rounded-lg border border-white/10 bg-white/5 p-0.5 font-mono text-[11px]"
         role="group"
         aria-label="Language"
       >
         <a
           href={idHref}
-          class={`rounded-sm px-2 py-1.5 transition-colors ${
+          class={`rounded-md px-2 py-1 transition-colors ${
             locale === 'id'
-              ? 'bg-artha-gold font-semibold text-artha-obsidian'
-              : 'text-artha-secondary hover:text-artha-text'
+              ? 'bg-royal-gold font-semibold text-navy-deep'
+              : 'text-silver-grey hover:text-pearl-white'
           }`}
           aria-current={locale === 'id' ? 'true' : undefined}
         >
@@ -113,10 +155,10 @@ const aboutLinks = [
         </a>
         <a
           href={enHref}
-          class={`rounded-sm px-2 py-1.5 transition-colors ${
+          class={`rounded-md px-2 py-1 transition-colors ${
             locale === 'en'
-              ? 'bg-artha-gold font-semibold text-artha-obsidian'
-              : 'text-artha-secondary hover:text-artha-text'
+              ? 'bg-royal-gold font-semibold text-navy-deep'
+              : 'text-silver-grey hover:text-pearl-white'
           }`}
           aria-current={locale === 'en' ? 'true' : undefined}
         >
@@ -125,7 +167,7 @@ const aboutLinks = [
       </div>
 
       <a
-        class="ml-2 inline-flex min-h-11 items-center rounded-md bg-artha-gold px-4 text-sm font-semibold text-artha-obsidian transition-colors hover:bg-artha-gold-highlight"
+        class="ml-2 inline-flex min-h-10 items-center rounded-lg bg-royal-gold px-4 text-sm font-semibold text-navy-deep shadow-[var(--shadow-gold-glow)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-artha-gold-highlight"
         href={ctaHref}
       >
         {ctaText}
@@ -133,7 +175,7 @@ const aboutLinks = [
     </div>
 
     <button
-      class="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-md border border-artha-steel text-artha-text transition-colors duration-150 hover:bg-artha-gunmetal lg:hidden"
+      class="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-lg border border-white/15 bg-white/5 text-pearl-white transition-colors duration-150 hover:bg-white/10 lg:hidden"
       type="button"
       aria-expanded="false"
       aria-controls="mobile-navigation"
@@ -148,36 +190,46 @@ const aboutLinks = [
         stroke-width="1.75"
         aria-hidden="true"
       >
-        <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="square" />
+        <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
       </svg>
     </button>
   </div>
 
   <div
     id="mobile-navigation"
-    class="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-artha-steel bg-artha-obsidian px-4 py-4 lg:hidden"
+    class="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 bg-navy-deep/95 px-4 py-4 backdrop-blur-xl lg:hidden"
     data-navbar-menu
     hidden
   >
     <div class="mx-auto flex max-w-7xl flex-col gap-1">
-      <p class="px-3 py-2 font-mono text-xs uppercase tracking-widest text-artha-muted">
+      <p class="px-3 py-2 font-mono text-xs uppercase tracking-widest text-sky-blue">
         {t('nav.about')}
       </p>
       {
         aboutLinks.map((link) => (
           <a
-            class="flex min-h-11 items-center rounded-md px-3 text-base text-artha-secondary hover:bg-artha-gunmetal hover:text-artha-text"
+            class={`flex min-h-11 items-center rounded-lg px-3 text-base transition-colors ${
+              isActive(link.href)
+                ? 'bg-royal-gold/15 font-medium text-royal-gold'
+                : 'text-silver-grey hover:bg-white/5 hover:text-pearl-white'
+            }`}
             href={link.href}
           >
             {link.label}
           </a>
         ))
       }
+
+      <div class="my-1.5 h-px bg-white/10" aria-hidden="true" />
 
       {
         navLinks.map((link) => (
           <a
-            class="flex min-h-11 items-center rounded-md px-3 text-base text-artha-secondary hover:bg-artha-gunmetal hover:text-artha-text"
+            class={`flex min-h-11 items-center rounded-lg px-3 text-base transition-colors ${
+              isActive(link.href)
+                ? 'bg-royal-gold/15 font-medium text-royal-gold'
+                : 'text-silver-grey hover:bg-white/5 hover:text-pearl-white'
+            }`}
             href={link.href}
           >
             {link.label}
@@ -185,23 +237,23 @@ const aboutLinks = [
         ))
       }
 
-      <div class="mt-3 flex items-center gap-2 px-3">
+      <div class="mt-3 flex items-center gap-2 px-1">
         <a
           href={idHref}
-          class={`flex-1 rounded-md border py-2 text-center font-mono text-xs ${
+          class={`flex-1 rounded-lg border py-2.5 text-center font-mono text-xs transition-colors ${
             locale === 'id'
-              ? 'border-artha-gold bg-artha-gold font-semibold text-artha-obsidian'
-              : 'border-artha-steel bg-artha-carbon text-artha-secondary'
+              ? 'border-royal-gold bg-royal-gold font-semibold text-navy-deep'
+              : 'border-white/15 bg-white/5 text-silver-grey'
           }`}
         >
           Indonesia (ID)
         </a>
         <a
           href={enHref}
-          class={`flex-1 rounded-md border py-2 text-center font-mono text-xs ${
+          class={`flex-1 rounded-lg border py-2.5 text-center font-mono text-xs transition-colors ${
             locale === 'en'
-              ? 'border-artha-gold bg-artha-gold font-semibold text-artha-obsidian'
-              : 'border-artha-steel bg-artha-carbon text-artha-secondary'
+              ? 'border-royal-gold bg-royal-gold font-semibold text-navy-deep'
+              : 'border-white/15 bg-white/5 text-silver-grey'
           }`}
         >
           English (EN)
@@ -209,7 +261,7 @@ const aboutLinks = [
       </div>
 
       <a
-        class="mt-3 inline-flex min-h-11 items-center justify-center rounded-md bg-artha-gold px-4 text-sm font-semibold text-artha-obsidian hover:bg-artha-gold-highlight"
+        class="mt-3 inline-flex min-h-11 items-center justify-center rounded-lg bg-royal-gold px-4 text-sm font-semibold text-navy-deep transition-colors hover:bg-artha-gold-highlight"
         href={ctaHref}
       >
         {ctaText}
