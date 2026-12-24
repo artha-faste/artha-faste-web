@@ -62,7 +62,7 @@ const colorItems = safeItems.filter((item) => item?.element_type === 'warna');
           </div>
 
           <div class="mt-4 flex items-center justify-between border-t border-artha-steel pt-3 font-mono text-[11px] uppercase tracking-wider text-artha-muted">
-            <span>MARK // {siteName.toUpperCase()}</span>
+            <span>{siteName.toUpperCase()}</span>
             <span>DARK SURFACE</span>
           </div>
         </div>
@@ -206,16 +206,10 @@ const colorItems = safeItems.filter((item) => item?.element_type === 'warna');
             </div>
           ) : (
             <div class="rounded-sm border border-artha-steel bg-artha-carbon p-6 sm:p-8">
-              <p class="font-mono text-xs uppercase tracking-wider text-artha-muted">
-                EMPTY STATE // LOGO MEANINGS
-              </p>
               <p class="mt-2 text-base font-medium text-artha-text">
                 Belum ada filosofi logo yang dipublikasikan.
               </p>
-              <p class="mt-1 text-sm text-artha-secondary">
-                Tambahkan entri simbol dan warna pada koleksi <code class="font-mono text-artha-text">logo_meanings</code> di Directus.
-              </p>
-            </div>
+              </div>
           )
         }
       </div>

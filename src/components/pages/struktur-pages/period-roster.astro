@@ -1,4 +1,4 @@
----
+﻿---
 import MemberCard from './member-card.astro';
 
 const { periods = [], departments = [], members = [] } = Astro.props;
@@ -126,16 +126,10 @@ const defaultPeriodId = defaultPeriod ? String(defaultPeriod.id) : '';
                 </div>
               ) : (
                 <div class="rounded-sm border border-artha-steel bg-artha-carbon p-6 sm:p-8">
-                  <p class="font-mono text-xs uppercase tracking-wider text-artha-muted">
-                    EMPTY STATE // PERIOD {period?.label || pid}
-                  </p>
                   <p class="mt-2 text-base font-medium text-artha-text">
                     Belum ada data pengurus yang dipublikasikan pada periode ini.
                   </p>
-                  <p class="mt-1 text-sm text-artha-secondary">
-                    Tambahkan anggota dengan relasi periode ini pada koleksi <code class="font-mono text-artha-text">members</code> di Directus.
-                  </p>
-                </div>
+                  </div>
               )}
             </div>
           );
@@ -144,16 +138,10 @@ const defaultPeriodId = defaultPeriod ? String(defaultPeriod.id) : '';
     </div>
   ) : (
     <div class="mt-10 rounded-sm border border-artha-steel bg-artha-carbon p-6 sm:p-8">
-      <p class="font-mono text-xs uppercase tracking-wider text-artha-muted">
-        EMPTY STATE // STRUCTURE
-      </p>
       <p class="mt-2 text-base font-medium text-artha-text">
         Belum ada periode kepengurusan yang tersedia.
       </p>
-      <p class="mt-1 text-sm text-artha-secondary">
-        Tambahkan data periode di koleksi <code class="font-mono text-artha-text">periods</code> pada Directus.
-      </p>
-    </div>
+      </div>
   )
 }
 

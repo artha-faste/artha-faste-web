@@ -63,7 +63,7 @@ const safeVessels = Array.isArray(vessels) ? vessels : [];
                       </p>
                     </div>
                     <p class="font-mono text-[11px] text-artha-muted">
-                      Visual kapal belum diunggah di CMS.
+                      Belum ada visual.
                     </p>
                   </div>
                 )}
@@ -153,15 +153,9 @@ const safeVessels = Array.isArray(vessels) ? vessels : [];
     </div>
   ) : (
     <div class="mt-10 rounded-sm border border-artha-steel bg-artha-carbon p-6 sm:p-8">
-      <p class="font-mono text-xs uppercase tracking-wider text-artha-muted">
-        EMPTY STATE // VESSELS
-      </p>
       <p class="mt-2 text-base font-medium text-artha-text">
         Belum ada purwarupa kapal yang dipublikasikan.
       </p>
-      <p class="mt-1 text-sm text-artha-secondary">
-        Publikasikan entri pada koleksi <code class="font-mono text-artha-text">vessels</code> di Directus untuk menampilkannya di halaman ini.
-      </p>
-    </div>
+      </div>
   )
 }

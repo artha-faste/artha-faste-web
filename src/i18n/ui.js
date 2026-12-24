@@ -1,4 +1,4 @@
-export const LOCALES = ['id', 'en'];
+﻿export const LOCALES = ['id', 'en'];
 export const DEFAULT_LOCALE = 'id';
 
 export const ui = {
@@ -41,7 +41,7 @@ export const ui = {
     'common.copied': 'Tersalin',
     'common.resetFilter': 'Reset Filter',
 
-    'hero.kicker': 'TIM RISET KAPAL AUTONOMUS // FASTE UIN SUSKA RIAU',
+    'hero.kicker': 'TIM RISET KAPAL AUTONOMUS - FASTE UIN SUSKA RIAU',
     'hero.headline': 'Navigate Beyond Boundaries',
     'hero.subheadline':
       'Building Connections, Exploring Opportunities, and Moving Forward Together.',
@@ -49,47 +49,47 @@ export const ui = {
     'hero.ctaSecondary': 'Discover Our Community',
     'hero.scrollHint': 'Gulir ke bawah',
 
-    'landing.profileKicker': '01 // PROFIL & PURWARUPA',
+    'landing.profileKicker': 'PROFIL & PURWARUPA',
     'landing.profileMore': 'Profil & Makna Logo',
     'landing.vesselSpec': 'Buka Spec Sheet',
-    'landing.deptKicker': '02 // STRUKTUR DIVISI',
+    'landing.deptKicker': 'STRUKTUR DIVISI',
     'landing.deptTitle': 'Departemen & Divisi Riset',
     'landing.deptAll': 'Semua Departemen',
-    'landing.upcomingKicker': '03 // AGENDA & MILESTONE',
+    'landing.upcomingKicker': 'AGENDA & MILESTONE',
     'landing.upcomingTitle': 'Agenda & Tahapan Riset',
-    'landing.announcementsKicker': '04 // PENGUMUMAN & KABAR',
+    'landing.announcementsKicker': 'PENGUMUMAN & KABAR',
     'landing.announcementsTitle': 'Pengumuman Terbaru',
     'landing.announcementsAll': 'Semua Berita',
-    'landing.recapsKicker': '05 // REKAM JEJAK',
+    'landing.recapsKicker': 'REKAM JEJAK',
     'landing.recapsTitle': 'Aktivitas & Pencapaian Terbaru',
     'landing.recapsNews': 'Lihat Berita',
     'landing.recapsAchievements': 'Lihat Pencapaian',
-    'landing.partnersKicker': '06 // MITRA & DUKUNGAN',
+    'landing.partnersKicker': 'MITRA & DUKUNGAN',
     'landing.partnersTitle': 'Mitra & Sponsor Kami',
     'landing.partnersCta': 'Peluang Sponsorship',
 
     'tentang.kicker': 'PROFIL TIM',
     'tentang.title': 'Tentang Tim & Arah Riset',
-    'tentang.bgKicker': '01 // Latar Belakang',
+    'tentang.bgKicker': 'Latar Belakang',
     'tentang.bgTitle': 'Profil Organisasi',
-    'tentang.visionKicker': '02 // Visi',
+    'tentang.visionKicker': 'Visi',
     'tentang.visionTitle': 'Visi Tim',
-    'tentang.missionKicker': '03 // Misi Operasional',
+    'tentang.missionKicker': 'Misi Operasional',
     'tentang.missionTitle': 'Misi Tim',
-    'tentang.logoKicker': '04 // Identitas Visual',
+    'tentang.logoKicker': 'Identitas Visual',
     'tentang.logoTitle': 'Makna Logo & Sistem Warna',
     'tentang.symbols': 'Elemen Simbol',
     'tentang.colors': 'Palet Warna',
 
-    'departemen.kicker': 'STRUKTUR ORGANISASI // DIVISI',
+    'departemen.kicker': 'STRUKTUR ORGANISASI - DIVISI',
     'departemen.title': 'Departemen & Divisi Riset',
     'departemen.desc':
       'Pembagian tanggung jawab lintas disiplin mulai dari manajemen inti, rekayasa teknis kapal, hingga operasional dan kemitraan.',
-    'departemen.intiKicker': '01 // Pimpinan & Koordinasi',
+    'departemen.intiKicker': 'Pimpinan & Koordinasi',
     'departemen.intiTitle': 'Pengurus Inti',
-    'departemen.teknisKicker': '02 // Rekayasa & Purwarupa Kapal',
+    'departemen.teknisKicker': 'Rekayasa & Purwarupa Kapal',
     'departemen.teknisTitle': 'Divisi Teknis',
-    'departemen.nonTeknisKicker': '03 // Media, Sponsorship & Manajemen',
+    'departemen.nonTeknisKicker': 'Media, Sponsorship & Manajemen',
     'departemen.nonTeknisTitle': 'Divisi Non-Teknis',
     'departemen.relatedTitle': 'Tautan Terkait',
     'departemen.relatedDesc':
@@ -97,26 +97,26 @@ export const ui = {
     'departemen.viewMembers': 'Lihat Pengurus',
     'departemen.joinOprec': 'Daftar Oprec',
 
-    'struktur.kicker': 'STRUKTUR ORGANISASI // ARTHA FASTE',
+    'struktur.kicker': 'STRUKTUR ORGANISASI - ARTHA FASTE',
     'struktur.title': 'Susunan Pengurus Tim',
     'struktur.desc':
       'Daftar personel aktif dan arsip kepengurusan lintas departemen berdasarkan periode berjalan.',
     'struktur.cabinet': 'Kabinet:',
     'struktur.active': 'Aktif',
 
-    'advisors.kicker': 'PEMBIMBING AKADEMIK // FASTE',
+    'advisors.kicker': 'PEMBIMBING AKADEMIK - FASTE',
     'advisors.title': 'Dosen Pembimbing',
     'advisors.desc':
       'Jajaran dosen pembimbing dan penasihat riset yang mendampingi pengembangan teknologi dan tata kelola tim Artha Faste.',
     'advisors.expertise': 'Bidang Keahlian',
     'advisors.scholar': 'Profil Akademik / Scholar',
 
-    'vessels.kicker': 'RISET & PURWARUPA // ARTHA FASTE',
+    'vessels.kicker': 'RISET & PURWARUPA - ARTHA FASTE',
     'vessels.title': 'Platform & Purwarupa Kapal',
     'vessels.desc':
       'Dokumentasi spesifikasi teknis, status pengembangan, dan progres milestone setiap generasi kapal riset Artha Faste.',
     'vessels.progress': 'Progres Keseluruhan',
-    'vessels.openSpec': 'Buka Spec Sheet & Telemetry',
+    'vessels.openSpec': 'Buka Spesifikasi',
     'vessels.backToList': 'Kembali ke Daftar Purwarupa',
     'vessels.supportResearch': 'Dukung Riset Ini',
     'vessels.downloadProposal': 'Unduh Proposal',
@@ -125,7 +125,7 @@ export const ui = {
     'vessels.relatedAchievements': 'Pencapaian Terkait',
     'vessels.allAchievements': 'Semua pencapaian',
 
-    'posts.kicker': 'BERITA & PUBLIKASI // ARTHA FASTE',
+    'posts.kicker': 'BERITA & PUBLIKASI - ARTHA FASTE',
     'posts.title': 'Catatan Riset & Kabar Tim',
     'posts.desc':
       'Dokumentasi kegiatan, perkembangan riset kapal, pengumuman resmi, dan artikel edukasi dari tim Artha Faste.',
@@ -137,7 +137,7 @@ export const ui = {
     'posts.related': 'Artikel Terkait',
     'posts.by': 'Oleh',
 
-    'achievements.kicker': 'PENCAPAIAN & PRESTASI // ARTHA FASTE',
+    'achievements.kicker': 'PENCAPAIAN & PRESTASI - ARTHA FASTE',
     'achievements.title': 'Arsip Pencapaian Kompetisi',
     'achievements.desc':
       'Catatan keikutsertaan, penghargaan, dan rekam jejak kompetisi riset kapal tim Artha Faste dari waktu ke waktu.',
@@ -147,7 +147,7 @@ export const ui = {
     'achievements.organizer': 'Penyelenggara:',
     'achievements.backToList': 'Kembali ke Pencapaian',
 
-    'sponsor.kicker': 'SPONSOR & KEMITRAAN // ARTHA FASTE',
+    'sponsor.kicker': 'SPONSOR & KEMITRAAN - ARTHA FASTE',
     'sponsor.title': 'Mitra & Dukungan Riset',
     'sponsor.desc':
       'Kolaborasi industri, dukungan institusi, dan kemitraan strategis yang menopang pengembangan purwarupa kapal otonom Artha Faste.',
@@ -160,7 +160,7 @@ export const ui = {
     'sponsor.viewProgress': 'Lihat Progres Purwarupa',
     'sponsor.directContact': 'Kontak Kemitraan Langsung',
 
-    'oprec.kicker': 'OPEN RECRUITMENT // ARTHA FASTE',
+    'oprec.kicker': 'OPEN RECRUITMENT - ARTHA FASTE',
     'oprec.title': 'Rekrutmen Anggota Tim',
     'oprec.openBadge': 'Dibuka',
     'oprec.closedBadge': 'Ditutup',
@@ -171,17 +171,17 @@ export const ui = {
     'oprec.faqKicker': 'Pertanyaan Umum',
     'oprec.faqTitle': 'FAQ Rekrutmen',
 
-    'kontak.kicker': 'KONTAK & SEKRETARIAT // ARTHA FASTE',
+    'kontak.kicker': 'KONTAK & SEKRETARIAT - ARTHA FASTE',
     'kontak.title': 'Hubungi Tim Kami',
     'kontak.desc':
       'Kanal komunikasi resmi untuk keperluan riset, sponsorship, kunjungan workshop, dan informasi keanggotaan.',
-    'kontak.directKicker': '01 // Komunikasi Langsung',
+    'kontak.directKicker': 'Komunikasi Langsung',
     'kontak.directTitle': 'WhatsApp & Email Resmi',
     'kontak.sendWa': 'Kirim Pesan WhatsApp',
     'kontak.copyEmail': 'Salin Email',
-    'kontak.workshopKicker': '02 // Lokasi Workshop',
+    'kontak.workshopKicker': 'Lokasi Workshop',
     'kontak.workshopTitle': 'Sekretariat & Workshop',
-    'kontak.socialKicker': '03 // Kanal Publik',
+    'kontak.socialKicker': 'Kanal Publik',
     'kontak.socialTitle': 'Media Sosial Resmi',
     'kontak.quickAccess': 'Akses Cepat',
 
@@ -238,7 +238,7 @@ export const ui = {
     'common.copied': 'Copied',
     'common.resetFilter': 'Reset Filter',
 
-    'hero.kicker': 'AUTONOMOUS VESSEL RESEARCH TEAM // FASTE UIN SUSKA RIAU',
+    'hero.kicker': 'AUTONOMOUS VESSEL RESEARCH TEAM - FASTE UIN SUSKA RIAU',
     'hero.headline': 'Navigate Beyond Boundaries',
     'hero.subheadline':
       'Building Connections, Exploring Opportunities, and Moving Forward Together.',
@@ -246,47 +246,47 @@ export const ui = {
     'hero.ctaSecondary': 'Discover Our Community',
     'hero.scrollHint': 'Scroll down',
 
-    'landing.profileKicker': '01 // PROFILE & PROTOTYPE',
+    'landing.profileKicker': 'PROFILE & PROTOTYPE',
     'landing.profileMore': 'Profile & Logo Meaning',
     'landing.vesselSpec': 'Open Spec Sheet',
-    'landing.deptKicker': '02 // DIVISION STRUCTURE',
+    'landing.deptKicker': 'DIVISION STRUCTURE',
     'landing.deptTitle': 'Departments & Research Divisions',
     'landing.deptAll': 'All Departments',
-    'landing.upcomingKicker': '03 // AGENDA & MILESTONES',
+    'landing.upcomingKicker': 'AGENDA & MILESTONES',
     'landing.upcomingTitle': 'Agenda & Research Phases',
-    'landing.announcementsKicker': '04 // ANNOUNCEMENTS & UPDATES',
+    'landing.announcementsKicker': 'ANNOUNCEMENTS & UPDATES',
     'landing.announcementsTitle': 'Latest Announcements',
     'landing.announcementsAll': 'All News',
-    'landing.recapsKicker': '05 // TRACK RECORD',
+    'landing.recapsKicker': 'TRACK RECORD',
     'landing.recapsTitle': 'Recent Activities & Achievements',
     'landing.recapsNews': 'View News',
     'landing.recapsAchievements': 'View Achievements',
-    'landing.partnersKicker': '06 // PARTNERS & SUPPORT',
+    'landing.partnersKicker': 'PARTNERS & SUPPORT',
     'landing.partnersTitle': 'Our Partners & Sponsors',
     'landing.partnersCta': 'Sponsorship Opportunities',
 
     'tentang.kicker': 'TEAM PROFILE',
     'tentang.title': 'About the Team & Research Direction',
-    'tentang.bgKicker': '01 // Background',
+    'tentang.bgKicker': 'Background',
     'tentang.bgTitle': 'Organization Profile',
-    'tentang.visionKicker': '02 // Vision',
+    'tentang.visionKicker': 'Vision',
     'tentang.visionTitle': 'Team Vision',
-    'tentang.missionKicker': '03 // Operational Mission',
+    'tentang.missionKicker': 'Operational Mission',
     'tentang.missionTitle': 'Team Mission',
-    'tentang.logoKicker': '04 // Visual Identity',
+    'tentang.logoKicker': 'Visual Identity',
     'tentang.logoTitle': 'Logo Philosophy & Color System',
     'tentang.symbols': 'Symbol Elements',
     'tentang.colors': 'Color Palette',
 
-    'departemen.kicker': 'ORGANIZATION STRUCTURE // DIVISIONS',
+    'departemen.kicker': 'ORGANIZATION STRUCTURE - DIVISIONS',
     'departemen.title': 'Departments & Research Divisions',
     'departemen.desc':
       'Cross-disciplinary responsibilities spanning core leadership, naval & autonomous engineering, and operations.',
-    'departemen.intiKicker': '01 // Leadership & Coordination',
+    'departemen.intiKicker': 'Leadership & Coordination',
     'departemen.intiTitle': 'Core Leadership',
-    'departemen.teknisKicker': '02 // Vessel Engineering & Prototyping',
+    'departemen.teknisKicker': 'Vessel Engineering & Prototyping',
     'departemen.teknisTitle': 'Technical Divisions',
-    'departemen.nonTeknisKicker': '03 // Media, Sponsorship & Management',
+    'departemen.nonTeknisKicker': 'Media, Sponsorship & Management',
     'departemen.nonTeknisTitle': 'Non-Technical Divisions',
     'departemen.relatedTitle': 'Related Links',
     'departemen.relatedDesc':
@@ -294,26 +294,26 @@ export const ui = {
     'departemen.viewMembers': 'View Members',
     'departemen.joinOprec': 'Join Recruitment',
 
-    'struktur.kicker': 'ORGANIZATION STRUCTURE // ARTHA FASTE',
+    'struktur.kicker': 'ORGANIZATION STRUCTURE - ARTHA FASTE',
     'struktur.title': 'Team Roster & Leadership',
     'struktur.desc':
       'Active personnel and historical leadership records across departments by term.',
     'struktur.cabinet': 'Cabinet:',
     'struktur.active': 'Active',
 
-    'advisors.kicker': 'ACADEMIC ADVISORS // FASTE',
+    'advisors.kicker': 'ACADEMIC ADVISORS - FASTE',
     'advisors.title': 'Faculty Advisors',
     'advisors.desc':
       'Faculty advisors and research mentors guiding the technological development and governance of Artha Faste.',
     'advisors.expertise': 'Area of Expertise',
     'advisors.scholar': 'Academic Profile / Scholar',
 
-    'vessels.kicker': 'RESEARCH & PROTOTYPES // ARTHA FASTE',
+    'vessels.kicker': 'RESEARCH & PROTOTYPES - ARTHA FASTE',
     'vessels.title': 'Vessel Platforms & Prototypes',
     'vessels.desc':
       'Technical specifications, development status, and milestone progress for each Artha Faste research vessel generation.',
     'vessels.progress': 'Overall Progress',
-    'vessels.openSpec': 'Open Spec Sheet & Telemetry',
+    'vessels.openSpec': 'Open Spec Sheet',
     'vessels.backToList': 'Back to Prototypes',
     'vessels.supportResearch': 'Support This Research',
     'vessels.downloadProposal': 'Download Proposal',
@@ -322,7 +322,7 @@ export const ui = {
     'vessels.relatedAchievements': 'Related Achievements',
     'vessels.allAchievements': 'All achievements',
 
-    'posts.kicker': 'NEWS & PUBLICATIONS // ARTHA FASTE',
+    'posts.kicker': 'NEWS & PUBLICATIONS - ARTHA FASTE',
     'posts.title': 'Research Notes & Team Updates',
     'posts.desc':
       'Activity logs, vessel research progress, official announcements, and educational articles from Artha Faste.',
@@ -334,7 +334,7 @@ export const ui = {
     'posts.related': 'Related Articles',
     'posts.by': 'By',
 
-    'achievements.kicker': 'ACHIEVEMENTS & AWARDS // ARTHA FASTE',
+    'achievements.kicker': 'ACHIEVEMENTS & AWARDS - ARTHA FASTE',
     'achievements.title': 'Competition Achievement Archive',
     'achievements.desc':
       'Records of participation, awards, and competition milestones achieved by the Artha Faste vessel research team.',
@@ -344,7 +344,7 @@ export const ui = {
     'achievements.organizer': 'Organizer:',
     'achievements.backToList': 'Back to Achievements',
 
-    'sponsor.kicker': 'SPONSORS & PARTNERSHIPS // ARTHA FASTE',
+    'sponsor.kicker': 'SPONSORS & PARTNERSHIPS - ARTHA FASTE',
     'sponsor.title': 'Partners & Research Support',
     'sponsor.desc':
       'Industry collaboration, institutional backing, and strategic partnerships powering Artha Faste autonomous vessel prototypes.',
@@ -357,7 +357,7 @@ export const ui = {
     'sponsor.viewProgress': 'View Prototype Progress',
     'sponsor.directContact': 'Direct Partnership Contact',
 
-    'oprec.kicker': 'OPEN RECRUITMENT // ARTHA FASTE',
+    'oprec.kicker': 'OPEN RECRUITMENT - ARTHA FASTE',
     'oprec.title': 'Team Member Recruitment',
     'oprec.openBadge': 'Open',
     'oprec.closedBadge': 'Closed',
@@ -368,17 +368,17 @@ export const ui = {
     'oprec.faqKicker': 'Frequently Asked',
     'oprec.faqTitle': 'Recruitment FAQ',
 
-    'kontak.kicker': 'CONTACT & SECRETARIAT // ARTHA FASTE',
+    'kontak.kicker': 'CONTACT & SECRETARIAT - ARTHA FASTE',
     'kontak.title': 'Contact Our Team',
     'kontak.desc':
       'Official communication channels for research inquiries, sponsorship, workshop visits, and membership information.',
-    'kontak.directKicker': '01 // Direct Communication',
+    'kontak.directKicker': 'Direct Communication',
     'kontak.directTitle': 'Official WhatsApp & Email',
     'kontak.sendWa': 'Send WhatsApp Message',
     'kontak.copyEmail': 'Copy Email',
-    'kontak.workshopKicker': '02 // Workshop Location',
+    'kontak.workshopKicker': 'Workshop Location',
     'kontak.workshopTitle': 'Secretariat & Workshop',
-    'kontak.socialKicker': '03 // Public Channels',
+    'kontak.socialKicker': 'Public Channels',
     'kontak.socialTitle': 'Official Social Media',
     'kontak.quickAccess': 'Quick Access',
 

@@ -46,7 +46,7 @@ function getInitials(name) {
               ) : (
                 <div class="flex h-full w-full flex-col justify-between bg-[linear-gradient(to_right,#2a2f3722_1px,transparent_1px),linear-gradient(to_bottom,#2a2f3722_1px,transparent_1px)] bg-[size:16px_16px] p-4">
                   <span class="font-mono text-[10px] uppercase tracking-widest text-artha-muted">
-                    ADV // {String(idx + 1).padStart(2, '0')}
+                    {String(idx + 1).padStart(2, '0')}
                   </span>
                   <span class="my-auto text-center font-display text-4xl font-bold tracking-wider text-artha-secondary">
                     {initials}
@@ -108,15 +108,9 @@ function getInitials(name) {
     </div>
   ) : (
     <div class="mt-10 rounded-sm border border-artha-steel bg-artha-carbon p-6 sm:p-8">
-      <p class="font-mono text-xs uppercase tracking-wider text-artha-muted">
-        EMPTY STATE // ADVISORS
-      </p>
       <p class="mt-2 text-base font-medium text-artha-text">
         Belum ada data dosen pembimbing yang dipublikasikan.
       </p>
-      <p class="mt-1 text-sm text-artha-secondary">
-        Publikasikan entri pada koleksi <code class="font-mono text-artha-text">advisors</code> di Directus.
-      </p>
-    </div>
+      </div>
   )
 }

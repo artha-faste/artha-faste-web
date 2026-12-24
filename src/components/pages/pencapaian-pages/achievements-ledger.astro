@@ -1,4 +1,4 @@
----
+﻿---
 import { getLocaleFromUrl, localizePath, useTranslations } from '../../../i18n/utils';
 
 const { achievements = [] } = Astro.props;
@@ -137,9 +137,6 @@ const levels = [
         data-achievements-empty
         hidden
       >
-        <p class="font-mono text-xs uppercase tracking-wider text-artha-muted">
-          FILTER // 0 HASIL
-        </p>
         <p class="mt-2 text-base font-medium text-artha-text">
           Tidak ada pencapaian yang cocok dengan filter tahun dan tingkat tersebut.
         </p>
@@ -154,16 +151,10 @@ const levels = [
     </div>
   ) : (
     <div class="mt-10 rounded-sm border border-artha-steel bg-artha-carbon p-6 sm:p-8">
-      <p class="font-mono text-xs uppercase tracking-wider text-artha-muted">
-        EMPTY STATE // ACHIEVEMENTS
-      </p>
       <p class="mt-2 text-base font-medium text-artha-text">
         Belum ada pencapaian yang dipublikasikan.
       </p>
-      <p class="mt-1 text-sm text-artha-secondary">
-        Publikasikan entri pada koleksi <code class="font-mono text-artha-text">achievements</code> di Directus.
-      </p>
-    </div>
+      </div>
   )
 }
 
