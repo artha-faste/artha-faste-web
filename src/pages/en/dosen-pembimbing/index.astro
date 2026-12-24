@@ -1,7 +1,7 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import AdvisorsPage from '../../components/pages/dosen-pembimbing-pages/index.astro';
-import { getAdvisors, getSiteSettings } from '../../lib/directus';
+import Layout from '../../../layouts/Layout.astro';
+import AdvisorsPage from '../../../components/pages/dosen-pembimbing-pages/index.astro';
+import { getAdvisors, getSiteSettings } from '../../../lib/directus';
 
 const [settings, advisors] = await Promise.all([
   getSiteSettings(),

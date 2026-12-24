@@ -1,0 +1,18 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AdvisorsPage from '../../components/pages/dosen-pembimbing-pages/index.astro';
+import { getAdvisors, getSiteSettings } from '../../lib/directus';
+
+const [settings, advisors] = await Promise.all([
+  getSiteSettings(),
+  getAdvisors(),
+]);
+---
+
+<Layout
+  title="Dosen Pembimbing"
+  description="Daftar dosen pembimbing dan penasihat riset tim kapal Artha Faste FASTE UIN Suska Riau."
+  settings={settings}
+>
+  <AdvisorsPage advisors={advisors} />
+</Layout>
