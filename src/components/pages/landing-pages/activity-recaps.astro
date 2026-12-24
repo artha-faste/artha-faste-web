@@ -12,26 +12,36 @@ const safeAchievements = Array.isArray(achievements) ? achievements : [];
 const activityPosts = safePosts
   .filter((p) => (p?.category || '').toLowerCase() === 'kegiatan')
   .map((p) => ({
+    kind: 'kegiatan',
+    kindLabel: locale === 'en' ? 'Activity' : 'Kegiatan',
     title: p?.title || 'Kegiatan Tim',
     summary: p?.excerpt || 'Ringkasan kegiatan belum tersedia.',
     dateStr: p?.published_at || '',
-    badgeLabel: 'digelar',
+    badgeLabel: locale === 'en' ? 'Field Log' : 'Kegiatan',
     coverImage: p?.cover_image || null,
     docsUrl: p?.docs_url || null,
     detailUrl: localizePath(`/berita/${p?.slug}`, locale),
   }));
 
 const achievementItems = safeAchievements.map((a) => ({
+  kind: 'prestasi',
+  kindLabel: locale === 'en' ? 'Achievement' : 'Pencapaian',
   title: a?.title || 'Pencapaian Tim',
   summary: a?.summary || 'Ringkasan pencapaian belum tersedia.',
   dateStr: a?.event_date || (a?.year ? `${a.year}-01-01` : ''),
-  badgeLabel: a?.rank || 'prestasi',
+  badgeLabel: a?.rank || (locale === 'en' ? 'Award' : 'Prestasi'),
   coverImage: a?.cover_image || null,
   docsUrl: a?.docs_url || null,
   detailUrl: localizePath(`/pencapaian/${a?.slug}`, locale),
 }));
 
 const recapItems = [...activityPosts, ...achievementItems].slice(0, 3);
+const gridColsClass =
+  recapItems.length === 1
+    ? 'grid-cols-1 max-w-2xl'
+    : recapItems.length === 2
+      ? 'grid-cols-1 md:grid-cols-2'
+      : 'grid-cols-1 md:grid-cols-3';
 
 function getCompactCalendar(dateStr) {
   if (!dateStr) return { monthYear: 'ARSIP', day: '--' };
@@ -39,7 +49,9 @@ function getCompactCalendar(dateStr) {
   if (Number.isNaN(date.getTime())) {
     return { monthYear: 'ARSIP', day: '--' };
   }
-  const month = new Intl.DateTimeFormat('id-ID', { month: 'short' })
+  const month = new Intl.DateTimeFormat(locale === 'en' ? 'en-US' : 'id-ID', {
+    month: 'short',
+  })
     .format(date)
     .toUpperCase();
   const year = String(date.getFullYear()).slice(-2);
@@ -49,110 +61,158 @@ function getCompactCalendar(dateStr) {
 ---
 
 <section
-  class="border-b border-artha-steel bg-artha-obsidian"
+  class="surface-navy border-b border-white/10"
   aria-labelledby="activity-recaps-heading"
 >
-  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-    <!-- Heading Tengah -->
-    <div class="mx-auto max-w-2xl text-center">
-      <p class="font-mono text-xs uppercase tracking-[0.18em] text-artha-gold">
-        05 // Dokumentasi & Rekam Jejak
-      </p>
-      <h2
-        id="activity-recaps-heading"
-        class="mt-2 font-display text-3xl font-bold uppercase tracking-tight text-artha-text sm:text-4xl"
-      >
-        Rekap & Pencapaian.
-      </h2>
-      <p class="mt-2 text-sm text-artha-secondary sm:text-base">
-        Rangkuman kegiatan lapangan serta pencapaian kompetisi tim Artha Faste.
-      </p>
+  <div class="container-artha py-16 sm:py-20 lg:py-24" data-reveal>
+    <div class="flex flex-col gap-4 border-b border-white/10 pb-8 lg:flex-row lg:items-end lg:justify-between">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-royal-gold">
+          {t('landing.recapsKicker')}
+        </p>
+        <h2
+          id="activity-recaps-heading"
+          class="mt-2 font-display text-3xl font-bold tracking-tight text-pearl-white sm:text-4xl lg:text-5xl"
+        >
+          {t('landing.recapsTitle')}
+        </h2>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <a
+          href={localizePath('/pencapaian', locale)}
+          class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2 font-mono text-xs uppercase tracking-wider text-royal-gold transition-colors hover:border-royal-gold hover:bg-white/10"
+        >
+          <span>{t('landing.recapsAchievements')}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
     </div>
 
     {
       recapItems.length > 0 ? (
-        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div class={`mt-10 grid gap-6 ${gridColsClass}`}>
           {recapItems.map((item) => {
             const { monthYear, day } = getCompactCalendar(item.dateStr);
             const coverUrl = item.coverImage
               ? getAssetUrl(item.coverImage, {
                   width: 720,
-                  height: 480,
+                  height: 450,
                   fit: 'cover',
                   format: 'webp',
                   quality: 82,
                 })
               : '';
+            const isAward = item.kind === 'prestasi';
 
             return (
-              <article class="relative flex min-h-80 flex-col justify-between overflow-hidden border border-artha-steel bg-artha-carbon p-5">
-                {coverUrl ? (
-                  <img
-                    src={coverUrl}
-                    alt={item.title}
-                    class="absolute inset-0 h-full w-full object-cover"
-                    width="720"
-                    height="480"
-                    loading="lazy"
-                  />
-                ) : (
-                  <div
-                    class="absolute inset-0 bg-[linear-gradient(to_right,#2a2f3722_1px,transparent_1px),linear-gradient(to_bottom,#2a2f3722_1px,transparent_1px)] bg-[size:20px_20px]"
-                    aria-hidden="true"
-                  />
-                )}
+              <article class="glass-navy card-maritime group flex flex-col overflow-hidden rounded-2xl">
+                <a href={item.detailUrl} class="relative block aspect-[16/10] w-full overflow-hidden bg-navy-deep">
+                  {coverUrl ? (
+                    <img
+                      src={coverUrl}
+                      alt={item.title}
+                      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+                      width="720"
+                      height="450"
+                      loading="lazy"
+                    />
+                  ) : isAward ? (
+                    /* Minimalist Competition / Compass Visual for Achievements */
+                    <div class="relative flex h-full w-full items-end overflow-hidden bg-gradient-to-br from-[#142033] via-[#101D2E] to-[#4A3810]/60 p-5">
+                      <svg
+                        class="pointer-events-none absolute -bottom-6 -right-6 h-40 w-40 text-royal-gold/20"
+                        viewBox="0 0 160 160"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <circle cx="80" cy="80" r="62" stroke="currentColor" stroke-width="1.25" />
+                        <circle cx="80" cy="80" r="42" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" />
+                        <path d="M80 24 L90 74 L80 86 L70 74 Z" fill="currentColor" opacity="0.5" />
+                      </svg>
+                      <span class="relative z-10 font-mono text-[11px] uppercase tracking-widest text-royal-gold">
+                        TRACK RECORD // PRESTASI
+                      </span>
+                    </div>
+                  ) : (
+                    /* Minimalist Telemetry / Wave Visual for Field Activities */
+                    <div class="relative flex h-full w-full items-end overflow-hidden bg-gradient-to-br from-[#0B1420] via-[#112B4A] to-[#1264B5]/65 p-5">
+                      <svg
+                        class="pointer-events-none absolute -bottom-2 right-0 h-32 w-full text-sky-blue/25"
+                        viewBox="0 0 320 120"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path d="M0 78 C 60 44, 120 105, 180 68 C 230 38, 280 82, 320 58" stroke="currentColor" stroke-width="1.75" />
+                        <path d="M0 98 C 75 68, 135 118, 200 84 C 250 58, 290 94, 320 76" stroke="currentColor" stroke-width="1" opacity="0.55" />
+                      </svg>
+                      <span class="relative z-10 font-mono text-[11px] uppercase tracking-widest text-sky-blue">
+                        FIELD LOG // KEGIATAN
+                      </span>
+                    </div>
+                  )}
 
-                <div
-                  class="absolute inset-0 bg-gradient-to-t from-artha-obsidian via-artha-obsidian/85 to-artha-obsidian/50"
-                  aria-hidden="true"
-                />
-
-                <!-- Pojok Kiri Atas: Badge Kalender Kompak -->
-                <div class="relative z-10 flex items-start">
-                  <div class="w-20 overflow-hidden rounded-sm border border-artha-steel text-center">
-                    <span class="block bg-artha-gold px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-artha-obsidian">
+                  <div class="absolute left-4 top-4 overflow-hidden rounded-xl border border-white/15 text-center backdrop-blur-md">
+                    <span
+                      class={`block px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider ${
+                        isAward
+                          ? 'bg-royal-gold text-navy-deep'
+                          : 'bg-ocean-blue text-pearl-white'
+                      }`}
+                    >
                       {item.badgeLabel}
                     </span>
-                    <div class="bg-artha-carbon px-2 py-1.5 text-artha-text">
-                      <span class="block font-mono text-[10px] text-artha-secondary">
+                    <div class="bg-navy-deep/90 px-2.5 py-1 text-pearl-white">
+                      <span class="block font-mono text-[10px] text-sky-blue">
                         {monthYear}
                       </span>
-                      <span class="block font-display text-2xl font-bold leading-none text-artha-text">
+                      <span class="block font-display text-xl font-bold leading-none">
                         {day}
                       </span>
                     </div>
                   </div>
-                </div>
 
-                <!-- Bawah: Judul, Ringkasan, 2 Tombol -->
-                <div class="relative z-10 mt-8">
-                  <h3 class="font-display text-2xl font-bold uppercase leading-snug tracking-tight text-artha-text">
-                    {item.title}
-                  </h3>
-                  <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-artha-secondary">
-                    {item.summary}
-                  </p>
+                  <span class="absolute right-4 top-4 rounded-full border border-white/15 bg-navy-deep/80 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-pearl-white/90 backdrop-blur-md">
+                    {item.kindLabel}
+                  </span>
+                </a>
 
-                  <div class="mt-5 flex flex-wrap items-center gap-2.5">
+                <div class="flex flex-1 flex-col justify-between p-6">
+                  <div>
+                    <h3 class="font-display text-xl font-bold leading-snug tracking-tight text-pearl-white">
+                      <a
+                        href={item.detailUrl}
+                        class="transition-colors duration-150 hover:text-royal-gold"
+                      >
+                        {item.title}
+                      </a>
+                    </h3>
+
+                    <p class="mt-2.5 line-clamp-2 text-sm leading-relaxed text-silver-grey">
+                      {item.summary}
+                    </p>
+                  </div>
+
+                  <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3.5">
+                    <a
+                      href={item.detailUrl}
+                      class="inline-flex min-h-10 items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-sky-blue hover:text-pearl-white"
+                    >
+                      <span>Detail</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+
                     {item.docsUrl && (
                       <a
                         href={item.docsUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="inline-flex min-h-11 items-center gap-1.5 rounded-sm border border-artha-steel bg-artha-carbon px-3.5 py-2 text-xs font-medium text-artha-text transition-colors duration-150 hover:border-artha-bronze hover:bg-artha-gunmetal"
+                        class="inline-flex min-h-10 items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-royal-gold hover:text-artha-gold-highlight"
                       >
-                        <span>Cek Dokumentasi</span>
+                        <span>Dokumentasi</span>
                         <span aria-hidden="true">↗</span>
                       </a>
                     )}
-
-                    <a
-                      href={item.detailUrl}
-                      class="inline-flex min-h-11 items-center gap-1.5 rounded-sm bg-artha-gold px-3.5 py-2 text-xs font-semibold text-artha-obsidian transition-colors duration-150 hover:bg-artha-gold-highlight"
-                    >
-                      <span>Baca Selengkapnya</span>
-                      <span aria-hidden="true">→</span>
-                    </a>
                   </div>
                 </div>
               </article>
@@ -160,9 +220,9 @@ function getCompactCalendar(dateStr) {
           })}
         </div>
       ) : (
-        <div class="mt-10 rounded-sm border border-artha-steel bg-artha-carbon p-6 text-center">
-          <p class="text-sm text-artha-secondary">
-            Belum ada rekap kegiatan atau pencapaian yang dipublikasikan.
+        <div class="glass-navy mt-10 rounded-2xl p-8 text-center">
+          <p class="text-sm text-silver-grey">
+            Belum ada rekap aktivitas atau pencapaian yang dipublikasikan.
           </p>
         </div>
       )
