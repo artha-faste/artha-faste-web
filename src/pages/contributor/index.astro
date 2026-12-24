@@ -1,8 +1,8 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import ContributorPage from '../components/pages/contributor-pages/index.astro';
-import { contributors } from '../lib/contributors';
-import { getSiteSettings } from '../lib/directus';
+import Layout from '../../layouts/Layout.astro';
+import ContributorPage from '../../components/pages/contributor-pages/index.astro';
+import { contributors } from '../../lib/contributors';
+import { getSiteSettings } from '../../lib/directus';
 
 const settings = await getSiteSettings();
 ---
