@@ -1,0 +1,15 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import KontakPage from '../../../components/pages/kontak-pages/index.astro';
+import { getSiteSettings } from '../../../lib/directus';
+
+const settings = await getSiteSettings();
+---
+
+<Layout
+  title="Contact & Secretariat"
+  description="Official WhatsApp, email, workshop address, and social media channels of Artha Faste."
+  settings={settings}
+>
+  <KontakPage settings={settings} />
+</Layout>

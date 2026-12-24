@@ -1,0 +1,18 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SponsorPage from '../../components/pages/sponsor-pages/index.astro';
+import { getPartners, getSiteSettings } from '../../lib/directus';
+
+const [settings, partners] = await Promise.all([
+  getSiteSettings(),
+  getPartners(),
+]);
+---
+
+<Layout
+  title="Sponsor & Kemitraan"
+  description="Mitra, sponsor, dan peluang kolaborasi riset kapal bersama tim Artha Faste."
+  settings={settings}
+>
+  <SponsorPage settings={settings} partners={partners} />
+</Layout>

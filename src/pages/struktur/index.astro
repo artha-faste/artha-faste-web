@@ -1,0 +1,29 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import StrukturPage from '../../components/pages/struktur-pages/index.astro';
+import {
+  getDepartments,
+  getMembers,
+  getPeriods,
+  getSiteSettings,
+} from '../../lib/directus';
+
+const [settings, periods, departments, members] = await Promise.all([
+  getSiteSettings(),
+  getPeriods(),
+  getDepartments(),
+  getMembers(),
+]);
+---
+
+<Layout
+  title="Struktur Organisasi"
+  description="Susunan pengurus dan anggota aktif tim riset kapal Artha Faste lintas periode."
+  settings={settings}
+>
+  <StrukturPage
+    periods={periods}
+    departments={departments}
+    members={members}
+  />
+</Layout>

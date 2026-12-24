@@ -1,0 +1,18 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import OprecPage from '../../../components/pages/oprec-pages/index.astro';
+import { getFaqs, getSiteSettings } from '../../../lib/directus';
+
+const [settings, faqs] = await Promise.all([
+  getSiteSettings(),
+  getFaqs(),
+]);
+---
+
+<Layout
+  title="Open Recruitment"
+  description="Open recruitment status, registration links, and FAQ for Artha Faste."
+  settings={settings}
+>
+  <OprecPage settings={settings} faqs={faqs} />
+</Layout>
