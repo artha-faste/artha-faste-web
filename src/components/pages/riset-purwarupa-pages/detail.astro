@@ -22,15 +22,15 @@ const safeRelated = Array.isArray(relatedAchievements)
   : [];
 ---
 
-<article class="bg-artha-obsidian">
+<article class="bg-navy-deep">
   <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
     <!-- Breadcrumb -->
     <nav aria-label="Breadcrumb" class="mb-6">
-      <ol class="flex flex-wrap items-center gap-2 font-mono text-xs text-artha-muted">
+      <ol class="flex flex-wrap items-center gap-2 font-mono text-xs text-silver-grey">
         <li>
           <a
             href="/"
-            class="transition-colors duration-150 hover:text-artha-text"
+            class="transition-colors duration-150 hover:text-pearl-white"
           >
             Beranda
           </a>
@@ -39,33 +39,33 @@ const safeRelated = Array.isArray(relatedAchievements)
         <li>
           <a
             href="/riset-purwarupa"
-            class="transition-colors duration-150 hover:text-artha-text"
+            class="transition-colors duration-150 hover:text-pearl-white"
           >
             Riset & Purwarupa
           </a>
         </li>
         <li aria-hidden="true">/</li>
-        <li class="text-artha-secondary" aria-current="page">
+        <li class="text-silver-grey" aria-current="page">
           {vessel?.name || 'Detail'}
         </li>
       </ol>
     </nav>
 
     <!-- Header Proyek Asimetris -->
-    <header class="border-b border-artha-steel pb-8">
+    <header class="border-b border-white/15 pb-8">
       <div class="flex flex-wrap items-center gap-2.5">
         {vessel?.code && (
-          <span class="rounded-sm border border-artha-steel bg-artha-carbon px-2.5 py-0.5 font-mono text-xs font-medium text-artha-text">
+          <span class="rounded-sm border border-white/15 bg-artha-carbon px-2.5 py-0.5 font-mono text-xs font-medium text-pearl-white">
             {vessel.code}
           </span>
         )}
         {vessel?.generation && (
-          <span class="rounded-sm border border-artha-steel bg-artha-carbon px-2.5 py-0.5 font-mono text-xs text-artha-secondary">
+          <span class="rounded-sm border border-white/15 bg-artha-carbon px-2.5 py-0.5 font-mono text-xs text-silver-grey">
             {vessel.generation}
           </span>
         )}
         {vessel?.category && (
-          <span class="rounded-sm border border-artha-steel bg-artha-obsidian px-2.5 py-0.5 font-mono text-xs uppercase text-artha-muted">
+          <span class="rounded-sm border border-white/15 bg-navy-deep px-2.5 py-0.5 font-mono text-xs uppercase text-silver-grey">
             {vessel.category}
           </span>
         )}
@@ -75,20 +75,20 @@ const safeRelated = Array.isArray(relatedAchievements)
           {statusMeta.label}
         </span>
         {showLaunchTarget && (
-          <span class="font-mono text-xs text-artha-secondary">
-            Target Rilis: <strong class="text-artha-text">{vessel.launch_target}</strong>
+          <span class="font-mono text-xs text-silver-grey">
+            Target Rilis: <strong class="text-pearl-white">{vessel.launch_target}</strong>
           </span>
         )}
       </div>
 
       <div class="mt-4 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
         <div class="lg:col-span-7">
-          <h1 class="font-display text-4xl font-bold uppercase leading-[1.02] tracking-tight text-artha-text sm:text-5xl">
+          <h1 class="font-display text-4xl font-bold uppercase leading-[1.02] tracking-tight text-pearl-white sm:text-5xl">
             {vessel?.name || 'Purwarupa Kapal'}
           </h1>
         </div>
         <div class="lg:col-span-5">
-          <p class="text-sm leading-relaxed text-artha-secondary sm:text-base">
+          <p class="text-sm leading-relaxed text-silver-grey sm:text-base">
             {vessel?.summary || 'Ringkasan purwarupa belum tersedia.'}
           </p>
         </div>
@@ -103,11 +103,11 @@ const safeRelated = Array.isArray(relatedAchievements)
     <!-- Split Layout: Deskripsi Konsep & Spec Table -->
     <div class="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
       <div class="lg:col-span-7">
-        <div class="border-b border-artha-steel pb-3">
-          <p class="font-mono text-xs uppercase tracking-[0.16em] text-artha-gold">
+        <div class="border-b border-white/15 pb-3">
+          <p class="font-mono text-xs uppercase tracking-[0.16em] text-royal-gold">
             Konsep & Arsitektur Sistem
           </p>
-          <h2 class="mt-1 font-display text-2xl font-bold uppercase tracking-tight text-artha-text">
+          <h2 class="mt-1 font-display text-2xl font-bold uppercase tracking-tight text-pearl-white">
             Uraian Desain
           </h2>
         </div>
@@ -143,10 +143,10 @@ const safeRelated = Array.isArray(relatedAchievements)
     <RelatedAchievements relatedAchievements={safeRelated} />
 
     <!-- Navigasi Bawah -->
-    <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-artha-steel pt-8">
+    <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-8">
       <a
         href="/riset-purwarupa"
-        class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-artha-steel bg-artha-carbon px-5 py-2.5 text-sm font-medium text-artha-text transition-colors duration-150 hover:border-artha-bronze hover:bg-artha-gunmetal"
+        class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-white/15 bg-artha-carbon px-5 py-2.5 text-sm font-medium text-pearl-white transition-colors duration-150 hover:border-royal-gold hover:bg-artha-gunmetal"
       >
         <span aria-hidden="true">←</span>
         <span>Kembali ke Daftar Purwarupa</span>
@@ -159,7 +159,7 @@ const safeRelated = Array.isArray(relatedAchievements)
               href={proposalUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-artha-steel bg-artha-carbon px-5 py-2.5 text-sm font-medium text-artha-text transition-colors duration-150 hover:border-artha-bronze hover:bg-artha-gunmetal"
+              class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-white/15 bg-artha-carbon px-5 py-2.5 text-sm font-medium text-pearl-white transition-colors duration-150 hover:border-royal-gold hover:bg-artha-gunmetal"
             >
               <span>Unduh Proposal</span>
               <span aria-hidden="true">↗</span>
@@ -169,7 +169,7 @@ const safeRelated = Array.isArray(relatedAchievements)
 
         <a
           href="/sponsor"
-          class="inline-flex min-h-11 items-center gap-2 rounded-sm bg-artha-gold px-5 py-2.5 text-sm font-semibold text-artha-obsidian transition-colors duration-150 hover:bg-artha-gold-highlight"
+          class="inline-flex min-h-11 items-center gap-2 rounded-sm bg-royal-gold px-5 py-2.5 text-sm font-semibold text-navy-deep transition-colors duration-150 hover:bg-royal-gold-highlight"
         >
           <span>Dukung Riset Ini</span>
           <span aria-hidden="true">→</span>

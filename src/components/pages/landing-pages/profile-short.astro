@@ -15,7 +15,7 @@ const coverUrl = vessel?.cover_image
       format: 'webp',
       quality: 85,
     })
-  : '/images/hero-vessel-3d.jpg';
+  : '/images/hero-vessel-3d.webp';
 const statusMeta = getVesselStatusMeta(vessel?.development_status, locale);
 const progress = calcOverallProgress(vessel?.milestones);
 const aboutShort =
@@ -151,25 +151,6 @@ const hashtags = settings?.hashtags || '';
             <p class="mt-4 text-base leading-relaxed text-navy-deep/80 sm:text-lg">
               {aboutShort}
             </p>
-
-            <div class="mt-6 grid grid-cols-2 gap-4 border-y border-navy-deep/10 py-5">
-              <div>
-                <p class="font-mono text-[11px] uppercase tracking-wider text-navy-deep/55">
-                  Fokus Utama
-                </p>
-                <p class="mt-1 font-display text-base font-bold text-navy-deep">
-                  Autonomous Navigation
-                </p>
-              </div>
-              <div>
-                <p class="font-mono text-[11px] uppercase tracking-wider text-navy-deep/55">
-                  Platform Riset
-                </p>
-                <p class="mt-1 font-display text-base font-bold text-navy-deep">
-                  Marine &amp; Hull Engineering
-                </p>
-              </div>
-            </div>
 
             {
               hashtags && (

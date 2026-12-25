@@ -1,4 +1,4 @@
-﻿---
+---
 import { getLocaleFromUrl, localizePath, useTranslations } from '../../../i18n/utils';
 
 const { achievements = [] } = Astro.props;
@@ -26,7 +26,7 @@ const levels = [
 {
   safeAchievements.length > 0 ? (
     <div class="mt-8">
-      <div class="flex flex-col gap-4 border-b border-artha-steel pb-6 lg:flex-row lg:items-center lg:justify-between">
+      <div class="flex flex-col gap-4 border-b border-white/15 pb-6 lg:flex-row lg:items-center lg:justify-between">
         <div
           class="flex flex-wrap items-center gap-2"
           role="group"
@@ -39,8 +39,8 @@ const levels = [
                 type="button"
                 class={`inline-flex min-h-11 cursor-pointer items-center rounded-sm border px-3.5 py-2 font-mono text-xs font-medium uppercase tracking-wider transition-colors duration-150 ${
                   isFirst
-                    ? 'border-artha-gold bg-artha-gold text-artha-obsidian'
-                    : 'border-artha-steel bg-artha-carbon text-artha-secondary hover:border-artha-bronze hover:text-artha-text'
+                    ? 'border-royal-gold bg-royal-gold text-navy-deep'
+                    : 'border-white/15 bg-artha-carbon text-silver-grey hover:border-royal-gold hover:text-pearl-white'
                 }`}
                 data-filter-level={lvl.key}
                 aria-pressed={isFirst ? 'true' : 'false'}
@@ -54,13 +54,13 @@ const levels = [
         <div class="flex flex-wrap items-center gap-3">
           <label
             for="achievements-year-select"
-            class="font-mono text-xs uppercase tracking-wider text-artha-muted"
+            class="font-mono text-xs uppercase tracking-wider text-silver-grey"
           >
             Tahun:
           </label>
           <select
             id="achievements-year-select"
-            class="min-h-11 cursor-pointer rounded-sm border border-artha-steel bg-artha-carbon px-3.5 py-2 font-mono text-xs text-artha-text focus:border-artha-gold focus:outline-none"
+            class="min-h-11 cursor-pointer rounded-sm border border-white/15 bg-artha-carbon px-3.5 py-2 font-mono text-xs text-pearl-white focus:border-royal-gold focus:outline-none"
             data-filter-year
           >
             <option value="semua">Semua Tahun</option>
@@ -70,7 +70,7 @@ const levels = [
           </select>
 
           <span
-            class="font-mono text-xs uppercase tracking-wider text-artha-secondary"
+            class="font-mono text-xs uppercase tracking-wider text-silver-grey"
             data-achievements-count
           >
             {safeAchievements.length} pencapaian
@@ -78,7 +78,7 @@ const levels = [
         </div>
       </div>
 
-      <div class="divide-y divide-artha-steel border-b border-artha-steel">
+      <div class="divide-y divide-white/15 border-b border-white/15">
         {safeAchievements.map((item) => {
           const yearStr = item?.year ? String(item.year) : '';
           const levelKey = (item?.level || '').toLowerCase();
@@ -92,36 +92,36 @@ const levels = [
               data-level={levelKey}
             >
               <div class="flex flex-wrap items-center gap-2.5 lg:col-span-3">
-                <span class="font-mono text-sm font-semibold tabular-nums text-artha-secondary">
+                <span class="font-mono text-sm font-semibold tabular-nums text-silver-grey">
                   {yearStr || '----'}
                 </span>
-                <span class="rounded-sm border border-artha-bronze bg-artha-carbon px-2.5 py-0.5 font-mono text-xs font-medium text-artha-gold-highlight">
+                <span class="rounded-sm border border-royal-gold/60 bg-artha-carbon px-2.5 py-0.5 font-mono text-xs font-medium text-royal-gold-highlight">
                   {item?.rank || 'Peserta'}
                 </span>
                 {item?.level && (
-                  <span class="rounded-sm border border-artha-steel bg-artha-obsidian px-2 py-0.5 font-mono text-[11px] uppercase text-artha-muted">
+                  <span class="rounded-sm border border-white/15 bg-navy-deep px-2 py-0.5 font-mono text-[11px] uppercase text-silver-grey">
                     {item.level}
                   </span>
                 )}
               </div>
 
               <div class="lg:col-span-6">
-                <h2 class="font-display text-2xl font-bold uppercase tracking-tight text-artha-text transition-colors duration-150 group-hover:text-artha-gold-highlight">
+                <h2 class="font-display text-2xl font-bold uppercase tracking-tight text-pearl-white transition-colors duration-150 group-hover:text-royal-gold-highlight">
                   {item?.title || 'Pencapaian tanpa judul'}
                 </h2>
                 {item?.summary && (
-                  <p class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-artha-secondary">
+                  <p class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-silver-grey">
                     {item.summary}
                   </p>
                 )}
               </div>
 
-              <div class="flex items-center justify-between gap-3 text-xs text-artha-secondary lg:col-span-3 lg:justify-end">
+              <div class="flex items-center justify-between gap-3 text-xs text-silver-grey lg:col-span-3 lg:justify-end">
                 <span class="lg:text-right">
                   {item?.organizer || 'Penyelenggara belum dicatat'}
                 </span>
                 <span
-                  class="shrink-0 font-mono text-artha-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-artha-gold-highlight"
+                  class="shrink-0 font-mono text-silver-grey transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-royal-gold-highlight"
                   aria-hidden="true"
                 >
                   →
@@ -133,16 +133,16 @@ const levels = [
       </div>
 
       <div
-        class="mt-8 rounded-sm border border-artha-steel bg-artha-carbon p-6 sm:p-8"
+        class="mt-8 rounded-sm border border-white/15 bg-artha-carbon p-6 sm:p-8"
         data-achievements-empty
         hidden
       >
-        <p class="mt-2 text-base font-medium text-artha-text">
+        <p class="mt-2 text-base font-medium text-pearl-white">
           Tidak ada pencapaian yang cocok dengan filter tahun dan tingkat tersebut.
         </p>
         <button
           type="button"
-          class="mt-4 inline-flex min-h-11 cursor-pointer items-center rounded-sm border border-artha-steel bg-artha-obsidian px-4 py-2 font-mono text-xs uppercase tracking-wider text-artha-gold transition-colors duration-150 hover:border-artha-gold hover:text-artha-gold-highlight"
+          class="mt-4 inline-flex min-h-11 cursor-pointer items-center rounded-sm border border-white/15 bg-navy-deep px-4 py-2 font-mono text-xs uppercase tracking-wider text-royal-gold transition-colors duration-150 hover:border-royal-gold hover:text-royal-gold-highlight"
           data-achievements-reset
         >
           Reset Filter
@@ -150,8 +150,8 @@ const levels = [
       </div>
     </div>
   ) : (
-    <div class="mt-10 rounded-sm border border-artha-steel bg-artha-carbon p-6 sm:p-8">
-      <p class="mt-2 text-base font-medium text-artha-text">
+    <div class="mt-10 rounded-sm border border-white/15 bg-artha-carbon p-6 sm:p-8">
+      <p class="mt-2 text-base font-medium text-pearl-white">
         Belum ada pencapaian yang dipublikasikan.
       </p>
       </div>

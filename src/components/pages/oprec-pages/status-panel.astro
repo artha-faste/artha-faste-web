@@ -1,4 +1,4 @@
-﻿---
+---
 import { formatDateID } from '../../../lib/format';
 
 const { settings = {} } = Astro.props;
@@ -12,29 +12,29 @@ const formUrl = settings?.oprec_form_url || null;
 <div class="mt-10">
   {
     oprecOpen ? (
-      <div class="grid grid-cols-1 gap-8 border border-artha-steel bg-artha-carbon p-6 sm:p-8 lg:grid-cols-12">
+      <div class="grid grid-cols-1 gap-8 border border-white/15 bg-artha-carbon p-6 sm:p-8 lg:grid-cols-12">
         <div class="lg:col-span-7">
           <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
             {periodLabel && (
-              <span class="rounded-sm border border-artha-bronze bg-artha-obsidian px-2.5 py-0.5 text-artha-gold-highlight">
+              <span class="rounded-sm border border-royal-gold/60 bg-navy-deep px-2.5 py-0.5 text-royal-gold-highlight">
                 {periodLabel}
               </span>
             )}
             {deadline && (
-              <span class="text-artha-secondary">
+              <span class="text-silver-grey">
                 Batas akhir:{' '}
-                <strong class="font-medium text-artha-text">
+                <strong class="font-medium text-pearl-white">
                   {formatDateID(deadline)}
                 </strong>
               </span>
             )}
           </div>
 
-          <h2 class="mt-4 font-display text-3xl font-bold uppercase tracking-tight text-artha-text">
+          <h2 class="mt-4 font-display text-3xl font-bold uppercase tracking-tight text-pearl-white">
             Pendaftaran Sedang Dibuka
           </h2>
 
-          <p class="mt-3 max-w-xl text-sm leading-relaxed text-artha-secondary sm:text-base">
+          <p class="mt-3 max-w-xl text-sm leading-relaxed text-silver-grey sm:text-base">
             Pelajari terlebih dahulu struktur divisi teknis maupun non-teknis di halaman departemen sebelum mengisi formulir pendaftaran.
           </p>
 
@@ -44,20 +44,20 @@ const formUrl = settings?.oprec_form_url || null;
                 href={formUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex min-h-11 items-center gap-2 rounded-sm bg-artha-gold px-5 py-2.5 text-sm font-semibold text-artha-obsidian transition-colors duration-150 hover:bg-artha-gold-highlight"
+                class="inline-flex min-h-11 items-center gap-2 rounded-sm bg-royal-gold px-5 py-2.5 text-sm font-semibold text-navy-deep transition-colors duration-150 hover:bg-royal-gold-highlight"
               >
                 <span>Isi Formulir Pendaftaran</span>
                 <span aria-hidden="true">↗</span>
               </a>
             ) : (
-              <p class="rounded-sm border border-artha-steel bg-artha-obsidian px-4 py-3 font-mono text-xs text-artha-secondary">
+              <p class="rounded-sm border border-white/15 bg-navy-deep px-4 py-3 font-mono text-xs text-silver-grey">
                 Tautan formulir pendaftaran akan segera diperbarui.
               </p>
             )}
 
             <a
               href="/departemen"
-              class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-artha-steel bg-artha-obsidian px-5 py-2.5 text-sm font-medium text-artha-text transition-colors duration-150 hover:border-artha-bronze hover:bg-artha-gunmetal"
+              class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-white/15 bg-navy-deep px-5 py-2.5 text-sm font-medium text-pearl-white transition-colors duration-150 hover:border-royal-gold hover:bg-artha-gunmetal"
             >
               <span>Tinjau Daftar Departemen</span>
               <span aria-hidden="true">→</span>
@@ -65,26 +65,26 @@ const formUrl = settings?.oprec_form_url || null;
           </div>
         </div>
 
-        <div class="flex flex-col justify-between border-t border-artha-steel pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+        <div class="flex flex-col justify-between border-t border-white/15 pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
           <div>
-            <p class="font-mono text-xs uppercase tracking-wider text-artha-muted">
+            <p class="font-mono text-xs uppercase tracking-wider text-silver-grey">
               Ringkasan Informasi
             </p>
-            <dl class="mt-4 divide-y divide-artha-steel border-y border-artha-steel">
+            <dl class="mt-4 divide-y divide-white/15 border-y border-white/15">
               <div class="flex items-center justify-between gap-4 py-3 text-xs">
-                <dt class="text-artha-secondary">Status</dt>
+                <dt class="text-silver-grey">Status</dt>
                 <dd class="font-mono font-medium text-artha-success">OPEN</dd>
               </div>
               {periodLabel && (
                 <div class="flex items-center justify-between gap-4 py-3 text-xs">
-                  <dt class="text-artha-secondary">Periode</dt>
-                  <dd class="font-mono text-artha-text">{periodLabel}</dd>
+                  <dt class="text-silver-grey">Periode</dt>
+                  <dd class="font-mono text-pearl-white">{periodLabel}</dd>
                 </div>
               )}
               {deadline && (
                 <div class="flex items-center justify-between gap-4 py-3 text-xs">
-                  <dt class="text-artha-secondary">Batas Akhir</dt>
-                  <dd class="font-mono text-artha-text">
+                  <dt class="text-silver-grey">Batas Akhir</dt>
+                  <dd class="font-mono text-pearl-white">
                     {formatDateID(deadline)}
                   </dd>
                 </div>
@@ -94,25 +94,25 @@ const formUrl = settings?.oprec_form_url || null;
         </div>
       </div>
     ) : (
-      <div class="border border-artha-steel bg-artha-carbon p-6 sm:p-8">
-        <h2 class="mt-2 font-display text-3xl font-bold uppercase tracking-tight text-artha-text">
+      <div class="border border-white/15 bg-artha-carbon p-6 sm:p-8">
+        <h2 class="mt-2 font-display text-3xl font-bold uppercase tracking-tight text-pearl-white">
           Rekrutmen Periode Ini Sedang Ditutup
         </h2>
-        <p class="mt-3 max-w-2xl text-sm leading-relaxed text-artha-secondary sm:text-base">
+        <p class="mt-3 max-w-2xl text-sm leading-relaxed text-silver-grey sm:text-base">
           Saat ini penerimaan anggota baru belum dibuka. Kamu tetap dapat mengenal divisi tim, meninjau riset purwarupa, dan mengikuti kanal resmi kami untuk kabar pembukaan berikutnya.
         </p>
 
         <div class="mt-6 flex flex-wrap items-center gap-3">
           <a
             href="/departemen"
-            class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-artha-steel bg-artha-obsidian px-5 py-2.5 text-sm font-medium text-artha-text transition-colors duration-150 hover:border-artha-bronze hover:bg-artha-gunmetal"
+            class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-white/15 bg-navy-deep px-5 py-2.5 text-sm font-medium text-pearl-white transition-colors duration-150 hover:border-royal-gold hover:bg-artha-gunmetal"
           >
             <span>Lihat Departemen</span>
             <span aria-hidden="true">→</span>
           </a>
           <a
             href="/riset-purwarupa"
-            class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-artha-steel bg-artha-obsidian px-5 py-2.5 text-sm font-medium text-artha-text transition-colors duration-150 hover:border-artha-bronze hover:bg-artha-gunmetal"
+            class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-white/15 bg-navy-deep px-5 py-2.5 text-sm font-medium text-pearl-white transition-colors duration-150 hover:border-royal-gold hover:bg-artha-gunmetal"
           >
             <span>Lihat Riset Purwarupa</span>
             <span aria-hidden="true">→</span>
@@ -122,7 +122,7 @@ const formUrl = settings?.oprec_form_url || null;
               href={settings.instagram_url}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-artha-steel bg-artha-obsidian px-4 py-2.5 font-mono text-xs text-artha-secondary transition-colors duration-150 hover:border-artha-gold hover:text-artha-gold-highlight"
+              class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-white/15 bg-navy-deep px-4 py-2.5 font-mono text-xs text-silver-grey transition-colors duration-150 hover:border-royal-gold hover:text-royal-gold-highlight"
             >
               <span>Instagram</span>
               <span aria-hidden="true">↗</span>
@@ -133,7 +133,7 @@ const formUrl = settings?.oprec_form_url || null;
               href={settings.linkedin_url}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-artha-steel bg-artha-obsidian px-4 py-2.5 font-mono text-xs text-artha-secondary transition-colors duration-150 hover:border-artha-gold hover:text-artha-gold-highlight"
+              class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-white/15 bg-navy-deep px-4 py-2.5 font-mono text-xs text-silver-grey transition-colors duration-150 hover:border-royal-gold hover:text-royal-gold-highlight"
             >
               <span>LinkedIn</span>
               <span aria-hidden="true">↗</span>

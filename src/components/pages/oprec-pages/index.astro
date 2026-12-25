@@ -7,7 +7,7 @@ const { settings = {}, faqs = [] } = Astro.props;
 const oprecOpen = Boolean(settings?.oprec_open);
 ---
 
-<section class="bg-artha-obsidian" aria-labelledby="oprec-heading">
+<section class="bg-navy-deep" aria-labelledby="oprec-heading">
   <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
     <HeaderSection oprecOpen={oprecOpen} />
     <StatusPanel settings={settings} />
