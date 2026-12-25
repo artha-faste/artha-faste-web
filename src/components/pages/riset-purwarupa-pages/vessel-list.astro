@@ -33,7 +33,7 @@ const safeVessels = Array.isArray(vessels) ? vessels : [];
 
         return (
           <article class="glass-navy card-maritime group grid grid-cols-1 overflow-hidden rounded-2xl lg:grid-cols-12" data-reveal>
-            <div class="border-b border-artha-steel bg-artha-obsidian lg:col-span-7 lg:border-b-0 lg:border-r">
+            <div class="border-b border-white/15 bg-navy-deep lg:col-span-7 lg:border-b-0 lg:border-r">
               <a
                 href={localizePath(`/riset-purwarupa/${vessel?.slug}`, locale)}
                 class="block aspect-video w-full overflow-hidden"
@@ -50,19 +50,19 @@ const safeVessels = Array.isArray(vessels) ? vessels : [];
                   />
                 ) : (
                   <div class="flex h-full w-full flex-col justify-between bg-[linear-gradient(to_right,#2a2f3722_1px,transparent_1px),linear-gradient(to_bottom,#2a2f3722_1px,transparent_1px)] bg-[size:20px_20px] p-6">
-                    <div class="flex items-center justify-between font-mono text-xs text-artha-muted">
+                    <div class="flex items-center justify-between font-mono text-xs text-silver-grey">
                       <span>{vessel?.code || 'NO-CODE'}</span>
                       <span>{vessel?.generation || 'GEN'}</span>
                     </div>
-                    <div class="my-auto border-l-2 border-artha-bronze pl-4">
-                      <p class="font-mono text-xs uppercase tracking-widest text-artha-gold">
-                        Engineering Spec Sheet
+                    <div class="my-auto border-l-2 border-royal-gold/60 pl-4">
+                      <p class="font-mono text-xs uppercase tracking-widest text-royal-gold">
+                        Spec Sheet
                       </p>
-                      <p class="mt-1 font-display text-2xl uppercase text-artha-text">
+                      <p class="mt-1 font-display text-2xl uppercase text-pearl-white">
                         {vessel?.name || 'Purwarupa Kapal'}
                       </p>
                     </div>
-                    <p class="font-mono text-[11px] text-artha-muted">
+                    <p class="font-mono text-[11px] text-silver-grey">
                       Belum ada visual.
                     </p>
                   </div>
@@ -74,12 +74,12 @@ const safeVessels = Array.isArray(vessels) ? vessels : [];
               <div>
                 <div class="flex flex-wrap items-center gap-2">
                   {vessel?.code && (
-                    <span class="rounded-sm border border-artha-steel bg-artha-obsidian px-2 py-0.5 font-mono text-xs font-medium text-artha-text">
+                    <span class="rounded-sm border border-white/15 bg-navy-deep px-2 py-0.5 font-mono text-xs font-medium text-pearl-white">
                       {vessel.code}
                     </span>
                   )}
                   {vessel?.generation && (
-                    <span class="rounded-sm border border-artha-steel bg-artha-obsidian px-2 py-0.5 font-mono text-xs text-artha-secondary">
+                    <span class="rounded-sm border border-white/15 bg-navy-deep px-2 py-0.5 font-mono text-xs text-silver-grey">
                       {vessel.generation}
                     </span>
                   )}
@@ -91,36 +91,36 @@ const safeVessels = Array.isArray(vessels) ? vessels : [];
                 </div>
 
                 {vessel?.category && (
-                  <p class="mt-3 font-mono text-[11px] uppercase tracking-wider text-artha-muted">
+                  <p class="mt-3 font-mono text-[11px] uppercase tracking-wider text-silver-grey">
                     {vessel.category}
                   </p>
                 )}
 
-                <h2 class="mt-2 font-display text-3xl font-bold uppercase tracking-tight text-artha-text">
+                <h2 class="mt-2 font-display text-3xl font-bold uppercase tracking-tight text-pearl-white">
                   <a
                     href={localizePath(`/riset-purwarupa/${vessel?.slug}`, locale)}
-                    class="transition-colors duration-150 hover:text-artha-gold-highlight"
+                    class="transition-colors duration-150 hover:text-royal-gold-highlight"
                   >
                     {vessel?.name || 'Purwarupa Tanpa Nama'}
                   </a>
                 </h2>
 
-                <p class="mt-3 text-sm leading-relaxed text-artha-secondary">
+                <p class="mt-3 text-sm leading-relaxed text-silver-grey">
                   {vessel?.summary ||
                     'Ringkasan teknis purwarupa belum ditambahkan.'}
                 </p>
 
                 <div class="mt-6">
                   <div class="flex items-center justify-between font-mono text-xs">
-                    <span class="uppercase tracking-wider text-artha-secondary">
+                    <span class="uppercase tracking-wider text-silver-grey">
                       Overall Progress
                     </span>
-                    <span class="font-semibold tabular-nums text-artha-gold-highlight">
+                    <span class="font-semibold tabular-nums text-royal-gold-highlight">
                       {progress}%
                     </span>
                   </div>
                   <div
-                    class="mt-2 h-2 w-full overflow-hidden rounded-sm border border-artha-steel bg-artha-obsidian"
+                    class="mt-2 h-2 w-full overflow-hidden rounded-sm border border-white/15 bg-navy-deep"
                     role="progressbar"
                     aria-valuenow={progress}
                     aria-valuemin="0"
@@ -128,17 +128,17 @@ const safeVessels = Array.isArray(vessels) ? vessels : [];
                     aria-label={`Progres pengembangan ${vessel?.name || 'kapal'}`}
                   >
                     <div
-                      class="h-full bg-artha-gold transition-[width] duration-300"
+                      class="h-full bg-royal-gold transition-[width] duration-300"
                       style={`width: ${progress}%`}
                     />
                   </div>
                 </div>
               </div>
 
-              <div class="mt-6 border-t border-artha-steel pt-4">
+              <div class="mt-6 border-t border-white/15 pt-4">
                 <a
                   href={localizePath(`/riset-purwarupa/${vessel?.slug}`, locale)}
-                  class="inline-flex min-h-11 w-full items-center justify-between rounded-sm border border-artha-steel bg-artha-gunmetal px-4 py-2.5 text-sm font-medium text-artha-text transition-colors duration-150 hover:border-artha-gold hover:text-artha-gold-highlight"
+                  class="inline-flex min-h-11 w-full items-center justify-between rounded-sm border border-white/15 bg-artha-gunmetal px-4 py-2.5 text-sm font-medium text-pearl-white transition-colors duration-150 hover:border-royal-gold hover:text-royal-gold-highlight"
                 >
                   <span>{t('vessels.openSpec')}</span>
                   <span class="font-mono text-xs" aria-hidden="true">
@@ -152,8 +152,8 @@ const safeVessels = Array.isArray(vessels) ? vessels : [];
       })}
     </div>
   ) : (
-    <div class="mt-10 rounded-sm border border-artha-steel bg-artha-carbon p-6 sm:p-8">
-      <p class="mt-2 text-base font-medium text-artha-text">
+    <div class="mt-10 rounded-sm border border-white/15 bg-artha-carbon p-6 sm:p-8">
+      <p class="mt-2 text-base font-medium text-pearl-white">
         Belum ada purwarupa kapal yang dipublikasikan.
       </p>
       </div>

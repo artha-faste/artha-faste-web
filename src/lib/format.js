@@ -18,13 +18,13 @@ export function getVesselStatusMeta(status, locale = 'id') {
       return {
         label: 'In Development',
         badgeClass:
-          'border-artha-warning/40 bg-artha-warning/10 text-artha-warning',
+          'border-royal-gold/40 bg-royal-gold/10 text-royal-gold',
       };
     case 'testing':
       return {
         label: isEn ? 'Testing' : 'Uji Coba',
         badgeClass:
-          'border-artha-info/40 bg-artha-info/10 text-artha-info',
+          'border-sky-blue/40 bg-sky-blue/10 text-sky-blue',
       };
     case 'active':
       return {
@@ -36,13 +36,13 @@ export function getVesselStatusMeta(status, locale = 'id') {
       return {
         label: isEn ? 'Archived' : 'Arsip',
         badgeClass:
-          'border-artha-secondary/30 bg-artha-secondary/10 text-artha-secondary',
+          'border-silver-grey/30 bg-silver-grey/10 text-silver-grey',
       };
     default:
       return {
         label: status || 'Draft',
         badgeClass:
-          'border-artha-secondary/30 bg-artha-secondary/10 text-artha-secondary',
+          'border-silver-grey/30 bg-silver-grey/10 text-silver-grey',
       };
   }
 }
@@ -58,12 +58,12 @@ export function getMilestoneStatusMeta(phase, locale = 'id') {
     case 'in_progress':
       return {
         label: isEn ? 'In Progress' : 'Berjalan',
-        dotClass: 'bg-artha-warning',
+        dotClass: 'bg-royal-gold',
       };
     default:
       return {
         label: isEn ? 'Planned' : 'Rencana',
-        dotClass: 'bg-artha-secondary',
+        dotClass: 'bg-silver-grey',
       };
   }
 }

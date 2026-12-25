@@ -1,4 +1,4 @@
-﻿export const LOCALES = ['id', 'en'];
+export const LOCALES = ['id', 'en'];
 export const DEFAULT_LOCALE = 'id';
 
 export const ui = {
@@ -17,6 +17,7 @@ export const ui = {
     'nav.contact': 'Kontak',
     'nav.skipToContent': 'Lewati ke konten utama',
     'nav.openMenu': 'Buka menu navigasi',
+    'nav.beranda': 'Beranda',
     'nav.homeLabel': 'Beranda',
 
     'footer.navigation': 'Navigasi',
@@ -42,12 +43,13 @@ export const ui = {
     'common.resetFilter': 'Reset Filter',
 
     'hero.kicker': 'TIM RISET KAPAL AUTONOMUS - FASTE UIN SUSKA RIAU',
-    'hero.headline': 'Navigate Beyond Boundaries',
+    'hero.headline': 'Riset Kapal Autonomus untuk Perairan Indonesia',
     'hero.subheadline':
-      'Building Connections, Exploring Opportunities, and Moving Forward Together.',
-    'hero.ctaPrimary': 'Explore ARTHA',
-    'hero.ctaSecondary': 'Discover Our Community',
+      'Membangun koneksi, menjelajah peluang, dan bergerak maju bersama.',
+    'hero.ctaPrimary': 'Kenali ARTHA',
+    'hero.ctaSecondary': 'Gabung Tim Kami',
     'hero.scrollHint': 'Gulir ke bawah',
+    'announcement.announcement': 'Pengumuman',
 
     'landing.profileKicker': 'PROFIL & PURWARUPA',
     'landing.profileMore': 'Profil & Makna Logo',
@@ -214,6 +216,7 @@ export const ui = {
     'nav.contact': 'Contact',
     'nav.skipToContent': 'Skip to main content',
     'nav.openMenu': 'Open navigation menu',
+    'nav.beranda': 'Home',
     'nav.homeLabel': 'Home',
 
     'footer.navigation': 'Navigation',
@@ -239,12 +242,13 @@ export const ui = {
     'common.resetFilter': 'Reset Filter',
 
     'hero.kicker': 'AUTONOMOUS VESSEL RESEARCH TEAM - FASTE UIN SUSKA RIAU',
-    'hero.headline': 'Navigate Beyond Boundaries',
+    'hero.headline': 'Autonomous Vessel Research for Indonesian Waters',
     'hero.subheadline':
-      'Building Connections, Exploring Opportunities, and Moving Forward Together.',
+      'Building connections, exploring opportunities, and moving forward together.',
     'hero.ctaPrimary': 'Explore ARTHA',
-    'hero.ctaSecondary': 'Discover Our Community',
+    'hero.ctaSecondary': 'Join Our Team',
     'hero.scrollHint': 'Scroll down',
+    'announcement.announcement': 'Announcement',
 
     'landing.profileKicker': 'PROFILE & PROTOTYPE',
     'landing.profileMore': 'Profile & Logo Meaning',
