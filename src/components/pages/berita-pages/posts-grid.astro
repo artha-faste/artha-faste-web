@@ -1,4 +1,4 @@
-﻿---
+---
 import { getAssetUrl } from '../../../lib/directus';
 import { formatDateID } from '../../../lib/format';
 import { getLocaleFromUrl, localizePath, useTranslations } from '../../../i18n/utils';
@@ -18,7 +18,7 @@ const categories = [
 ];
 ---
 
-<div class="flex flex-col gap-4 border-y border-artha-steel py-5 lg:flex-row lg:items-center lg:justify-between">
+<div class="flex flex-col gap-4 border-y border-white/15 py-5 lg:flex-row lg:items-center lg:justify-between">
   <div
     class="flex flex-wrap items-center gap-2"
     role="group"
@@ -31,8 +31,8 @@ const categories = [
           type="button"
           class={`inline-flex min-h-11 cursor-pointer items-center rounded-sm border px-3.5 py-2 font-mono text-xs font-medium uppercase tracking-wider transition-colors duration-150 ${
             isFirst
-              ? 'border-artha-gold bg-artha-gold text-artha-obsidian'
-              : 'border-artha-steel bg-artha-carbon text-artha-secondary hover:border-artha-bronze hover:text-artha-text'
+              ? 'border-royal-gold bg-royal-gold text-navy-deep'
+              : 'border-white/15 bg-artha-carbon text-silver-grey hover:border-royal-gold hover:text-pearl-white'
           }`}
           data-filter-cat={cat.key}
           aria-pressed={isFirst ? 'true' : 'false'}
@@ -51,11 +51,11 @@ const categories = [
       id="posts-search-input"
       type="search"
       placeholder={t('posts.searchPlaceholder')}
-      class="min-h-11 w-full rounded-sm border border-artha-steel bg-artha-carbon px-3.5 py-2 text-sm text-artha-text placeholder:text-artha-muted focus:border-artha-gold focus:outline-none sm:w-64"
+      class="min-h-11 w-full rounded-sm border border-white/15 bg-artha-carbon px-3.5 py-2 text-sm text-pearl-white placeholder:text-silver-grey focus:border-royal-gold focus:outline-none sm:w-64"
       data-posts-search
     />
     <span
-      class="shrink-0 font-mono text-xs uppercase tracking-wider text-artha-secondary"
+      class="shrink-0 font-mono text-xs uppercase tracking-wider text-silver-grey"
       data-posts-count
     >
       {safePosts.length} artikel
@@ -76,7 +76,7 @@ const categories = [
         data-search={searchIndex}
       >
         <a href={localizePath(`/berita/${post?.slug}`, locale)} class="flex h-full flex-col">
-          <div class="aspect-video w-full overflow-hidden border-b border-artha-steel bg-artha-obsidian">
+          <div class="aspect-video w-full overflow-hidden border-b border-white/15 bg-navy-deep">
             {post?.cover_image ? (
               <img
                 src={getAssetUrl(post.cover_image, {
@@ -94,7 +94,7 @@ const categories = [
               />
             ) : (
               <div class="flex h-full w-full items-end bg-[linear-gradient(to_right,#2a2f3722_1px,transparent_1px),linear-gradient(to_bottom,#2a2f3722_1px,transparent_1px)] bg-[size:16px_16px] p-4">
-                <span class="font-mono text-[11px] uppercase tracking-wider text-artha-muted">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-silver-grey">
                   {post?.category || 'PUBLIKASI'}
                 </span>
               </div>
@@ -103,8 +103,8 @@ const categories = [
 
           <div class="flex flex-1 flex-col justify-between p-5">
             <div>
-              <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] text-artha-secondary">
-                <span class="uppercase text-artha-gold">
+              <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] text-silver-grey">
+                <span class="uppercase text-royal-gold">
                   {post?.category || 'Umum'}
                 </span>
                 <span aria-hidden="true">•</span>
@@ -113,16 +113,16 @@ const categories = [
                 </time>
               </div>
 
-              <h3 class="mt-2.5 font-display text-xl font-bold uppercase leading-snug tracking-tight text-artha-text transition-colors duration-150 group-hover:text-artha-gold-highlight">
+              <h3 class="mt-2.5 font-display text-xl font-bold uppercase leading-snug tracking-tight text-pearl-white transition-colors duration-150 group-hover:text-royal-gold-highlight">
                 {post?.title || 'Judul berita'}
               </h3>
 
-              <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-artha-secondary">
+              <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-silver-grey">
                 {post?.excerpt || 'Ringkasan berita belum tersedia.'}
               </p>
             </div>
 
-            <div class="mt-5 flex items-center justify-between border-t border-artha-steel pt-3 font-mono text-xs uppercase tracking-wider text-artha-secondary group-hover:text-artha-text">
+            <div class="mt-5 flex items-center justify-between border-t border-white/15 pt-3 font-mono text-xs uppercase tracking-wider text-silver-grey group-hover:text-pearl-white">
               <span>{t('common.readMore')}</span>
               <span aria-hidden="true">→</span>
             </div>
@@ -134,16 +134,16 @@ const categories = [
 </div>
 
 <div
-  class="rounded-sm border border-artha-steel bg-artha-carbon p-6 sm:p-8"
+  class="rounded-sm border border-white/15 bg-artha-carbon p-6 sm:p-8"
   data-posts-empty
   hidden
 >
-  <p class="mt-2 text-base font-medium text-artha-text">
+  <p class="mt-2 text-base font-medium text-pearl-white">
     Tidak ada artikel yang cocok dengan kategori atau kata kunci tersebut.
   </p>
   <button
     type="button"
-    class="mt-4 inline-flex min-h-11 cursor-pointer items-center rounded-sm border border-artha-steel bg-artha-obsidian px-4 py-2 font-mono text-xs uppercase tracking-wider text-artha-gold transition-colors duration-150 hover:border-artha-gold hover:text-artha-gold-highlight"
+    class="mt-4 inline-flex min-h-11 cursor-pointer items-center rounded-sm border border-white/15 bg-navy-deep px-4 py-2 font-mono text-xs uppercase tracking-wider text-royal-gold transition-colors duration-150 hover:border-royal-gold hover:text-royal-gold-highlight"
     data-posts-reset
   >
     Reset Filter
