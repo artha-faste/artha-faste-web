@@ -1,5 +1,7 @@
 ---
+import { getAssetUrl } from '../../../lib/directus';
 import { getVesselStatusMeta } from '../../../lib/format';
+import ArthaWorkshopViewer from '../../vessel/ArthaWorkshopViewer.astro';
 import GallerySlider from './gallery-slider.astro';
 import SpecTable from './spec-table.astro';
 import ProgressTracker from './progress-tracker.astro';
@@ -20,6 +22,20 @@ const proposalUrl = settings?.proposal_pdf_url || null;
 const safeRelated = Array.isArray(relatedAchievements)
   ? relatedAchievements
   : [];
+
+const posterUrl = vessel?.cover_image
+  ? getAssetUrl(vessel.cover_image, {
+      width: 1280,
+      height: 720,
+      fit: 'cover',
+      format: 'webp',
+      quality: 85,
+    })
+  : '/images/hero-vessel-3d.jpg';
+
+const hasGalleryMedia =
+  Boolean(vessel?.cover_image) ||
+  (Array.isArray(vessel?.gallery) && vessel.gallery.length > 0);
 ---
 
 <article class="bg-artha-obsidian">
@@ -95,10 +111,42 @@ const safeRelated = Array.isArray(relatedAchievements)
       </div>
     </header>
 
-    <!-- Galeri Render 3D / Foto Kapal -->
-    <div class="mt-8">
-      <GallerySlider vessel={vessel} />
-    </div>
+    <!-- Inspeksi Bengkel 3D Interaktif Kapal Purwarupa -->
+    <section class="mt-8" aria-label="Inspeksi bengkel 3D purwarupa kapal">
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <p class="font-mono text-xs uppercase tracking-[0.16em] text-artha-gold">
+          Inspeksi Bengkel 3D Interaktif
+        </p>
+        <p class="font-mono text-[11px] text-artha-secondary">
+          Putar kamera, ubah pencahayaan studio/inspeksi, atau klik 4 pin komponen
+        </p>
+      </div>
+
+      <ArthaWorkshopViewer
+        mode="standalone"
+        workshopSrc="/models/workshop-artha.glb"
+        modelSrc="/models/artha-gen1-scratch.glb"
+        posterUrl={posterUrl}
+        initialLighting="studio"
+        boatYaw={0}
+        boatYOffset={0}
+        vesselName={vessel?.name || 'Artha Gen-1'}
+      />
+    </section>
+
+    <!-- Galeri Foto Dokumentasi Directus (tampil bila tersedia) -->
+    {
+      hasGalleryMedia && (
+        <section class="mt-10" aria-label="Galeri dokumentasi purwarupa">
+          <div class="mb-3 flex items-center justify-between gap-2">
+            <p class="font-mono text-xs uppercase tracking-[0.16em] text-artha-gold">
+              Galeri Foto &amp; Render
+            </p>
+          </div>
+          <GallerySlider vessel={vessel} />
+        </section>
+      )
+    }
 
     <!-- Split Layout: Deskripsi Konsep & Spec Table -->
     <div class="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">

@@ -18,7 +18,7 @@ const {
 } = Astro.props;
 ---
 
-<HeroSection settings={settings} />
+<HeroSection settings={settings} featuredVessel={featuredVessel} />
 <ProfileShort settings={settings} vessel={featuredVessel} />
 <DepartmentAccordion departments={departments} members={members} />
 <UpcomingEvents posts={posts} milestones={featuredVessel?.milestones ?? []} />

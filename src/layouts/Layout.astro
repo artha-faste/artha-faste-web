@@ -12,6 +12,7 @@ const {
   description,
   ogImageId,
   settings: providedSettings,
+  heroOverlay = false,
 } = Astro.props;
 const locale = getLocaleFromUrl(Astro.url);
 const t = useTranslations(locale);
@@ -77,15 +78,15 @@ const ogImageUrl =
       {t('nav.skipToContent')}
     </a>
 
-    <AnnouncementBar settings={settings} />
-    <Navbar settings={settings} />
+    {!heroOverlay && <AnnouncementBar settings={settings} />}
+    <Navbar settings={settings} overlay={heroOverlay} />
 
     <main id="main-content">
       <slot />
     </main>
 
     <Footer settings={settings} />
-    <FloatingContact settings={settings} />
+    <FloatingContact settings={settings} hideOverHero={heroOverlay} />
 
     <script>
       import '../scripts/reveal.js';
