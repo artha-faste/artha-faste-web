@@ -17,6 +17,7 @@ const idHref = localizePath(Astro.url.pathname, 'id');
 const enHref = localizePath(Astro.url.pathname, 'en');
 
 const navLinks = [
+  { href: localizePath('/', locale), label: t('nav.beranda') },
   { href: localizePath('/riset-purwarupa', locale), label: t('nav.research') },
   { href: localizePath('/berita', locale), label: t('nav.news') },
   { href: localizePath('/pencapaian', locale), label: t('nav.achievements') },
@@ -35,6 +36,8 @@ const isActive = (href) => {
   const normalized = href.replace(/\/$/, '') || '/';
   return currentPath === normalized || (normalized !== '/' && normalized !== '/en' && currentPath.startsWith(`${normalized}/`));
 };
+
+const isHomeActive = isActive(localizePath('/', locale));
 
 const isAboutActive = aboutLinks.some((link) => isActive(link.href));
 ---
@@ -75,20 +78,21 @@ const isAboutActive = aboutLinks.some((link) => isActive(link.href));
     </a>
 
     <div class="hidden items-center gap-1.5 lg:flex">
-      <details class="group relative" data-desktop-dropdown>
-        <summary
-          class={`flex min-h-10 cursor-pointer list-none items-center gap-1.5 px-3.5 text-sm font-medium transition-colors duration-150 ${
-            overlay ? 'rounded-[2px]' : 'rounded-lg'
-          } ${
+      <div class="group relative" data-desktop-dropdown>
+        <button
+          type="button"
+          class={`flex min-h-10 cursor-pointer items-center gap-1.5 rounded-lg px-3.5 text-sm font-medium transition-colors duration-150 ${
             isAboutActive
               ? 'bg-white/10 text-[#EAB308]'
               : 'text-[#94A3B8] hover:bg-white/5 hover:text-[#F8FAFC]'
           }`}
           aria-label={`Menu ${t('nav.about')}`}
+          aria-expanded="false"
+          data-dropdown-toggle
         >
           <span>{t('nav.about')}</span>
           <svg
-            class="h-3.5 w-3.5 transition-transform duration-150 group-open:rotate-180"
+            class="h-3.5 w-3.5 transition-transform duration-150"
             viewBox="0 0 16 16"
             fill="none"
             stroke="currentColor"
@@ -97,13 +101,10 @@ const isAboutActive = aboutLinks.some((link) => isActive(link.href));
           >
             <path d="M4 6l4 4 4-4" stroke-linecap="square" />
           </svg>
-        </summary>
+        </button>
         <div
-          class={
-            overlay
-              ? 'absolute left-0 top-full mt-2 w-60 rounded-[2px] border border-white/12 bg-[#060A12]/95 p-1 backdrop-blur-md'
-              : 'glass-navy absolute left-0 top-full mt-2.5 w-60 rounded-xl p-1.5'
-          }
+          class="glass-navy invisible absolute left-0 top-full mt-2.5 w-60 rounded-xl p-1.5 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
+          data-dropdown-menu
         >
           {
             aboutLinks.map((link) => (
@@ -123,11 +124,11 @@ const isAboutActive = aboutLinks.some((link) => isActive(link.href));
             ))
           }
         </div>
-      </details>
+      </div>
 
       {
         navLinks.map((link) => {
-          const active = isActive(link.href);
+          const active = link.href === localizePath('/', locale) ? isHomeActive : isActive(link.href);
           return (
             <a
               class={`relative flex min-h-10 items-center px-3.5 text-sm font-medium transition-colors duration-150 ${
@@ -194,11 +195,7 @@ const isAboutActive = aboutLinks.some((link) => isActive(link.href));
       </div>
 
       <a
-        class={
-          overlay
-            ? 'ml-2 inline-flex min-h-9 items-center rounded-[2px] border border-white/25 bg-[#060A12]/60 px-4 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#F8FAFC] transition-colors duration-150 hover:border-[#EAB308] hover:text-[#EAB308]'
-            : 'ml-2 inline-flex min-h-10 items-center rounded-[2px] bg-[#EAB308] px-4 text-sm font-semibold text-[#060A12] transition-colors duration-150 hover:bg-[#facc15]'
-        }
+        class="ml-2 inline-flex min-h-10 items-center rounded-lg bg-royal-gold px-4 text-sm font-semibold text-navy-deep transition-colors duration-150 hover:bg-royal-gold-highlight"
         href={ctaHref}
       >
         {ctaText}
@@ -269,7 +266,6 @@ const isAboutActive = aboutLinks.some((link) => isActive(link.href));
           </a>
         ))
       }
-
       <div class="mt-3 flex items-center gap-2 px-1">
         <a
           href={idHref}
@@ -294,7 +290,7 @@ const isAboutActive = aboutLinks.some((link) => isActive(link.href));
       </div>
 
       <a
-        class="mt-3 inline-flex min-h-11 items-center justify-center rounded-[2px] bg-[#EAB308] px-4 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#060A12] transition-colors hover:bg-[#facc15]"
+        class="mt-3 inline-flex min-h-11 items-center justify-center rounded-lg bg-royal-gold px-4 text-sm font-semibold text-navy-deep transition-colors hover:bg-royal-gold-highlight"
         href={ctaHref}
       >
         {ctaText}

@@ -10,32 +10,32 @@ const safeFaqs = (Array.isArray(faqs) ? faqs : []).filter((item) => {
 {
   safeFaqs.length > 0 && (
     <section
-      class="mt-12 border-t border-artha-steel pt-10"
+      class="mt-12 border-t border-white/15 pt-10"
       aria-labelledby="oprec-faq-heading"
     >
-      <p class="font-mono text-xs uppercase tracking-[0.18em] text-artha-gold">
+      <p class="font-mono text-xs uppercase tracking-[0.18em] text-royal-gold">
         Pertanyaan Umum
       </p>
       <h2
         id="oprec-faq-heading"
-        class="mt-1 font-display text-2xl font-bold uppercase tracking-tight text-artha-text sm:text-3xl"
+        class="mt-1 font-display text-2xl font-bold uppercase tracking-tight text-pearl-white sm:text-3xl"
       >
         FAQ Rekrutmen
       </h2>
 
-      <div class="mt-6 divide-y divide-artha-steel border-y border-artha-steel">
+      <div class="mt-6 divide-y divide-white/15 border-y border-white/15">
         {safeFaqs.map((faq) => (
           <details class="group py-4">
-            <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-left font-medium text-artha-text hover:text-artha-gold-highlight">
+            <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-left font-medium text-pearl-white hover:text-royal-gold-highlight">
               <span>{faq?.question || 'Pertanyaan'}</span>
               <span
-                class="shrink-0 font-mono text-sm text-artha-muted transition-transform duration-150 group-open:rotate-45"
+                class="shrink-0 font-mono text-sm text-silver-grey transition-transform duration-150 group-open:rotate-45"
                 aria-hidden="true"
               >
                 +
               </span>
             </summary>
-            <div class="mt-3 max-w-prose text-sm leading-relaxed text-artha-secondary">
+            <div class="mt-3 max-w-prose text-sm leading-relaxed text-silver-grey">
               {faq?.answer ? (
                 <div class="prose" set:html={faq.answer} />
               ) : (

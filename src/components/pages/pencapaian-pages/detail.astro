@@ -20,13 +20,13 @@ const hasPeriod = Boolean(achievement?.period?.label);
 const hasRelationPanel = hasVessel || hasPeriod;
 ---
 
-<article class="bg-artha-obsidian">
+<article class="bg-navy-deep">
   <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
     <!-- Breadcrumb -->
     <nav aria-label="Breadcrumb" class="mb-6">
-      <ol class="flex flex-wrap items-center gap-2 font-mono text-xs text-artha-muted">
+      <ol class="flex flex-wrap items-center gap-2 font-mono text-xs text-silver-grey">
         <li>
-          <a href="/" class="transition-colors duration-150 hover:text-artha-text">
+          <a href="/" class="transition-colors duration-150 hover:text-pearl-white">
             Beranda
           </a>
         </li>
@@ -34,50 +34,50 @@ const hasRelationPanel = hasVessel || hasPeriod;
         <li>
           <a
             href="/pencapaian"
-            class="transition-colors duration-150 hover:text-artha-text"
+            class="transition-colors duration-150 hover:text-pearl-white"
           >
             Pencapaian
           </a>
         </li>
         <li aria-hidden="true">/</li>
-        <li class="line-clamp-1 text-artha-secondary" aria-current="page">
+        <li class="line-clamp-1 text-silver-grey" aria-current="page">
           {achievement?.title || 'Detail'}
         </li>
       </ol>
     </nav>
 
     <!-- Header Prestasi -->
-    <header class="border-b border-artha-steel pb-8">
+    <header class="border-b border-white/15 pb-8">
       <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs">
-        <span class="rounded-sm bg-artha-gold px-2.5 py-0.5 font-semibold uppercase text-artha-obsidian">
+        <span class="rounded-sm bg-royal-gold px-2.5 py-0.5 font-semibold uppercase text-navy-deep">
           {achievement?.rank || 'Peserta'}
         </span>
         {achievement?.level && (
-          <span class="rounded-sm border border-artha-steel bg-artha-carbon px-2.5 py-0.5 uppercase text-artha-secondary">
+          <span class="rounded-sm border border-white/15 bg-artha-carbon px-2.5 py-0.5 uppercase text-silver-grey">
             {achievement.level}
           </span>
         )}
         {achievement?.year && (
-          <span class="rounded-sm border border-artha-steel bg-artha-obsidian px-2.5 py-0.5 tabular-nums text-artha-text">
+          <span class="rounded-sm border border-white/15 bg-navy-deep px-2.5 py-0.5 tabular-nums text-pearl-white">
             {achievement.year}
           </span>
         )}
       </div>
 
-      <h1 class="mt-4 font-display text-3xl font-bold uppercase leading-[1.05] tracking-tight text-artha-text sm:text-5xl">
+      <h1 class="mt-4 font-display text-3xl font-bold uppercase leading-[1.05] tracking-tight text-pearl-white sm:text-5xl">
         {achievement?.title || 'Pencapaian Tim'}
       </h1>
 
-      <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-artha-secondary">
+      <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-silver-grey">
         <span>
           Penyelenggara:{' '}
-          <strong class="font-medium text-artha-text">
+          <strong class="font-medium text-pearl-white">
             {achievement?.organizer || 'Belum dicatat'}
           </strong>
         </span>
         {achievement?.event_date && (
           <>
-            <span class="text-artha-muted" aria-hidden="true">•</span>
+            <span class="text-silver-grey" aria-hidden="true">•</span>
             <time datetime={achievement.event_date}>
               {formatDateID(achievement.event_date)}
             </time>
@@ -86,7 +86,7 @@ const hasRelationPanel = hasVessel || hasPeriod;
       </div>
 
       {achievement?.summary && (
-        <p class="mt-4 max-w-3xl text-base leading-relaxed text-artha-secondary sm:text-lg">
+        <p class="mt-4 max-w-3xl text-base leading-relaxed text-silver-grey sm:text-lg">
           {achievement.summary}
         </p>
       )}
@@ -94,8 +94,8 @@ const hasRelationPanel = hasVessel || hasPeriod;
 
     <!-- Cover 16:9 (Tanpa Lazy Load untuk LCP) -->
     {coverUrl && (
-      <figure class="mt-8 border border-artha-steel bg-artha-carbon p-2">
-        <div class="aspect-video w-full overflow-hidden bg-artha-obsidian">
+      <figure class="mt-8 border border-white/15 bg-artha-carbon p-2">
+        <div class="aspect-video w-full overflow-hidden bg-navy-deep">
           <img
             src={coverUrl}
             alt={achievement?.title || 'Dokumentasi pencapaian Artha Faste'}
@@ -111,7 +111,7 @@ const hasRelationPanel = hasVessel || hasPeriod;
 
     <!-- Konten Cerita WYSIWYG -->
     {achievement?.body && (
-      <div class="mt-8 border-b border-artha-steel pb-10">
+      <div class="mt-8 border-b border-white/15 pb-10">
         <div
           class="prose max-w-prose text-[#D6D9DF]"
           set:html={achievement.body}
@@ -121,15 +121,15 @@ const hasRelationPanel = hasVessel || hasPeriod;
 
     <!-- Panel Metadata Relasi (tampil hanya bila tersedia) -->
     {hasRelationPanel && (
-      <aside class="mt-8 grid grid-cols-1 gap-4 border border-artha-steel bg-artha-carbon p-5 sm:grid-cols-2">
+      <aside class="mt-8 grid grid-cols-1 gap-4 border border-white/15 bg-artha-carbon p-5 sm:grid-cols-2">
         {hasVessel && (
           <div>
-            <p class="font-mono text-[11px] uppercase tracking-wider text-artha-muted">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-silver-grey">
               Unit Purwarupa Terkait
             </p>
             <a
               href={`/riset-purwarupa/${achievement.vessel.slug}`}
-              class="mt-1.5 inline-flex min-h-11 items-center gap-2 font-display text-xl font-semibold uppercase text-artha-gold-highlight hover:underline"
+              class="mt-1.5 inline-flex min-h-11 items-center gap-2 font-display text-xl font-semibold uppercase text-royal-gold-highlight hover:underline"
             >
               <span>{achievement?.vessel?.name || 'Lihat Purwarupa'}</span>
               <span aria-hidden="true">→</span>
@@ -139,10 +139,10 @@ const hasRelationPanel = hasVessel || hasPeriod;
 
         {hasPeriod && (
           <div>
-            <p class="font-mono text-[11px] uppercase tracking-wider text-artha-muted">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-silver-grey">
               Periode Kepengurusan
             </p>
-            <p class="mt-2 font-mono text-base font-medium text-artha-text">
+            <p class="mt-2 font-mono text-base font-medium text-pearl-white">
               {achievement.period.label}
             </p>
           </div>
@@ -151,12 +151,12 @@ const hasRelationPanel = hasVessel || hasPeriod;
     )}
 
     <!-- Footer -->
-    <footer class="mt-8 flex flex-col gap-6 border-t border-artha-steel pt-8 sm:flex-row sm:items-center sm:justify-between">
+    <footer class="mt-8 flex flex-col gap-6 border-t border-white/15 pt-8 sm:flex-row sm:items-center sm:justify-between">
       <ShareButtons title={achievement?.title} url={Astro.url.href} />
 
       <a
         href="/pencapaian"
-        class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-artha-steel bg-artha-carbon px-4 py-2 text-sm font-medium text-artha-text transition-colors duration-150 hover:border-artha-bronze hover:bg-artha-gunmetal"
+        class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-white/15 bg-artha-carbon px-4 py-2 text-sm font-medium text-pearl-white transition-colors duration-150 hover:border-royal-gold hover:bg-artha-gunmetal"
       >
         <span aria-hidden="true">←</span>
         <span>Kembali ke Pencapaian</span>

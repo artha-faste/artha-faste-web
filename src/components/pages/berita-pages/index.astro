@@ -1,4 +1,4 @@
-﻿---
+---
 import HeaderSection from './header-section.astro';
 import FeaturedPost from './featured-post.astro';
 import PostsGrid from './posts-grid.astro';
@@ -9,7 +9,7 @@ const featuredPost = safePosts.find((p) => p?.is_featured === true) ?? null;
 ---
 
 <section
-  class="bg-artha-obsidian"
+  class="bg-navy-deep"
   aria-labelledby="posts-heading"
   data-posts-root
 >
@@ -23,8 +23,8 @@ const featuredPost = safePosts.find((p) => p?.is_featured === true) ?? null;
           <PostsGrid posts={safePosts} />
         </div>
       ) : (
-        <div class="mt-10 rounded-sm border border-artha-steel bg-artha-carbon p-6 sm:p-8">
-          <p class="mt-2 text-base font-medium text-artha-text">
+        <div class="mt-10 rounded-sm border border-white/15 bg-artha-carbon p-6 sm:p-8">
+          <p class="mt-2 text-base font-medium text-pearl-white">
             Belum ada berita atau publikasi yang diterbitkan.
           </p>
           </div>

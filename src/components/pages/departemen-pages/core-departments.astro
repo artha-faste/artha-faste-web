@@ -8,46 +8,46 @@ const coreDepartments = (Array.isArray(departments) ? departments : []).filter(
 <section class="py-10 sm:py-12" aria-labelledby="dept-inti-heading">
   <div class="mb-6 flex flex-wrap items-baseline justify-between gap-2">
     <div>
-      <p class="font-mono text-xs uppercase tracking-[0.16em] text-artha-muted">
+      <p class="font-mono text-xs uppercase tracking-[0.16em] text-silver-grey">
         Pimpinan & Koordinasi
       </p>
       <h2
         id="dept-inti-heading"
-        class="mt-1 font-display text-2xl font-bold uppercase tracking-tight text-artha-text sm:text-3xl"
+        class="mt-1 font-display text-2xl font-bold uppercase tracking-tight text-pearl-white sm:text-3xl"
       >
         Pengurus Inti
       </h2>
     </div>
-    <span class="font-mono text-xs text-artha-secondary">
+    <span class="font-mono text-xs text-silver-grey">
       {coreDepartments.length} UNIT
     </span>
   </div>
 
   {coreDepartments.length > 0 ? (
-    <div class="border-t border-artha-steel">
+    <div class="border-t border-white/15">
       {coreDepartments.map((dept, index) => (
-        <div class="grid grid-cols-1 gap-4 border-b border-artha-steel py-5 lg:grid-cols-12 lg:items-start">
+        <div class="grid grid-cols-1 gap-4 border-b border-white/15 py-5 lg:grid-cols-12 lg:items-start">
           <div class="flex items-center gap-3 lg:col-span-4">
-            <span class="font-mono text-xs text-artha-gold">
+            <span class="font-mono text-xs text-royal-gold">
               {String(index + 1).padStart(2, '0')}
             </span>
-            <span class="rounded-sm border border-artha-steel bg-artha-carbon px-2 py-0.5 font-mono text-[11px] uppercase text-artha-secondary">
+            <span class="rounded-sm border border-white/15 bg-artha-carbon px-2 py-0.5 font-mono text-[11px] uppercase text-silver-grey">
               INTI
             </span>
-            <h3 class="font-display text-xl font-semibold uppercase tracking-tight text-artha-text">
+            <h3 class="font-display text-xl font-semibold uppercase tracking-tight text-pearl-white">
               {dept?.name || 'Departemen Inti'}
             </h3>
           </div>
 
           <div class="lg:col-span-8">
-            <p class="text-sm leading-relaxed text-artha-secondary">
+            <p class="text-sm leading-relaxed text-silver-grey">
               {dept?.short_description ||
                 'Deskripsi singkat departemen belum tersedia.'}
             </p>
 
             {dept?.description && (
               <details class="group mt-3">
-                <summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 font-mono text-xs uppercase tracking-wider text-artha-gold hover:text-artha-gold-highlight">
+                <summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 font-mono text-xs uppercase tracking-wider text-royal-gold hover:text-royal-gold-highlight">
                   <span>Rincian tugas</span>
                   <span
                     aria-hidden="true"
@@ -57,7 +57,7 @@ const coreDepartments = (Array.isArray(departments) ? departments : []).filter(
                   </span>
                 </summary>
                 <div
-                  class="prose mt-3 max-w-prose border-l border-artha-steel pl-4 text-sm"
+                  class="prose mt-3 max-w-prose border-l border-white/15 pl-4 text-sm"
                   set:html={dept.description}
                 />
               </details>
@@ -67,8 +67,8 @@ const coreDepartments = (Array.isArray(departments) ? departments : []).filter(
       ))}
     </div>
   ) : (
-    <div class="rounded-sm border border-artha-steel bg-artha-carbon p-5">
-      <p class="text-sm text-artha-secondary">
+    <div class="rounded-sm border border-white/15 bg-artha-carbon p-5">
+      <p class="text-sm text-silver-grey">
         Belum ada unit pengurus inti yang dipublikasikan.
       </p>
     </div>

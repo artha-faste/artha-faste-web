@@ -10,17 +10,17 @@ const nonTechDepartments = (
 <section class="py-10 sm:py-12" aria-labelledby="dept-nonteknis-heading">
   <div class="mb-6 flex flex-wrap items-baseline justify-between gap-2">
     <div>
-      <p class="font-mono text-xs uppercase tracking-[0.16em] text-artha-muted">
+      <p class="font-mono text-xs uppercase tracking-[0.16em] text-silver-grey">
         Media, Sponsorship & Manajemen
       </p>
       <h2
         id="dept-nonteknis-heading"
-        class="mt-1 font-display text-2xl font-bold uppercase tracking-tight text-artha-text sm:text-3xl"
+        class="mt-1 font-display text-2xl font-bold uppercase tracking-tight text-pearl-white sm:text-3xl"
       >
         Divisi Non-Teknis
       </h2>
     </div>
-    <span class="font-mono text-xs text-artha-secondary">
+    <span class="font-mono text-xs text-silver-grey">
       {nonTechDepartments.length} DIVISI
     </span>
   </div>
@@ -41,7 +41,7 @@ const nonTechDepartments = (
         return (
           <article class="glass-navy card-maritime flex flex-col rounded-2xl p-6">
             {coverUrl && (
-              <div class="mb-4 aspect-video w-full overflow-hidden border border-artha-steel bg-artha-obsidian">
+              <div class="mb-4 aspect-video w-full overflow-hidden border border-white/15 bg-navy-deep">
                 <img
                   src={coverUrl}
                   alt={`Dokumentasi divisi ${dept?.name || 'non-teknis'}`}
@@ -54,26 +54,26 @@ const nonTechDepartments = (
             )}
 
             <div class="flex items-center justify-between gap-2">
-              <span class="rounded-sm border border-artha-steel bg-artha-obsidian px-2 py-0.5 font-mono text-[11px] uppercase text-artha-secondary">
+              <span class="rounded-sm border border-white/15 bg-navy-deep px-2 py-0.5 font-mono text-[11px] uppercase text-silver-grey">
                 NON-TEKNIS
               </span>
-              <span class="font-mono text-xs tabular-nums text-artha-muted">
+              <span class="font-mono text-xs tabular-nums text-silver-grey">
                 OPS-{String(index + 1).padStart(2, '0')}
               </span>
             </div>
 
-            <h3 class="mt-3 font-display text-xl font-bold uppercase tracking-tight text-artha-text">
+            <h3 class="mt-3 font-display text-xl font-bold uppercase tracking-tight text-pearl-white">
               {dept?.name || 'Divisi Non-Teknis'}
             </h3>
 
-            <p class="mt-2 text-sm leading-relaxed text-artha-secondary">
+            <p class="mt-2 text-sm leading-relaxed text-silver-grey">
               {dept?.short_description ||
                 'Deskripsi singkat divisi belum tersedia.'}
             </p>
 
             {dept?.description && (
-              <details class="group mt-4 border-t border-artha-steel pt-3">
-                <summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 font-mono text-xs uppercase tracking-wider text-artha-secondary hover:text-artha-gold-highlight">
+              <details class="group mt-4 border-t border-white/15 pt-3">
+                <summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 font-mono text-xs uppercase tracking-wider text-silver-grey hover:text-royal-gold-highlight">
                   <span>Detail Operasional</span>
                   <span
                     aria-hidden="true"
@@ -93,8 +93,8 @@ const nonTechDepartments = (
       })}
     </div>
   ) : (
-    <div class="rounded-sm border border-artha-steel bg-artha-carbon p-5">
-      <p class="text-sm text-artha-secondary">
+    <div class="rounded-sm border border-white/15 bg-artha-carbon p-5">
+      <p class="text-sm text-silver-grey">
         Belum ada divisi non-teknis yang dipublikasikan.
       </p>
     </div>

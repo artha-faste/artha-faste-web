@@ -32,11 +32,9 @@ function initNavbar() {
     if (event.key !== 'Escape') return;
 
     setMenuOpen(false);
-    document
-      .querySelectorAll('[data-desktop-dropdown]')
-      .forEach((dropdown) => {
-        dropdown.open = false;
-      });
+    document.querySelectorAll('[data-dropdown-toggle]').forEach((btn) => {
+      btn.setAttribute('aria-expanded', 'false');
+    });
     toggle.focus();
   });
 

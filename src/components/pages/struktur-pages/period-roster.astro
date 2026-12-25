@@ -1,4 +1,4 @@
-﻿---
+---
 import MemberCard from './member-card.astro';
 
 const { periods = [], departments = [], members = [] } = Astro.props;
@@ -15,7 +15,7 @@ const defaultPeriodId = defaultPeriod ? String(defaultPeriod.id) : '';
 {
   safePeriods.length > 0 ? (
     <div class="mt-8">
-      <div class="flex flex-col gap-4 border-b border-artha-steel pb-6 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex flex-col gap-4 border-b border-white/15 pb-6 sm:flex-row sm:items-center sm:justify-between">
         <div
           class="flex flex-wrap items-center gap-2"
           role="group"
@@ -30,8 +30,8 @@ const defaultPeriodId = defaultPeriod ? String(defaultPeriod.id) : '';
                 type="button"
                 class={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-sm border px-4 py-2 font-mono text-xs font-medium uppercase tracking-wider transition-colors duration-150 ${
                   isSelected
-                    ? 'border-artha-gold bg-artha-gold text-artha-obsidian'
-                    : 'border-artha-steel bg-artha-carbon text-artha-secondary hover:border-artha-bronze hover:text-artha-text'
+                    ? 'border-royal-gold bg-royal-gold text-navy-deep'
+                    : 'border-white/15 bg-artha-carbon text-silver-grey hover:border-royal-gold hover:text-pearl-white'
                 }`}
                 data-period-btn
                 data-period-id={pid}
@@ -43,8 +43,8 @@ const defaultPeriodId = defaultPeriod ? String(defaultPeriod.id) : '';
                   <span
                     class={`rounded-sm px-1.5 py-0.5 text-[10px] ${
                       isSelected
-                        ? 'bg-artha-obsidian/15 text-artha-obsidian'
-                        : 'border border-artha-bronze text-artha-gold'
+                        ? 'bg-navy-deep/15 text-navy-deep'
+                        : 'border border-royal-gold/60 text-royal-gold'
                     }`}
                   >
                     Aktif
@@ -55,9 +55,9 @@ const defaultPeriodId = defaultPeriod ? String(defaultPeriod.id) : '';
           })}
         </div>
 
-        <div class="font-mono text-xs uppercase tracking-wider text-artha-secondary">
+        <div class="font-mono text-xs uppercase tracking-wider text-silver-grey">
           Kabinet:{' '}
-          <span class="text-artha-text" data-cabinet-display>
+          <span class="text-pearl-white" data-cabinet-display>
             {defaultPeriod?.cabinet_name || 'Periode Kepengurusan'}
           </span>
         </div>
@@ -89,19 +89,19 @@ const defaultPeriodId = defaultPeriod ? String(defaultPeriod.id) : '';
           return (
             <div data-period-panel={pid} hidden={!isSelected}>
               {departmentBlocks.length > 0 ? (
-                <div class="divide-y divide-artha-steel">
+                <div class="divide-y divide-white/15">
                   {departmentBlocks.map((block) => (
                     <section class="py-10 first:pt-2 last:pb-0">
                       <div class="mb-6 flex flex-wrap items-baseline justify-between gap-2">
                         <div>
-                          <p class="font-mono text-xs uppercase tracking-[0.16em] text-artha-gold">
+                          <p class="font-mono text-xs uppercase tracking-[0.16em] text-royal-gold">
                             {block.dept?.type || 'DIVISI'}
                           </p>
-                          <h2 class="mt-1 font-display text-2xl font-bold uppercase tracking-tight text-artha-text sm:text-3xl">
+                          <h2 class="mt-1 font-display text-2xl font-bold uppercase tracking-tight text-pearl-white sm:text-3xl">
                             {block.dept?.name || 'Departemen'}
                           </h2>
                         </div>
-                        <span class="font-mono text-xs tabular-nums text-artha-muted">
+                        <span class="font-mono text-xs tabular-nums text-silver-grey">
                           {block.total} PERSONEL
                         </span>
                       </div>
@@ -125,8 +125,8 @@ const defaultPeriodId = defaultPeriod ? String(defaultPeriod.id) : '';
                   ))}
                 </div>
               ) : (
-                <div class="rounded-sm border border-artha-steel bg-artha-carbon p-6 sm:p-8">
-                  <p class="mt-2 text-base font-medium text-artha-text">
+                <div class="rounded-sm border border-white/15 bg-artha-carbon p-6 sm:p-8">
+                  <p class="mt-2 text-base font-medium text-pearl-white">
                     Belum ada data pengurus yang dipublikasikan pada periode ini.
                   </p>
                   </div>
@@ -137,8 +137,8 @@ const defaultPeriodId = defaultPeriod ? String(defaultPeriod.id) : '';
       </div>
     </div>
   ) : (
-    <div class="mt-10 rounded-sm border border-artha-steel bg-artha-carbon p-6 sm:p-8">
-      <p class="mt-2 text-base font-medium text-artha-text">
+    <div class="mt-10 rounded-sm border border-white/15 bg-artha-carbon p-6 sm:p-8">
+      <p class="mt-2 text-base font-medium text-pearl-white">
         Belum ada periode kepengurusan yang tersedia.
       </p>
       </div>

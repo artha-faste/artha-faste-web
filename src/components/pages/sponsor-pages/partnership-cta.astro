@@ -17,13 +17,13 @@ const email = settings?.email || null;
 
 <div class="glass-navy mt-12 grid grid-cols-1 gap-6 rounded-2xl p-6 sm:p-8 lg:grid-cols-12 lg:gap-10" data-reveal>
   <div class="lg:col-span-7">
-    <p class="font-mono text-xs uppercase tracking-[0.18em] text-artha-gold">
+    <p class="font-mono text-xs uppercase tracking-[0.18em] text-royal-gold">
       Dokumen & Diskusi Kemitraan
     </p>
-    <h2 class="mt-2 font-display text-3xl font-bold uppercase tracking-tight text-artha-text">
+    <h2 class="mt-2 font-display text-3xl font-bold uppercase tracking-tight text-pearl-white">
       Ajukan Kerja Sama atau Sponsorship
     </h2>
-    <p class="mt-3 max-w-xl text-sm leading-relaxed text-artha-secondary">
+    <p class="mt-3 max-w-xl text-sm leading-relaxed text-silver-grey">
       Tinjau dokumen resmi tim atau lihat langsung perkembangan purwarupa kapal kami sebelum menjadwalkan diskusi kemitraan.
     </p>
 
@@ -34,7 +34,7 @@ const email = settings?.email || null;
             href={proposalUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-11 items-center gap-2 rounded-sm bg-artha-gold px-5 py-2.5 text-sm font-semibold text-artha-obsidian transition-colors duration-150 hover:bg-artha-gold-highlight"
+            class="inline-flex min-h-11 items-center gap-2 rounded-sm bg-royal-gold px-5 py-2.5 text-sm font-semibold text-navy-deep transition-colors duration-150 hover:bg-royal-gold-highlight"
           >
             <span>Proposal Sponsorship</span>
             <span aria-hidden="true">↗</span>
@@ -48,7 +48,7 @@ const email = settings?.email || null;
             href={mediaKitUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-artha-steel bg-artha-obsidian px-5 py-2.5 text-sm font-medium text-artha-text transition-colors duration-150 hover:border-artha-bronze hover:bg-artha-gunmetal"
+            class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-white/15 bg-navy-deep px-5 py-2.5 text-sm font-medium text-pearl-white transition-colors duration-150 hover:border-royal-gold hover:bg-artha-gunmetal"
           >
             <span>Unduh Media Kit</span>
             <span aria-hidden="true">↗</span>
@@ -58,7 +58,7 @@ const email = settings?.email || null;
 
       <a
         href="/riset-purwarupa"
-        class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-artha-steel bg-artha-obsidian px-5 py-2.5 text-sm font-medium text-artha-secondary transition-colors duration-150 hover:border-artha-bronze hover:text-artha-text"
+        class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-white/15 bg-navy-deep px-5 py-2.5 text-sm font-medium text-silver-grey transition-colors duration-150 hover:border-royal-gold hover:text-pearl-white"
       >
         <span>Lihat Progres Purwarupa</span>
         <span aria-hidden="true">→</span>
@@ -67,7 +67,7 @@ const email = settings?.email || null;
 
     {
       (!proposalUrl || !mediaKitUrl) && (
-        <p class="mt-4 font-mono text-xs text-artha-muted">
+        <p class="mt-4 font-mono text-xs text-silver-grey">
           {!proposalUrl && !mediaKitUrl
             ? 'Tautan Proposal Sponsorship dan Media Kit dapat diminta langsung melalui WhatsApp atau email resmi di samping.'
             : !proposalUrl
@@ -78,12 +78,12 @@ const email = settings?.email || null;
     }
   </div>
 
-  <div class="flex flex-col justify-between border-t border-artha-steel pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+  <div class="flex flex-col justify-between border-t border-white/15 pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
     <div>
-      <p class="font-mono text-xs uppercase tracking-wider text-artha-muted">
+      <p class="font-mono text-xs uppercase tracking-wider text-silver-grey">
         Kontak Kemitraan Langsung
       </p>
-      <p class="mt-2 text-sm leading-relaxed text-artha-secondary">
+      <p class="mt-2 text-sm leading-relaxed text-silver-grey">
         Terhubung langsung dengan divisi Humas & Sponsorship untuk pengiriman proposal atau penjajakan dukungan teknis.
       </p>
     </div>
@@ -95,7 +95,7 @@ const email = settings?.email || null;
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-11 items-center justify-between rounded-sm border border-artha-bronze bg-artha-obsidian px-4 py-2.5 text-sm font-medium text-artha-gold-highlight transition-colors duration-150 hover:border-artha-gold hover:bg-artha-gunmetal"
+            class="inline-flex min-h-11 items-center justify-between rounded-sm border border-royal-gold/60 bg-navy-deep px-4 py-2.5 text-sm font-medium text-royal-gold-highlight transition-colors duration-150 hover:border-royal-gold hover:bg-artha-gunmetal"
           >
             <span>WhatsApp {settings?.whatsapp_label || 'Humas & Sponsorship'}</span>
             <span class="font-mono text-xs" aria-hidden="true">↗</span>
@@ -107,7 +107,7 @@ const email = settings?.email || null;
         email && (
           <a
             href={`mailto:${email}`}
-            class="inline-flex min-h-11 items-center justify-between rounded-sm border border-artha-steel bg-artha-obsidian px-4 py-2.5 font-mono text-xs text-artha-text transition-colors duration-150 hover:border-artha-bronze hover:bg-artha-gunmetal"
+            class="inline-flex min-h-11 items-center justify-between rounded-sm border border-white/15 bg-navy-deep px-4 py-2.5 font-mono text-xs text-pearl-white transition-colors duration-150 hover:border-royal-gold hover:bg-artha-gunmetal"
           >
             <span class="truncate">{email}</span>
             <span aria-hidden="true">→</span>
@@ -117,7 +117,7 @@ const email = settings?.email || null;
 
       {
         !whatsappHref && !email && (
-          <p class="text-xs text-artha-muted">
+          <p class="text-xs text-silver-grey">
             Kontak langsung belum tersedia.
           </p>
         )

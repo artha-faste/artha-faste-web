@@ -14,19 +14,19 @@ const socialLinks = [
 
 <div class="space-y-6 lg:col-span-5">
   <div class="glass-navy rounded-2xl p-6">
-    <p class="font-mono text-xs uppercase tracking-[0.16em] text-artha-muted">
+    <p class="font-mono text-xs uppercase tracking-[0.16em] text-silver-grey">
       Lokasi Workshop
     </p>
-    <h2 class="mt-2 font-display text-2xl font-bold uppercase tracking-tight text-artha-text">
+    <h2 class="mt-2 font-display text-2xl font-bold uppercase tracking-tight text-pearl-white">
       Sekretariat & Workshop
     </h2>
     {
       workshopAddress ? (
-        <p class="mt-3 whitespace-pre-line text-sm leading-relaxed text-artha-secondary">
+        <p class="mt-3 whitespace-pre-line text-sm leading-relaxed text-silver-grey">
           {workshopAddress}
         </p>
       ) : (
-        <p class="mt-3 text-sm text-artha-muted">
+        <p class="mt-3 text-sm text-silver-grey">
           Alamat workshop belum tersedia.
         </p>
       )
@@ -36,10 +36,10 @@ const socialLinks = [
   {
     socialLinks.length > 0 && (
       <div class="glass-navy rounded-2xl p-6">
-        <p class="font-mono text-xs uppercase tracking-[0.16em] text-artha-muted">
+        <p class="font-mono text-xs uppercase tracking-[0.16em] text-silver-grey">
           Kanal Publik
         </p>
-        <h2 class="mt-2 font-display text-xl font-bold uppercase tracking-tight text-artha-text">
+        <h2 class="mt-2 font-display text-xl font-bold uppercase tracking-tight text-pearl-white">
           Media Sosial Resmi
         </h2>
 
@@ -50,7 +50,7 @@ const socialLinks = [
                 href={social.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-artha-steel bg-artha-obsidian px-3.5 py-2 font-mono text-xs text-artha-secondary transition-colors duration-150 hover:border-artha-gold hover:text-artha-gold-highlight"
+                class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-white/15 bg-navy-deep px-3.5 py-2 font-mono text-xs text-silver-grey transition-colors duration-150 hover:border-royal-gold hover:text-royal-gold-highlight"
               >
                 <span>{social.label}</span>
                 <span aria-hidden="true">↗</span>
@@ -63,13 +63,13 @@ const socialLinks = [
   }
 
   <div class="glass-navy rounded-2xl p-6">
-    <p class="font-mono text-xs uppercase tracking-wider text-artha-muted">
+    <p class="font-mono text-xs uppercase tracking-wider text-silver-grey">
       Akses Cepat
     </p>
     <div class="mt-3 flex flex-wrap gap-3">
       <a
         href="/sponsor"
-        class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-artha-steel bg-artha-obsidian px-4 py-2 text-sm font-medium text-artha-text transition-colors duration-150 hover:border-artha-bronze hover:bg-artha-gunmetal"
+        class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-white/15 bg-navy-deep px-4 py-2 text-sm font-medium text-pearl-white transition-colors duration-150 hover:border-royal-gold hover:bg-artha-gunmetal"
       >
         <span>Sponsor & Kemitraan</span>
         <span aria-hidden="true">→</span>
@@ -79,7 +79,7 @@ const socialLinks = [
         oprecOpen && (
           <a
             href="/oprec"
-            class="inline-flex min-h-11 items-center gap-2 rounded-sm bg-artha-gold px-4 py-2 text-sm font-semibold text-artha-obsidian transition-colors duration-150 hover:bg-artha-gold-highlight"
+            class="inline-flex min-h-11 items-center gap-2 rounded-sm bg-royal-gold px-4 py-2 text-sm font-semibold text-navy-deep transition-colors duration-150 hover:bg-royal-gold-highlight"
           >
             <span>Open Recruitment</span>
             <span aria-hidden="true">→</span>

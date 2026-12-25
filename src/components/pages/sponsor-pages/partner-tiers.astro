@@ -43,14 +43,14 @@ function getTierLogoHeightClass(tier) {
       <div class="space-y-10">
         {tierGroups.map((group) => (
           <section aria-labelledby={`tier-${group.tier}`}>
-            <div class="mb-4 flex items-baseline justify-between border-b border-artha-steel pb-2.5">
+            <div class="mb-4 flex items-baseline justify-between border-b border-white/15 pb-2.5">
               <h2
                 id={`tier-${group.tier}`}
-                class="font-mono text-xs uppercase tracking-[0.16em] text-artha-gold"
+                class="font-mono text-xs uppercase tracking-[0.16em] text-royal-gold"
               >
                 {group.label}
               </h2>
-              <span class="font-mono text-xs tabular-nums text-artha-muted">
+              <span class="font-mono text-xs tabular-nums text-silver-grey">
                 {group.items.length} MITRA
               </span>
             </div>
@@ -67,7 +67,7 @@ function getTierLogoHeightClass(tier) {
                 const logoHeightClass = getTierLogoHeightClass(group.tier);
 
                 return (
-                  <li class="border border-artha-steel bg-artha-carbon">
+                  <li class="border border-white/15 bg-artha-carbon">
                     {partner?.website_url ? (
                       <a
                         href={partner.website_url}
@@ -76,7 +76,7 @@ function getTierLogoHeightClass(tier) {
                         class="group flex h-full flex-col justify-between p-4 transition-colors duration-150 hover:bg-artha-gunmetal sm:p-5"
                         aria-label={`${partner?.name || 'Mitra'} — kunjungi situs`}
                       >
-                        <div class="flex min-h-24 items-center justify-center rounded-sm border border-artha-steel bg-[#D6D9DF] p-4">
+                        <div class="flex min-h-24 items-center justify-center rounded-sm border border-white/15 bg-[#D6D9DF] p-4">
                           {logoUrl ? (
                             <img
                               src={logoUrl}
@@ -85,18 +85,18 @@ function getTierLogoHeightClass(tier) {
                               loading="lazy"
                             />
                           ) : (
-                            <span class="text-center font-display text-lg font-bold uppercase tracking-wide text-artha-obsidian">
+                            <span class="text-center font-display text-lg font-bold uppercase tracking-wide text-navy-deep">
                               {partner?.name || 'Mitra'}
                             </span>
                           )}
                         </div>
 
                         <div class="mt-3 flex items-center justify-between gap-2">
-                          <span class="text-xs font-medium text-artha-secondary group-hover:text-artha-text">
+                          <span class="text-xs font-medium text-silver-grey group-hover:text-pearl-white">
                             {partner?.name || 'Mitra'}
                           </span>
                           <span
-                            class="font-mono text-xs text-artha-muted group-hover:text-artha-gold-highlight"
+                            class="font-mono text-xs text-silver-grey group-hover:text-royal-gold-highlight"
                             aria-hidden="true"
                           >
                             ↗
@@ -105,7 +105,7 @@ function getTierLogoHeightClass(tier) {
                       </a>
                     ) : (
                       <div class="flex h-full flex-col justify-between p-4 sm:p-5">
-                        <div class="flex min-h-24 items-center justify-center rounded-sm border border-artha-steel bg-[#D6D9DF] p-4">
+                        <div class="flex min-h-24 items-center justify-center rounded-sm border border-white/15 bg-[#D6D9DF] p-4">
                           {logoUrl ? (
                             <img
                               src={logoUrl}
@@ -114,13 +114,13 @@ function getTierLogoHeightClass(tier) {
                               loading="lazy"
                             />
                           ) : (
-                            <span class="text-center font-display text-lg font-bold uppercase tracking-wide text-artha-obsidian">
+                            <span class="text-center font-display text-lg font-bold uppercase tracking-wide text-navy-deep">
                               {partner?.name || 'Mitra'}
                             </span>
                           )}
                         </div>
 
-                        <p class="mt-3 text-xs font-medium text-artha-secondary">
+                        <p class="mt-3 text-xs font-medium text-silver-grey">
                           {partner?.name || 'Mitra'}
                         </p>
                       </div>
@@ -133,14 +133,14 @@ function getTierLogoHeightClass(tier) {
         ))}
       </div>
     ) : (
-      <div class="rounded-sm border border-artha-steel bg-artha-carbon p-6 sm:p-8">
-        <p class="font-mono text-xs uppercase tracking-wider text-artha-gold">
+      <div class="rounded-sm border border-white/15 bg-artha-carbon p-6 sm:p-8">
+        <p class="font-mono text-xs uppercase tracking-wider text-royal-gold">
           KEMITRAAN TERBUKA
         </p>
-        <p class="mt-2 text-base font-medium text-artha-text">
+        <p class="mt-2 text-base font-medium text-pearl-white">
           Kami membuka peluang kolaborasi riset dan sponsorship untuk pengembangan purwarupa Artha Faste.
         </p>
-        <p class="mt-1 text-sm text-artha-secondary">
+        <p class="mt-1 text-sm text-silver-grey">
           Belum ada daftar mitra yang dipublikasikan saat ini. Hubungi tim humas kami melalui kanal di bawah untuk berdiskusi.
         </p>
       </div>

@@ -21,18 +21,18 @@ const colorItems = safeItems.filter((item) => item?.element_type === 'warna');
 ---
 
 <section
-  class="bg-artha-obsidian"
+  class="bg-navy-deep"
   aria-labelledby="logo-meaning-heading"
 >
   <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20" data-reveal>
     <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-artha-gold">
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-royal-gold">
           {t('tentang.logoKicker')}
         </p>
         <h2
           id="logo-meaning-heading"
-          class="mt-2 font-display text-3xl font-bold uppercase tracking-tight text-artha-text sm:text-4xl"
+          class="mt-2 font-display text-3xl font-bold uppercase tracking-tight text-pearl-white sm:text-4xl"
         >
           {t('tentang.logoTitle')}
         </h2>
@@ -42,17 +42,17 @@ const colorItems = safeItems.filter((item) => item?.element_type === 'warna');
     <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
       <!-- Panel Kiri: Visual Utama Logo -->
       <div class="lg:col-span-5">
-        <div class="relative border border-artha-steel bg-artha-carbon p-6 sm:p-8">
+        <div class="relative border border-white/15 bg-artha-carbon p-6 sm:p-8">
           <span
-            class="pointer-events-none absolute -left-px -top-px h-3 w-3 border-l-2 border-t-2 border-artha-gold"
+            class="pointer-events-none absolute -left-px -top-px h-3 w-3 border-l-2 border-t-2 border-royal-gold"
             aria-hidden="true"
           ></span>
           <span
-            class="pointer-events-none absolute -bottom-px -right-px h-3 w-3 border-b-2 border-r-2 border-artha-gold"
+            class="pointer-events-none absolute -bottom-px -right-px h-3 w-3 border-b-2 border-r-2 border-royal-gold"
             aria-hidden="true"
           ></span>
 
-          <div class="flex aspect-[4/3] items-center justify-center border border-artha-steel bg-artha-obsidian p-8">
+          <div class="flex aspect-[4/3] items-center justify-center border border-white/15 bg-navy-deep p-8">
             <img
               src={logoUrl}
               alt={`Logo resmi ${siteName}`}
@@ -61,7 +61,7 @@ const colorItems = safeItems.filter((item) => item?.element_type === 'warna');
             />
           </div>
 
-          <div class="mt-4 flex items-center justify-between border-t border-artha-steel pt-3 font-mono text-[11px] uppercase tracking-wider text-artha-muted">
+          <div class="mt-4 flex items-center justify-between border-t border-white/15 pt-3 font-mono text-[11px] uppercase tracking-wider text-silver-grey">
             <span>{siteName.toUpperCase()}</span>
             <span>DARK SURFACE</span>
           </div>
@@ -75,12 +75,12 @@ const colorItems = safeItems.filter((item) => item?.element_type === 'warna');
             <div class="space-y-10">
               <!-- Bagian Simbol -->
               <div>
-                <h3 class="font-mono text-xs uppercase tracking-[0.16em] text-artha-secondary">
+                <h3 class="font-mono text-xs uppercase tracking-[0.16em] text-silver-grey">
                   Elemen Simbol ({symbolItems.length})
                 </h3>
 
                 {symbolItems.length > 0 ? (
-                  <div class="mt-3 divide-y divide-artha-steel border-y border-artha-steel">
+                  <div class="mt-3 divide-y divide-white/15 border-y border-white/15">
                     {symbolItems.map((item, idx) => {
                       const iconUrl = item?.icon_image
                         ? getAssetUrl(item.icon_image, {
@@ -94,7 +94,7 @@ const colorItems = safeItems.filter((item) => item?.element_type === 'warna');
 
                       return (
                         <div class="flex items-start gap-4 py-4">
-                          <div class="flex h-12 w-12 shrink-0 items-center justify-center border border-artha-steel bg-artha-carbon">
+                          <div class="flex h-12 w-12 shrink-0 items-center justify-center border border-white/15 bg-artha-carbon">
                             {iconUrl ? (
                               <img
                                 src={iconUrl}
@@ -105,17 +105,17 @@ const colorItems = safeItems.filter((item) => item?.element_type === 'warna');
                                 loading="lazy"
                               />
                             ) : (
-                              <span class="font-mono text-xs font-semibold text-artha-gold">
+                              <span class="font-mono text-xs font-semibold text-royal-gold">
                                 {indexLabel}
                               </span>
                             )}
                           </div>
 
                           <div class="min-w-0 flex-1">
-                            <h4 class="font-display text-xl font-semibold uppercase tracking-tight text-artha-text">
+                            <h4 class="font-display text-xl font-semibold uppercase tracking-tight text-pearl-white">
                               {item?.title || 'Elemen Simbol'}
                             </h4>
-                            <p class="mt-1 text-sm leading-relaxed text-artha-secondary">
+                            <p class="mt-1 text-sm leading-relaxed text-silver-grey">
                               {item?.description ||
                                 'Deskripsi filosofi simbol belum tersedia.'}
                             </p>
@@ -125,7 +125,7 @@ const colorItems = safeItems.filter((item) => item?.element_type === 'warna');
                     })}
                   </div>
                 ) : (
-                  <p class="mt-3 border-y border-artha-steel py-4 text-sm text-artha-secondary">
+                  <p class="mt-3 border-y border-white/15 py-4 text-sm text-silver-grey">
                     Belum ada data filosofi simbol yang dicatat.
                   </p>
                 )}
@@ -134,7 +134,7 @@ const colorItems = safeItems.filter((item) => item?.element_type === 'warna');
               <!-- Bagian Warna + Copy Hex -->
               <div>
                 <div class="flex items-center justify-between gap-4">
-                  <h3 class="font-mono text-xs uppercase tracking-[0.16em] text-artha-secondary">
+                  <h3 class="font-mono text-xs uppercase tracking-[0.16em] text-silver-grey">
                     Palet Warna ({colorItems.length})
                   </h3>
                   <span
@@ -150,31 +150,31 @@ const colorItems = safeItems.filter((item) => item?.element_type === 'warna');
                       const hex = (item?.hex_code || '#2A2F37').toUpperCase();
 
                       return (
-                        <div class="flex flex-col justify-between border border-artha-steel bg-artha-carbon p-4">
+                        <div class="flex flex-col justify-between border border-white/15 bg-artha-carbon p-4">
                           <div class="flex items-start gap-3.5">
                             <span
-                              class="h-11 w-11 shrink-0 rounded-sm border border-artha-steel"
+                              class="h-11 w-11 shrink-0 rounded-sm border border-white/15"
                               style={`background-color: ${hex}`}
                               aria-hidden="true"
                             />
                             <div class="min-w-0 flex-1">
-                              <h4 class="font-display text-lg font-semibold uppercase tracking-tight text-artha-text">
+                              <h4 class="font-display text-lg font-semibold uppercase tracking-tight text-pearl-white">
                                 {item?.title || 'Warna Identitas'}
                               </h4>
-                              <p class="mt-1 text-xs leading-relaxed text-artha-secondary">
+                              <p class="mt-1 text-xs leading-relaxed text-silver-grey">
                                 {item?.description ||
                                   'Keterangan makna warna belum tersedia.'}
                               </p>
                             </div>
                           </div>
 
-                          <div class="mt-4 flex items-center justify-between border-t border-artha-steel pt-3">
-                            <span class="font-mono text-xs text-artha-muted">
+                          <div class="mt-4 flex items-center justify-between border-t border-white/15 pt-3">
+                            <span class="font-mono text-xs text-silver-grey">
                               HEX CODE
                             </span>
                             <button
                               type="button"
-                              class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-sm border border-artha-steel bg-artha-obsidian px-3 py-1.5 font-mono text-xs font-medium text-artha-text transition-colors duration-150 hover:border-artha-gold hover:text-artha-gold-highlight data-[copied=true]:border-artha-gold data-[copied=true]:bg-artha-gold data-[copied=true]:text-artha-obsidian"
+                              class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-sm border border-white/15 bg-navy-deep px-3 py-1.5 font-mono text-xs font-medium text-pearl-white transition-colors duration-150 hover:border-royal-gold hover:text-royal-gold-highlight data-[copied=true]:border-royal-gold data-[copied=true]:bg-royal-gold data-[copied=true]:text-navy-deep"
                               data-copy-hex={hex}
                               data-default-label={hex}
                               aria-label={`Salin kode warna ${hex}`}
@@ -198,15 +198,15 @@ const colorItems = safeItems.filter((item) => item?.element_type === 'warna');
                     })}
                   </div>
                 ) : (
-                  <p class="mt-3 border-y border-artha-steel py-4 text-sm text-artha-secondary">
+                  <p class="mt-3 border-y border-white/15 py-4 text-sm text-silver-grey">
                     Belum ada data palet warna yang dicatat.
                   </p>
                 )}
               </div>
             </div>
           ) : (
-            <div class="rounded-sm border border-artha-steel bg-artha-carbon p-6 sm:p-8">
-              <p class="mt-2 text-base font-medium text-artha-text">
+            <div class="rounded-sm border border-white/15 bg-artha-carbon p-6 sm:p-8">
+              <p class="mt-2 text-base font-medium text-pearl-white">
                 Belum ada filosofi logo yang dipublikasikan.
               </p>
               </div>

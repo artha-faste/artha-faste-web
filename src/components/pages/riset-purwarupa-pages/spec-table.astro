@@ -3,25 +3,25 @@ const { specs = [] } = Astro.props;
 const safeSpecs = Array.isArray(specs) ? specs : [];
 ---
 
-<div class="border border-artha-steel bg-artha-carbon p-5 sm:p-6">
-  <div class="flex items-center justify-between border-b border-artha-steel pb-3">
-    <h2 class="font-display text-2xl font-bold uppercase tracking-tight text-artha-text">
+<div class="border border-white/15 bg-artha-carbon p-5 sm:p-6">
+  <div class="flex items-center justify-between border-b border-white/15 pb-3">
+    <h2 class="font-display text-2xl font-bold uppercase tracking-tight text-pearl-white">
       Spesifikasi Teknis
     </h2>
-    <span class="font-mono text-xs text-artha-muted">
+    <span class="font-mono text-xs text-silver-grey">
       {safeSpecs.length} PARAM
     </span>
   </div>
 
   {
     safeSpecs.length > 0 ? (
-      <dl class="divide-y divide-artha-steel">
+      <dl class="divide-y divide-white/15">
         {safeSpecs.map((spec) => (
           <div class="grid grid-cols-1 gap-1 py-3 sm:grid-cols-12 sm:items-baseline sm:gap-4">
-            <dt class="text-xs text-artha-secondary sm:col-span-5 sm:text-sm">
+            <dt class="text-xs text-silver-grey sm:col-span-5 sm:text-sm">
               {spec?.label || 'Parameter'}
             </dt>
-            <dd class="break-words font-mono text-xs font-medium tabular-nums text-artha-text sm:col-span-7 sm:text-right sm:text-sm">
+            <dd class="break-words font-mono text-xs font-medium tabular-nums text-pearl-white sm:col-span-7 sm:text-right sm:text-sm">
               {spec?.value || '-'}
             </dd>
           </div>
@@ -29,7 +29,7 @@ const safeSpecs = Array.isArray(specs) ? specs : [];
       </dl>
     ) : (
       <div class="py-6">
-        <p class="mt-2 text-sm text-artha-secondary">
+        <p class="mt-2 text-sm text-silver-grey">
           Spesifikasi teknis belum tersedia.
         </p>
       </div>

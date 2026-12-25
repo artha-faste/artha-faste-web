@@ -10,23 +10,10 @@
   --color-pearl-white: #f5f3ed;
   --color-silver-grey: #a7b1bc;
 
-  /* Semantic & Existing Token Mapping */
-  --color-artha-obsidian: #0b1420;
+  /* Surface tints (dipakai kartu & panel di atas navy-deep) */
   --color-artha-carbon: #111d2e;
   --color-artha-gunmetal: #18273c;
-  --color-artha-steel: #273b54;
-  --color-artha-gold: #d9a52e;
-  --color-artha-gold-highlight: #ecc154;
-  --color-artha-bronze: #9e7316;
-  --color-artha-ocean: #1264b5;
-  --color-artha-sky: #79b9ef;
-  --color-artha-pearl: #f5f3ed;
-  --color-artha-text: #f5f3ed;
-  --color-artha-secondary: #a7b1bc;
-  --color-artha-muted: #7f8c9a;
   --color-artha-success: #22c55e;
-  --color-artha-warning: #ecc154;
-  --color-artha-info: #79b9ef;
 
   /* Typography */
   --font-display: "Plus Jakarta Sans", "Manrope", Arial, sans-serif;

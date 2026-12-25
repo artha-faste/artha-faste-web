@@ -25,9 +25,9 @@ function initVesselGalleries() {
       thumbs.forEach((thumb, idx) => {
         const isActive = idx === currentIndex;
         thumb.setAttribute('aria-current', isActive ? 'true' : 'false');
-        thumb.classList.toggle('border-artha-gold', isActive);
+        thumb.classList.toggle('border-royal-gold', isActive);
         thumb.classList.toggle('opacity-100', isActive);
-        thumb.classList.toggle('border-artha-steel', !isActive);
+        thumb.classList.toggle('border-white/15', !isActive);
         thumb.classList.toggle('opacity-60', !isActive);
       });
 
