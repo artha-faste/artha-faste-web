@@ -1,20 +1,29 @@
 ---
-import { getLocaleFromUrl, localizePath } from '../../i18n/utils';
+import { getLocaleFromUrl, localizePath, useTranslations } from '../../i18n/utils';
 
 const { settings } = Astro.props;
 const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale);
 const enabled = settings?.announcement_enabled === true;
 const rawText = settings?.announcement_text?.trim() || '';
-const text = rawText.replace(/^DATA DUMMY\s*[—-]\s*/i, '');
+const baseText = rawText.replace(/^DATA DUMMY\s*[—-]\s*/i, '');
 const url = settings?.announcement_url?.trim();
 const href = url ? localizePath(url, locale) : null;
+
+// Teks announcement dari CMS bisa berbahasa Indonesia; di route /en/
+// diterjemahkan ke Inggris lewat mapping statis di bawah.
+const ANNOUNCEMENT_I18N = {
+  'Rekrutmen tim riset periode 2026/2027 sedang disiapkan.':
+    'Research team recruitment for the 2026/2027 period is being prepared.',
+};
+const text = locale === 'en' ? (ANNOUNCEMENT_I18N[baseText] ?? baseText) : baseText;
 ---
 
 {
   enabled && text && (
     <aside
       class="relative z-50 border-b border-royal-gold/25 bg-navy-deep px-4 py-2 text-center text-xs font-medium text-pearl-white sm:text-sm"
-      aria-label="Pengumuman"
+      aria-label={t('announcement.announcement')}
     >
       <div class="mx-auto flex max-w-7xl items-center justify-center gap-2.5">
         <span
