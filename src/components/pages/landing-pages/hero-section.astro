@@ -7,7 +7,6 @@ const locale = getLocaleFromUrl(Astro.url);
 const t = useTranslations(locale);
 
 const siteName = settings?.site_name || 'Artha Faste';
-const hashtags = settings?.hashtags || '';
 const oprecOpen = Boolean(settings?.oprec_open);
 
 const exploreHref = '#profil-singkat';
@@ -22,79 +21,77 @@ const cmsHeroUrl = settings?.hero_image
       quality: 85,
     })
   : '';
-const heroSrc = cmsHeroUrl || '/images/hero-vessel-3d.jpg';
+const heroSrc = cmsHeroUrl || '/images/hero-vessel-3d.webp';
+
+// Headline dipecah supaya kata kunci bisa diberi aksen royal gold.
+const HEADLINE_SPLIT = ' indonesian waters| perairan indonesia';
+const headline = t('hero.headline');
+const headlineLower = headline.toLowerCase();
+const splitKey = HEADLINE_SPLIT.split('|').find((k) => headlineLower.includes(k));
+const splitIndex = splitKey ? headlineLower.indexOf(splitKey) : -1;
+const headlineHead = splitIndex > 0 ? headline.slice(0, splitIndex).trim() : headline;
+const headlineAccent = splitIndex > 0 ? headline.slice(splitIndex).trim() : '';
 ---
 
 <section
-  class="relative flex min-h-[90vh] items-center overflow-hidden bg-navy-deep"
+  class="relative flex min-h-[88vh] items-center overflow-hidden bg-navy-deep"
   aria-labelledby="hero-heading"
 >
-  <!-- True Interactive 3D Autonomous Research Vessel & Ocean Environment -->
   <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-    <!-- Static Fallback Image (visible only if WebGL is unsupported or while 3D model loads) -->
+    <!-- Static fallback: tampil saat WebGL tidak tersedia / model belum siap.
+         src sengaja ditunda ke data-src; hero-vessel-3d.js hanya mengisinya bila
+         WebGL tidak ada, renderer gagal, atau GLB gagal dimuat. -->
     <img
-      src={heroSrc}
+      data-src={heroSrc}
       alt={`Kapal riset autonomus ${siteName} di lautan`}
-      class="h-full w-full scale-[1.04] object-cover object-[70%_center] transition-opacity duration-700 lg:object-center"
+      class="h-full w-full object-cover transition-opacity duration-700 opacity-0"
       width="1920"
       height="1080"
-      loading="eager"
-      fetchpriority="high"
+      loading="lazy"
       data-hero-fallback
     />
 
-    <!-- WebGL Three.js Canvas Mount -->
-    <div
-      data-hero-3d
-      class="absolute inset-0 h-full w-full"
-    />
+    <!-- Canvas Three.js: kapal GLB + laut sederhana (lihat src/scripts/hero-vessel-3d.js) -->
+    <div data-hero-3d class="absolute inset-0 h-full w-full"></div>
 
-    <!-- Directional Atmospheric Depth & Readability Scrim (Left-weighted, leaves vessel crisp) -->
     <div
-      class="absolute inset-0 bg-gradient-to-r from-navy-deep/90 via-navy-deep/50 to-navy-deep/10 lg:via-navy-deep/35 lg:to-transparent"
+      class="absolute inset-0 bg-gradient-to-r from-navy-deep/94 via-navy-deep/55 to-navy-deep/10"
     />
     <div
-      class="absolute inset-0 bg-gradient-to-t from-navy-deep via-transparent to-navy-deep/30"
-    />
-    <!-- Subtle Sea Mist Near Lower Horizon -->
-    <div
-      class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-navy-deep via-navy-deep/60 to-transparent"
+      class="absolute inset-0 bg-gradient-to-t from-navy-deep via-transparent to-navy-deep/40"
     />
   </div>
 
-  <!-- Left Content Column -->
-  <div class="relative z-10 mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
-    <div class="animate-fade-up max-w-xl lg:max-w-2xl">
-      <div class="inline-flex items-center gap-2.5 rounded-full border border-pearl-white/20 bg-navy-deep/60 px-4 py-1.5 backdrop-blur-md">
-        <span class="h-2 w-2 rounded-full bg-royal-gold" aria-hidden="true" />
-        <span class="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-pearl-white/95">
-          {t('hero.kicker')}
-        </span>
-      </div>
+  <div class="relative z-10 mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+    <div class="max-w-xl">
+      <p
+        class="inline-flex items-center gap-2 rounded-full border border-royal-gold/35 bg-navy-deep/60 px-4 py-1.5 font-mono text-[0.65rem] font-medium uppercase tracking-[0.16em] text-royal-gold backdrop-blur-sm sm:text-xs"
+      >
+        <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-royal-gold" aria-hidden="true"></span>
+        {t('hero.kicker')}
+      </p>
 
       <h1
         id="hero-heading"
-        class="mt-6 font-display text-4xl font-extrabold uppercase leading-[1.06] tracking-tight text-pearl-white sm:text-5xl lg:text-6xl"
+        class="mt-5 font-display text-4xl font-extrabold uppercase leading-[1.06] tracking-tight text-pearl-white sm:text-5xl lg:text-6xl"
       >
-        NAVIGATE <span class="text-royal-gold">BEYOND</span> BOUNDARIES
+        {headlineHead}
+        {headlineAccent && (
+          <>
+            {' '}
+            <span class="text-royal-gold">{headlineAccent}</span>
+          </>
+        )}
       </h1>
 
       <p class="mt-5 max-w-lg text-base leading-relaxed text-pearl-white/85 sm:text-lg">
         {t('hero.subheadline')}
       </p>
 
-      {
-        hashtags && (
-          <p class="mt-4 font-mono text-xs tracking-wider text-sky-blue">
-            {hashtags}
-          </p>
-        )
-      }
-
       <div class="mt-8 flex flex-wrap items-center gap-3.5">
         <a
           href={exploreHref}
-          class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-royal-gold px-6 py-3 text-sm font-semibold text-navy-deep shadow-[var(--shadow-gold-glow)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-artha-gold-highlight"
+          class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-royal-gold px-6 py-3 text-sm font-semibold text-navy-deep transition-colors duration-150 hover:bg-royal-gold-highlight"
         >
           <span>{t('hero.ctaPrimary')}</span>
           <span aria-hidden="true">→</span>
@@ -102,7 +99,7 @@ const heroSrc = cmsHeroUrl || '/images/hero-vessel-3d.jpg';
 
         <a
           href={communityHref}
-          class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-pearl-white/25 bg-navy-deep/55 px-6 py-3 text-sm font-semibold text-pearl-white backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-royal-gold/70 hover:bg-navy-deep/80"
+          class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-pearl-white/25 bg-navy-deep/55 px-6 py-3 text-sm font-semibold text-pearl-white backdrop-blur-md transition-colors duration-150 hover:border-royal-gold/70 hover:bg-navy-deep/80"
         >
           <span>{t('hero.ctaSecondary')}</span>
         </a>
@@ -110,10 +107,9 @@ const heroSrc = cmsHeroUrl || '/images/hero-vessel-3d.jpg';
     </div>
   </div>
 
-  <!-- Smooth Scroll Cue -->
   <a
     href="#profil-singkat"
-    class="absolute bottom-6 left-1/2 z-10 inline-flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border border-pearl-white/20 bg-navy-deep/60 text-pearl-white/80 backdrop-blur-md transition-all duration-150 hover:border-royal-gold hover:text-royal-gold"
+    class="absolute bottom-6 left-1/2 z-10 inline-flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border border-pearl-white/20 bg-navy-deep/60 text-pearl-white/80 backdrop-blur-md transition-colors duration-150 hover:border-royal-gold hover:text-royal-gold"
     aria-label={t('hero.scrollHint')}
   >
     <svg
@@ -130,10 +126,11 @@ const heroSrc = cmsHeroUrl || '/images/hero-vessel-3d.jpg';
 </section>
 
 <script>
-  import { initHeroOcean3D } from '../../../scripts/hero-ocean-3d.js';
+  import { initHeroVessel3D } from '../../../scripts/hero-vessel-3d.js';
 
   const hero3dContainer = document.querySelector('[data-hero-3d]');
   if (hero3dContainer) {
-    initHeroOcean3D(hero3dContainer);
+    initHeroVessel3D(hero3dContainer);
   }
 </script>
+

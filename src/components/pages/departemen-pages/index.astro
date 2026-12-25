@@ -1,4 +1,4 @@
-﻿---
+---
 import HeaderSection from './header-section.astro';
 import CoreDepartments from './core-departments.astro';
 import TechDepartments from './tech-departments.astro';
@@ -10,20 +10,20 @@ const safeDepartments = Array.isArray(departments) ? departments : [];
 const oprecOpen = Boolean(settings?.oprec_open);
 ---
 
-<section class="bg-artha-obsidian" aria-labelledby="departments-heading">
+<section class="bg-navy-deep" aria-labelledby="departments-heading">
   <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
     <HeaderSection />
 
     {
       safeDepartments.length > 0 ? (
-        <div class="divide-y divide-artha-steel">
+        <div class="divide-y divide-white/15">
           <CoreDepartments departments={safeDepartments} />
           <TechDepartments departments={safeDepartments} />
           <NonTechDepartments departments={safeDepartments} />
         </div>
       ) : (
-        <div class="my-10 rounded-sm border border-artha-steel bg-artha-carbon p-6 sm:p-8">
-          <p class="mt-2 text-base font-medium text-artha-text">
+        <div class="my-10 rounded-sm border border-white/15 bg-artha-carbon p-6 sm:p-8">
+          <p class="mt-2 text-base font-medium text-pearl-white">
             Belum ada data departemen yang dipublikasikan.
           </p>
           </div>

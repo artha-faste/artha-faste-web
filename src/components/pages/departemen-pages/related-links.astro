@@ -6,12 +6,12 @@ const locale = getLocaleFromUrl(Astro.url);
 const t = useTranslations(locale);
 ---
 
-<div class="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-artha-steel pt-8">
+<div class="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-8">
   <div>
-    <p class="font-mono text-xs uppercase tracking-wider text-artha-muted">
+    <p class="font-mono text-xs uppercase tracking-wider text-silver-grey">
       {t('departemen.relatedTitle')}
     </p>
-    <p class="mt-1 text-sm text-artha-secondary">
+    <p class="mt-1 text-sm text-silver-grey">
       {t('departemen.relatedDesc')}
     </p>
   </div>
@@ -19,7 +19,7 @@ const t = useTranslations(locale);
   <div class="flex flex-wrap items-center gap-3">
     <a
       href={localizePath('/struktur', locale)}
-      class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-artha-steel bg-artha-carbon px-5 py-2.5 text-sm font-medium text-artha-text transition-colors duration-150 hover:border-artha-bronze hover:bg-artha-gunmetal"
+      class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-white/15 bg-artha-carbon px-5 py-2.5 text-sm font-medium text-pearl-white transition-colors duration-150 hover:border-royal-gold hover:bg-artha-gunmetal"
     >
       <span>{t('departemen.viewMembers')}</span>
       <span aria-hidden="true">→</span>
@@ -29,7 +29,7 @@ const t = useTranslations(locale);
       oprecOpen && (
         <a
           href={localizePath('/oprec', locale)}
-          class="inline-flex min-h-11 items-center gap-2 rounded-sm bg-artha-gold px-5 py-2.5 text-sm font-semibold text-artha-obsidian transition-colors duration-150 hover:bg-artha-gold-highlight"
+          class="inline-flex min-h-11 items-center gap-2 rounded-sm bg-royal-gold px-5 py-2.5 text-sm font-semibold text-navy-deep transition-colors duration-150 hover:bg-royal-gold-highlight"
         >
           <span>{t('departemen.joinOprec')}</span>
           <span aria-hidden="true">→</span>

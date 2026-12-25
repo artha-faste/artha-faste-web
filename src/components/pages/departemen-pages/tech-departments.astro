@@ -10,17 +10,17 @@ const techDepartments = (Array.isArray(departments) ? departments : []).filter(
 <section class="py-10 sm:py-12" aria-labelledby="dept-teknis-heading">
   <div class="mb-6 flex flex-wrap items-baseline justify-between gap-2">
     <div>
-      <p class="font-mono text-xs uppercase tracking-[0.16em] text-artha-gold">
+      <p class="font-mono text-xs uppercase tracking-[0.16em] text-royal-gold">
         Rekayasa & Purwarupa Kapal
       </p>
       <h2
         id="dept-teknis-heading"
-        class="mt-1 font-display text-2xl font-bold uppercase tracking-tight text-artha-text sm:text-3xl"
+        class="mt-1 font-display text-2xl font-bold uppercase tracking-tight text-pearl-white sm:text-3xl"
       >
         Divisi Teknis
       </h2>
     </div>
-    <span class="font-mono text-xs text-artha-secondary">
+    <span class="font-mono text-xs text-silver-grey">
       {techDepartments.length} DIVISI
     </span>
   </div>
@@ -41,7 +41,7 @@ const techDepartments = (Array.isArray(departments) ? departments : []).filter(
         return (
           <article class="glass-navy card-maritime flex flex-col overflow-hidden rounded-2xl">
             {coverUrl && (
-              <div class="aspect-video w-full overflow-hidden border-b border-artha-steel bg-artha-obsidian">
+              <div class="aspect-video w-full overflow-hidden border-b border-white/15 bg-navy-deep">
                 <img
                   src={coverUrl}
                   alt={`Dokumentasi divisi ${dept?.name || 'teknis'}`}
@@ -56,27 +56,27 @@ const techDepartments = (Array.isArray(departments) ? departments : []).filter(
             <div class="flex flex-1 flex-col justify-between p-5 sm:p-6">
               <div>
                 <div class="flex items-center justify-between gap-3">
-                  <span class="rounded-sm border border-artha-bronze bg-artha-obsidian px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider text-artha-gold-highlight">
+                  <span class="rounded-sm border border-royal-gold/60 bg-navy-deep px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider text-royal-gold-highlight">
                     TEKNIS
                   </span>
-                  <span class="font-mono text-xs tabular-nums text-artha-muted">
+                  <span class="font-mono text-xs tabular-nums text-silver-grey">
                     DIV-{String(index + 1).padStart(2, '0')}
                   </span>
                 </div>
 
-                <h3 class="mt-3 font-display text-2xl font-bold uppercase tracking-tight text-artha-text">
+                <h3 class="mt-3 font-display text-2xl font-bold uppercase tracking-tight text-pearl-white">
                   {dept?.name || 'Divisi Teknis'}
                 </h3>
 
-                <p class="mt-2 text-sm leading-relaxed text-artha-secondary">
+                <p class="mt-2 text-sm leading-relaxed text-silver-grey">
                   {dept?.short_description ||
                     'Deskripsi singkat divisi belum tersedia.'}
                 </p>
               </div>
 
               {dept?.description && (
-                <details class="group mt-5 border-t border-artha-steel pt-3">
-                  <summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 font-mono text-xs uppercase tracking-wider text-artha-text hover:text-artha-gold-highlight">
+                <details class="group mt-5 border-t border-white/15 pt-3">
+                  <summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 font-mono text-xs uppercase tracking-wider text-pearl-white hover:text-royal-gold-highlight">
                     <span>Cakupan Riset & Teknis</span>
                     <span
                       aria-hidden="true"
@@ -97,8 +97,8 @@ const techDepartments = (Array.isArray(departments) ? departments : []).filter(
       })}
     </div>
   ) : (
-    <div class="rounded-sm border border-artha-steel bg-artha-carbon p-5">
-      <p class="text-sm text-artha-secondary">
+    <div class="rounded-sm border border-white/15 bg-artha-carbon p-5">
+      <p class="text-sm text-silver-grey">
         Belum ada divisi teknis yang dipublikasikan.
       </p>
     </div>

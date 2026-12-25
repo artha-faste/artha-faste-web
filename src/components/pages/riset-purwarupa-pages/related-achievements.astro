@@ -8,17 +8,17 @@ const safeRelated = Array.isArray(relatedAchievements)
 {
   safeRelated.length > 0 && (
     <section
-      class="mt-12 border-t border-artha-steel pt-10"
+      class="mt-12 border-t border-white/15 pt-10"
       aria-labelledby="related-achievements-heading"
     >
       <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p class="font-mono text-xs uppercase tracking-[0.18em] text-artha-gold">
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-royal-gold">
             Rekam Jejak Unit
           </p>
           <h2
             id="related-achievements-heading"
-            class="mt-1 font-display text-2xl font-bold uppercase tracking-tight text-artha-text sm:text-3xl"
+            class="mt-1 font-display text-2xl font-bold uppercase tracking-tight text-pearl-white sm:text-3xl"
           >
             Pencapaian Terkait
           </h2>
@@ -26,45 +26,45 @@ const safeRelated = Array.isArray(relatedAchievements)
 
         <a
           href="/pencapaian"
-          class="inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-wider text-artha-secondary transition-colors duration-150 hover:text-artha-gold-highlight"
+          class="inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-wider text-silver-grey transition-colors duration-150 hover:text-royal-gold-highlight"
         >
           <span>Semua pencapaian</span>
           <span aria-hidden="true">→</span>
         </a>
       </div>
 
-      <div class="border-t border-artha-steel">
+      <div class="border-t border-white/15">
         {safeRelated.map((item) => (
           <a
             href={`/pencapaian/${item?.slug}`}
-            class="group grid grid-cols-1 gap-3 border-b border-artha-steel py-5 transition-colors duration-150 hover:bg-artha-carbon sm:px-3 md:grid-cols-12 md:items-center md:gap-4"
+            class="group grid grid-cols-1 gap-3 border-b border-white/15 py-5 transition-colors duration-150 hover:bg-artha-carbon sm:px-3 md:grid-cols-12 md:items-center md:gap-4"
           >
             <div class="flex items-center gap-3 md:col-span-3">
-              <span class="font-mono text-sm font-medium tabular-nums text-artha-secondary">
+              <span class="font-mono text-sm font-medium tabular-nums text-silver-grey">
                 {item?.year || '----'}
               </span>
-              <span class="rounded-sm border border-artha-bronze bg-artha-carbon px-2.5 py-0.5 font-mono text-xs font-medium text-artha-gold-highlight">
+              <span class="rounded-sm border border-royal-gold/60 bg-artha-carbon px-2.5 py-0.5 font-mono text-xs font-medium text-royal-gold-highlight">
                 {item?.rank || 'Peserta'}
               </span>
             </div>
 
             <div class="md:col-span-5">
-              <h3 class="font-display text-xl font-semibold uppercase tracking-tight text-artha-text transition-colors duration-150 group-hover:text-artha-gold-highlight">
+              <h3 class="font-display text-xl font-semibold uppercase tracking-tight text-pearl-white transition-colors duration-150 group-hover:text-royal-gold-highlight">
                 {item?.title || 'Pencapaian tanpa judul'}
               </h3>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-artha-secondary md:col-span-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-silver-grey md:col-span-4">
               <div class="flex flex-wrap items-center gap-2">
                 {item?.level && (
-                  <span class="rounded-sm border border-artha-steel bg-artha-obsidian px-2 py-0.5 font-mono text-[11px] uppercase text-artha-secondary">
+                  <span class="rounded-sm border border-white/15 bg-navy-deep px-2 py-0.5 font-mono text-[11px] uppercase text-silver-grey">
                     {item.level}
                   </span>
                 )}
                 <span>{item?.organizer || 'Penyelenggara belum dicatat'}</span>
               </div>
               <span
-                class="font-mono text-artha-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-artha-gold-highlight"
+                class="font-mono text-silver-grey transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-royal-gold-highlight"
                 aria-hidden="true"
               >
                 →

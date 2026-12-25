@@ -16,16 +16,16 @@ const email = settings?.email || null;
 
 <div class="space-y-6 lg:col-span-7">
   <div class="glass-navy rounded-2xl p-6 sm:p-8">
-    <p class="font-mono text-xs uppercase tracking-[0.16em] text-artha-gold">
+    <p class="font-mono text-xs uppercase tracking-[0.16em] text-royal-gold">
       Komunikasi Langsung
     </p>
-    <h2 class="mt-2 font-display text-2xl font-bold uppercase tracking-tight text-artha-text">
+    <h2 class="mt-2 font-display text-2xl font-bold uppercase tracking-tight text-pearl-white">
       WhatsApp & Email Resmi
     </h2>
 
-    <div class="mt-6 space-y-5 divide-y divide-artha-steel">
+    <div class="mt-6 space-y-5 divide-y divide-white/15">
       <div class="pt-1">
-        <p class="font-mono text-xs uppercase tracking-wider text-artha-muted">
+        <p class="font-mono text-xs uppercase tracking-wider text-silver-grey">
           WhatsApp ({whatsappLabel})
         </p>
         {
@@ -35,14 +35,14 @@ const email = settings?.email || null;
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex min-h-11 items-center gap-2 rounded-sm bg-artha-gold px-5 py-2.5 text-sm font-semibold text-artha-obsidian transition-colors duration-150 hover:bg-artha-gold-highlight"
+                class="inline-flex min-h-11 items-center gap-2 rounded-sm bg-royal-gold px-5 py-2.5 text-sm font-semibold text-navy-deep transition-colors duration-150 hover:bg-royal-gold-highlight"
               >
                 <span>Kirim Pesan WhatsApp</span>
                 <span aria-hidden="true">↗</span>
               </a>
             </div>
           ) : (
-            <p class="mt-2 text-sm text-artha-secondary">
+            <p class="mt-2 text-sm text-silver-grey">
               WhatsApp belum tersedia.
             </p>
           )
@@ -51,7 +51,7 @@ const email = settings?.email || null;
 
       <div class="pt-5">
         <div class="flex items-center justify-between gap-2">
-          <p class="font-mono text-xs uppercase tracking-wider text-artha-muted">
+          <p class="font-mono text-xs uppercase tracking-wider text-silver-grey">
             Email Sekretariat
           </p>
           <span
@@ -66,14 +66,14 @@ const email = settings?.email || null;
             <div class="mt-3 flex flex-wrap items-center gap-3">
               <a
                 href={`mailto:${email}`}
-                class="inline-flex min-h-11 items-center rounded-sm border border-artha-steel bg-artha-obsidian px-4 py-2 font-mono text-xs text-artha-text transition-colors duration-150 hover:border-artha-bronze hover:text-artha-gold-highlight sm:text-sm"
+                class="inline-flex min-h-11 items-center rounded-sm border border-white/15 bg-navy-deep px-4 py-2 font-mono text-xs text-pearl-white transition-colors duration-150 hover:border-royal-gold hover:text-royal-gold-highlight sm:text-sm"
               >
                 {email}
               </a>
 
               <button
                 type="button"
-                class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-sm border border-artha-steel bg-artha-obsidian px-3.5 py-2 font-mono text-xs text-artha-secondary transition-colors duration-150 hover:border-artha-gold hover:text-artha-gold-highlight data-[copied=true]:border-artha-gold data-[copied=true]:bg-artha-gold data-[copied=true]:text-artha-obsidian"
+                class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-sm border border-white/15 bg-navy-deep px-3.5 py-2 font-mono text-xs text-silver-grey transition-colors duration-150 hover:border-royal-gold hover:text-royal-gold-highlight data-[copied=true]:border-royal-gold data-[copied=true]:bg-royal-gold data-[copied=true]:text-navy-deep"
                 data-copy-email={email}
                 data-default-label="Salin Email"
               >
@@ -92,7 +92,7 @@ const email = settings?.email || null;
               </button>
             </div>
           ) : (
-            <p class="mt-2 text-sm text-artha-secondary">
+            <p class="mt-2 text-sm text-silver-grey">
               Email resmi belum tersedia.
             </p>
           )
