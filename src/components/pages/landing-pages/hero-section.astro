@@ -1,136 +1,138 @@
 ---
+/**
+ * Full-Page Immersive Hero (100dvh) — Naval Instrument Minimalism
+ *
+ * Alur data:
+ * - Mengambil data purwarupa unggulan (`featuredVessel`) & pengaturan situs (`settings`)
+ *   dari Directus CMS saat build Astro SSG, serta kamus i18n (`useTranslations`) untuk ID/EN.
+ * - Memasang `ArthaWorkshopViewer` dalam `mode="hero"` (bengkel riset 1:1m + kapal 1.40m,
+ *   directional scrim, crosshair hotspot `+`, edge drawer, dan 44px bottom instrument rail).
+ * - Slot Layer 2 berisi tombol `HIDE UI` di pojok kanan atas dan blok editorial kiri dengan
+ *   headline 2 baris `NAVIGATE BEYOND / BOUNDARIES`, subjudul, hashtag opsional, dan 2 tombol CTA tajam.
+ */
 import { getAssetUrl } from '../../../lib/directus';
 import { getLocaleFromUrl, localizePath, useTranslations } from '../../../i18n/utils';
+import ArthaWorkshopViewer from '../../vessel/ArthaWorkshopViewer.astro';
 
-const { settings = {} } = Astro.props;
+const { settings = {}, featuredVessel = null } = Astro.props;
 const locale = getLocaleFromUrl(Astro.url);
 const t = useTranslations(locale);
 
-const siteName = settings?.site_name || 'Artha Faste';
-const oprecOpen = Boolean(settings?.oprec_open);
+const vesselName = featuredVessel?.name || 'Artha Gen-1';
+const vesselSlug = featuredVessel?.slug || 'artha-gen-1';
 
-const exploreHref = '#profil-singkat';
-const communityHref = localizePath(oprecOpen ? '/oprec' : '/struktur', locale);
+const specHref = localizePath(`/riset-purwarupa/${vesselSlug}`, locale);
+const communityHref = localizePath('/tentang', locale);
 
-const cmsHeroUrl = settings?.hero_image
-  ? getAssetUrl(settings.hero_image, {
-      width: 1600,
-      height: 900,
+const subheadline =
+  t('hero.subheadline') ||
+  'Building Connections, Exploring Opportunities, and Moving Forward Together.';
+
+const rawHashtags = (settings?.hashtags || '').trim();
+const hashtagList = rawHashtags ? rawHashtags.split(/\s+/).filter(Boolean) : [];
+
+const primaryCtaLabel = t('hero.ctaPrimary') || 'Explore ARTHA';
+const secondaryCtaLabel = t('hero.ctaSecondary') || 'Discover Our Community';
+
+const posterFileId = featuredVessel?.cover_image || settings?.hero_image || null;
+const posterUrl = posterFileId
+  ? getAssetUrl(posterFileId, {
+      width: 1280,
+      height: 720,
       fit: 'cover',
       format: 'webp',
       quality: 85,
     })
-  : '';
-const heroSrc = cmsHeroUrl || '/images/hero-vessel-3d.webp';
-
-// Headline dipecah supaya kata kunci bisa diberi aksen royal gold.
-const HEADLINE_SPLIT = ' indonesian waters| perairan indonesia';
-const headline = t('hero.headline');
-const headlineLower = headline.toLowerCase();
-const splitKey = HEADLINE_SPLIT.split('|').find((k) => headlineLower.includes(k));
-const splitIndex = splitKey ? headlineLower.indexOf(splitKey) : -1;
-const headlineHead = splitIndex > 0 ? headline.slice(0, splitIndex).trim() : headline;
-const headlineAccent = splitIndex > 0 ? headline.slice(splitIndex).trim() : '';
+  : '/images/hero-vessel-3d.jpg';
 ---
 
-<section
-  class="relative flex min-h-[88vh] items-center overflow-hidden bg-navy-deep"
-  aria-labelledby="hero-heading"
->
-  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-    <!-- Static fallback: tampil saat WebGL tidak tersedia / model belum siap.
-         src sengaja ditunda ke data-src; hero-vessel-3d.js hanya mengisinya bila
-         WebGL tidak ada, renderer gagal, atau GLB gagal dimuat. -->
-    <img
-      data-src={heroSrc}
-      alt={`Kapal riset autonomus ${siteName} di lautan`}
-      class="h-full w-full object-cover transition-opacity duration-700 opacity-0"
-      width="1920"
-      height="1080"
-      loading="lazy"
-      data-hero-fallback
-    />
-
-    <!-- Canvas Three.js: kapal GLB + laut sederhana (lihat src/scripts/hero-vessel-3d.js) -->
-    <div data-hero-3d class="absolute inset-0 h-full w-full"></div>
-
-    <div
-      class="absolute inset-0 bg-gradient-to-r from-navy-deep/94 via-navy-deep/55 to-navy-deep/10"
-    />
-    <div
-      class="absolute inset-0 bg-gradient-to-t from-navy-deep via-transparent to-navy-deep/40"
-    />
-  </div>
-
-  <div class="relative z-10 mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-    <div class="max-w-xl">
-      <p
-        class="inline-flex items-center gap-2 rounded-full border border-royal-gold/35 bg-navy-deep/60 px-4 py-1.5 font-mono text-[0.65rem] font-medium uppercase tracking-[0.16em] text-royal-gold backdrop-blur-sm sm:text-xs"
+<section aria-labelledby="hero-heading">
+  <ArthaWorkshopViewer
+    mode="hero"
+    workshopSrc="/models/workshop-artha.glb"
+    modelSrc="/models/artha-gen1-scratch.glb"
+    posterUrl={posterUrl}
+    initialLighting="studio"
+    boatYaw={0}
+    boatYOffset={0}
+    vesselName={vesselName}
+  >
+    <!-- Pojok Kanan Atas (di bawah Navbar fixed): Tombol HIDE UI / SHOW UI -->
+    <div class="pointer-events-auto absolute right-4 top-[72px] z-20 sm:right-6 lg:right-8">
+      <button
+        type="button"
+        data-hide-ui-btn
+        data-active="false"
+        aria-pressed="false"
+        class="cursor-pointer rounded-[2px] border border-white/20 bg-[#060A12]/65 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#F8FAFC] transition-colors duration-150 hover:border-white/50 data-[active=true]:border-[#EAB308] data-[active=true]:text-[#EAB308]"
       >
-        <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-royal-gold" aria-hidden="true"></span>
-        {t('hero.kicker')}
-      </p>
+        HIDE UI
+      </button>
+    </div>
 
-      <h1
-        id="hero-heading"
-        class="mt-5 font-display text-4xl font-extrabold uppercase leading-[1.06] tracking-tight text-pearl-white sm:text-5xl lg:text-6xl"
+    <!-- Blok Konten Editorial Kiri (Desktop: tengah-kiri; Mobile: area bawah di atas rel 44px) -->
+    <div class="mx-auto flex h-full w-full max-w-7xl flex-col justify-end px-4 pb-16 pt-24 sm:px-6 lg:justify-center lg:px-8 lg:pb-14 lg:pt-16">
+      <div
+        data-hero-editorial
+        data-dimmed="false"
+        data-ui-hidden="false"
+        class="group max-w-[560px] transition-opacity duration-300 data-[dimmed=true]:opacity-20 data-[ui-hidden=true]:pointer-events-none data-[ui-hidden=true]:opacity-0"
       >
-        {headlineHead}
-        {headlineAccent && (
-          <>
-            {' '}
-            <span class="text-royal-gold">{headlineAccent}</span>
-          </>
-        )}
-      </h1>
-
-      <p class="mt-5 max-w-lg text-base leading-relaxed text-pearl-white/85 sm:text-lg">
-        {t('hero.subheadline')}
-      </p>
-
-      <div class="mt-8 flex flex-wrap items-center gap-3.5">
-        <a
-          href={exploreHref}
-          class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-royal-gold px-6 py-3 text-sm font-semibold text-navy-deep transition-colors duration-150 hover:bg-royal-gold-highlight"
+        <!-- Headline Utama 2 Baris Tegas di Desktop -->
+        <h1
+          id="hero-heading"
+          class="font-sans text-[clamp(2.4rem,4.6vw,4.25rem)] font-extrabold uppercase leading-[0.95] tracking-[-0.03em] text-[#F8FAFC]"
         >
-          <span>{t('hero.ctaPrimary')}</span>
-          <span aria-hidden="true">→</span>
-        </a>
+          <span class="md:whitespace-nowrap">
+            NAVIGATE <span class="text-[#EAB308]">BEYOND</span>
+          </span>
+          <span class="block">BOUNDARIES</span>
+        </h1>
 
-        <a
-          href={communityHref}
-          class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-pearl-white/25 bg-navy-deep/55 px-6 py-3 text-sm font-semibold text-pearl-white backdrop-blur-md transition-colors duration-150 hover:border-royal-gold/70 hover:bg-navy-deep/80"
-        >
-          <span>{t('hero.ctaSecondary')}</span>
-        </a>
+        <!-- Subjudul -->
+        <p class="mt-4 max-w-[460px] text-[15px] font-normal leading-relaxed text-slate-200/90 md:text-[17px]">
+          {subheadline}
+        </p>
+
+        <!-- Baris Hashtag (hanya tampil jika ada data dari Directus) -->
+        {
+          hashtagList.length > 0 && (
+            <p class="mt-4 flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs tracking-[0.04em] text-sky-400/90 md:text-[13px]">
+              {hashtagList.map((tag) => <span>{tag}</span>)}
+            </p>
+          )
+        }
+
+        <!-- Kedua Tombol CTA (Naval Instrument Minimalism: tajam, hairline, tanpa glow) -->
+        <div class="pointer-events-auto mt-7 flex flex-wrap items-center gap-3 group-data-[ui-hidden=true]:pointer-events-none">
+          <a
+            href={specHref}
+            class="group/cta inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-[2px] bg-[#EAB308] px-6 py-3 font-sans text-sm font-semibold text-[#060A12] transition-colors hover:bg-[#FACC15]"
+          >
+            <span>{primaryCtaLabel}</span>
+            <svg
+              class="h-4 w-4 stroke-[2] transition-transform group-hover/cta:translate-x-1"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M3 8h10M9 4l4 4-4 4"
+                stroke-linecap="square"
+                stroke-linejoin="miter"
+              />
+            </svg>
+          </a>
+
+          <a
+            href={communityHref}
+            class="inline-flex min-h-[44px] items-center justify-center rounded-[2px] border border-white/25 bg-[#060A12]/55 px-6 py-3 font-sans text-sm font-medium text-slate-100 backdrop-blur-sm transition-colors hover:border-white/75 hover:bg-white/10"
+          >
+            {secondaryCtaLabel}
+          </a>
+        </div>
       </div>
     </div>
-  </div>
-
-  <a
-    href="#profil-singkat"
-    class="absolute bottom-6 left-1/2 z-10 inline-flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border border-pearl-white/20 bg-navy-deep/60 text-pearl-white/80 backdrop-blur-md transition-colors duration-150 hover:border-royal-gold hover:text-royal-gold"
-    aria-label={t('hero.scrollHint')}
-  >
-    <svg
-      class="h-4 w-4"
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.75"
-      aria-hidden="true"
-    >
-      <path d="M8 3v10M4 9l4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
-    </svg>
-  </a>
+  </ArthaWorkshopViewer>
 </section>
-
-<script>
-  import { initHeroVessel3D } from '../../../scripts/hero-vessel-3d.js';
-
-  const hero3dContainer = document.querySelector('[data-hero-3d]');
-  if (hero3dContainer) {
-    initHeroVessel3D(hero3dContainer);
-  }
-</script>
-

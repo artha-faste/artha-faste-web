@@ -2,7 +2,7 @@
 import { getAssetUrl } from '../../lib/directus';
 import { getLocaleFromUrl, localizePath, useTranslations } from '../../i18n/utils';
 
-const { settings } = Astro.props;
+const { settings, overlay = false } = Astro.props;
 const locale = getLocaleFromUrl(Astro.url);
 const t = useTranslations(locale);
 const logoSrc =
@@ -43,9 +43,14 @@ const isAboutActive = aboutLinks.some((link) => isActive(link.href));
 ---
 
 <nav
-  class="site-navbar sticky top-0 z-50 border-b"
+  class={
+    overlay
+      ? 'fixed inset-x-0 top-0 z-40 border-b border-white/12 bg-[#060A12]/35 backdrop-blur-sm transition-colors duration-200 data-[scrolled=true]:bg-[#060A12]/95'
+      : 'site-navbar sticky top-0 z-50 border-b'
+  }
   aria-label="Navigasi utama"
   data-navbar
+  data-overlay={overlay ? 'true' : 'false'}
   data-scrolled="false"
 >
   <div class="mx-auto flex h-15 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -78,8 +83,8 @@ const isAboutActive = aboutLinks.some((link) => isActive(link.href));
           type="button"
           class={`flex min-h-10 cursor-pointer items-center gap-1.5 rounded-lg px-3.5 text-sm font-medium transition-colors duration-150 ${
             isAboutActive
-              ? 'bg-white/10 text-royal-gold'
-              : 'text-silver-grey hover:bg-white/5 hover:text-pearl-white'
+              ? 'bg-white/10 text-[#EAB308]'
+              : 'text-[#94A3B8] hover:bg-white/5 hover:text-[#F8FAFC]'
           }`}
           aria-label={`Menu ${t('nav.about')}`}
           aria-expanded="false"
@@ -91,10 +96,10 @@ const isAboutActive = aboutLinks.some((link) => isActive(link.href));
             viewBox="0 0 16 16"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.75"
+            stroke-width="1.5"
             aria-hidden="true"
           >
-            <path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M4 6l4 4 4-4" stroke-linecap="square" />
           </svg>
         </button>
         <div
@@ -104,10 +109,12 @@ const isAboutActive = aboutLinks.some((link) => isActive(link.href));
           {
             aboutLinks.map((link) => (
               <a
-                class={`block rounded-lg px-3.5 py-2.5 text-sm transition-colors duration-150 ${
+                class={`block px-3.5 py-2.5 text-sm transition-colors duration-150 ${
+                  overlay ? 'rounded-[2px]' : 'rounded-lg'
+                } ${
                   isActive(link.href)
-                    ? 'bg-royal-gold/15 font-medium text-royal-gold'
-                    : 'text-silver-grey hover:bg-white/5 hover:text-pearl-white'
+                    ? 'bg-white/10 font-medium text-[#EAB308]'
+                    : 'text-[#94A3B8] hover:bg-white/5 hover:text-[#F8FAFC]'
                 }`}
                 href={link.href}
                 aria-current={isActive(link.href) ? 'page' : undefined}
@@ -124,10 +131,12 @@ const isAboutActive = aboutLinks.some((link) => isActive(link.href));
           const active = link.href === localizePath('/', locale) ? isHomeActive : isActive(link.href);
           return (
             <a
-              class={`relative flex min-h-10 items-center rounded-lg px-3.5 text-sm font-medium transition-colors duration-150 ${
+              class={`relative flex min-h-10 items-center px-3.5 text-sm font-medium transition-colors duration-150 ${
+                overlay ? 'rounded-[2px]' : 'rounded-lg'
+              } ${
                 active
-                  ? 'text-pearl-white'
-                  : 'text-silver-grey hover:bg-white/5 hover:text-pearl-white'
+                  ? 'text-[#F8FAFC]'
+                  : 'text-[#94A3B8] hover:bg-white/5 hover:text-[#F8FAFC]'
               }`}
               href={link.href}
               aria-current={active ? 'page' : undefined}
@@ -135,7 +144,9 @@ const isAboutActive = aboutLinks.some((link) => isActive(link.href));
               <span>{link.label}</span>
               {active && (
                 <span
-                  class="absolute inset-x-3.5 bottom-1 h-0.5 rounded-full bg-royal-gold"
+                  class={`absolute inset-x-3.5 bottom-1 h-0.5 bg-[#EAB308] ${
+                    overlay ? 'rounded-none' : 'rounded-full'
+                  }`}
                   aria-hidden="true"
                 />
               )}
@@ -145,16 +156,22 @@ const isAboutActive = aboutLinks.some((link) => isActive(link.href));
       }
 
       <div
-        class="ml-2 flex items-center rounded-lg border border-white/10 bg-white/5 p-0.5 font-mono text-[11px]"
+        class={`ml-2 flex items-center border border-white/12 bg-white/5 p-0.5 font-mono text-[11px] ${
+          overlay ? 'rounded-[2px]' : 'rounded-lg'
+        }`}
         role="group"
         aria-label="Language"
       >
         <a
           href={idHref}
-          class={`rounded-md px-2 py-1 transition-colors ${
+          class={`px-2 py-1 transition-colors ${
+            overlay ? 'rounded-[1px]' : 'rounded-md'
+          } ${
             locale === 'id'
-              ? 'bg-royal-gold font-semibold text-navy-deep'
-              : 'text-silver-grey hover:text-pearl-white'
+              ? overlay
+                ? 'bg-white/15 font-semibold text-[#F8FAFC]'
+                : 'bg-royal-gold font-semibold text-navy-deep'
+              : 'text-[#94A3B8] hover:text-[#F8FAFC]'
           }`}
           aria-current={locale === 'id' ? 'true' : undefined}
         >
@@ -162,10 +179,14 @@ const isAboutActive = aboutLinks.some((link) => isActive(link.href));
         </a>
         <a
           href={enHref}
-          class={`rounded-md px-2 py-1 transition-colors ${
+          class={`px-2 py-1 transition-colors ${
+            overlay ? 'rounded-[1px]' : 'rounded-md'
+          } ${
             locale === 'en'
-              ? 'bg-royal-gold font-semibold text-navy-deep'
-              : 'text-silver-grey hover:text-pearl-white'
+              ? overlay
+                ? 'bg-white/15 font-semibold text-[#F8FAFC]'
+                : 'bg-royal-gold font-semibold text-navy-deep'
+              : 'text-[#94A3B8] hover:text-[#F8FAFC]'
           }`}
           aria-current={locale === 'en' ? 'true' : undefined}
         >
@@ -182,7 +203,9 @@ const isAboutActive = aboutLinks.some((link) => isActive(link.href));
     </div>
 
     <button
-      class="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-lg border border-white/15 bg-white/5 text-pearl-white transition-colors duration-150 hover:bg-white/10 lg:hidden"
+      class={`inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center border border-white/15 bg-white/5 text-[#F8FAFC] transition-colors duration-150 hover:bg-white/10 lg:hidden ${
+        overlay ? 'rounded-[2px]' : 'rounded-lg'
+      }`}
       type="button"
       aria-expanded="false"
       aria-controls="mobile-navigation"
@@ -204,7 +227,7 @@ const isAboutActive = aboutLinks.some((link) => isActive(link.href));
 
   <div
     id="mobile-navigation"
-    class="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 bg-navy-deep/95 px-4 py-4 backdrop-blur-xl lg:hidden"
+    class="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/12 bg-[#060A12]/96 px-4 py-4 backdrop-blur-md lg:hidden"
     data-navbar-menu
     hidden
   >

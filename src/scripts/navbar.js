@@ -14,8 +14,10 @@ function initNavbar() {
     menu.hidden = !open;
   };
 
+  const scrollThreshold = navbar.dataset.overlay === 'true' ? 40 : 12;
+
   const updateScrolledState = () => {
-    navbar.dataset.scrolled = String(window.scrollY > 12);
+    navbar.dataset.scrolled = String(window.scrollY > scrollThreshold);
   };
 
   toggle.addEventListener('click', () => {

@@ -1,0 +1,412 @@
+---
+/**
+ * Komponen Viewer 3D Bengkel Riset & Kapal Artha Gen-1 (Naval Instrument Minimalism)
+ *
+ * Alur data:
+ * - Mendukung 2 mode:
+ *   1. `mode="hero"` — Full-Page Immersive Hero (`100dvh`), asymmetric framing via
+ *      `camera.setViewOffset`, directional scrim pelindung teks untuk mode lampu `STUDIO`,
+ *      slot overlay editorial + tombol `HIDE UI`, crosshair hotspot `+`, edge-anchored drawer,
+ *      dan 44px bottom instrument rail.
+ *   2. `mode="standalone"` — Viewer inspeksi terpusat (dipakai di halaman detail purwarupa)
+ *      dengan rel kontrol 44px, crosshair hotspot `+`, dan edge-anchored drawer yang seragam.
+ * - Props (`workshopSrc`, `modelSrc`, `posterUrl`, `initialLighting`, `boatYaw`, `boatYOffset`)
+ *   diserialisasi ke atribut `data-*` dan dibaca oleh `src/scripts/arthaWorkshopScene.js`.
+ */
+const {
+  workshopSrc = '/models/workshop-artha.glb',
+  modelSrc = '/models/artha-gen1-scratch.glb',
+  posterUrl = '',
+  initialLighting = 'studio',
+  boatYaw = 0,
+  boatYOffset = 0,
+  vesselName = 'Artha Gen-1',
+  hotspots = null,
+  mode = 'standalone',
+  className = '',
+} = Astro.props;
+
+const isHero = mode === 'hero';
+const safePosterUrl = posterUrl || '/images/hero-vessel-3d.jpg';
+const ctrlDrawerId = `artha-workshop-ctrl-${Math.random().toString(36).slice(2, 8)}`;
+const serializedHotspots =
+  Array.isArray(hotspots) && hotspots.length > 0
+    ? JSON.stringify(hotspots)
+    : undefined;
+
+const lightingOptions = [
+  { key: 'studio', label: 'STUDIO' },
+  { key: 'inspeksi', label: 'INSPEKSI' },
+];
+
+const cameraOptions = [
+  { key: 'cradle', label: 'CRADLE' },
+  { key: 'workbench', label: 'WORKBENCH' },
+  { key: 'tank', label: 'TANK' },
+  { key: 'top', label: 'ATAS' },
+];
+
+const mobileCameraOptions = [
+  { key: 'cradle', label: 'CRADLE' },
+  { key: 'tank', label: 'TANK' },
+  { key: 'top', label: 'ATAS' },
+];
+
+const rootClasses = isHero
+  ? `relative h-[100dvh] min-h-[680px] w-full overflow-hidden bg-[#060A12] select-none ${className}`
+  : `relative isolate h-[460px] w-full overflow-hidden rounded-[2px] border border-white/12 bg-[#060A12] select-none sm:h-[540px] lg:h-[620px] [&:fullscreen]:h-screen [&:fullscreen]:max-h-none [&:fullscreen]:rounded-none [&:fullscreen]:border-0 ${className}`;
+---
+
+<div
+  data-artha-workshop-viewer
+  data-hero-section={isHero ? 'true' : undefined}
+  data-framing-mode={isHero ? 'hero' : 'centered'}
+  data-workshop-src={workshopSrc}
+  data-model-src={modelSrc}
+  data-initial-lighting={initialLighting}
+  data-boat-yaw={String(boatYaw)}
+  data-boat-y-offset={String(boatYOffset)}
+  data-hotspots={serializedHotspots}
+  data-viewer-state="loading"
+  class={rootClasses}
+  role="region"
+  aria-label={`Inspeksi 3D bengkel riset purwarupa ${vesselName}`}
+>
+  <!-- LAYER 0: Full-Bleed Three.js Workshop & Vessel Canvas -->
+  <div data-workshop-canvas class="absolute inset-0 z-0 h-full w-full"></div>
+
+  <!-- LAYER 1: Directional Scrim Pelindung Teks (Hero Mode, pointer-events-none) -->
+  {
+    isHero && (
+      <div class="pointer-events-none absolute inset-0 z-10" aria-hidden="true">
+        <!-- Desktop: gradasi kiri ke tengah untuk kontras teks putih, emas & biru di mode STUDIO -->
+        <div class="hidden h-full w-[58%] bg-gradient-to-r from-[#060A12]/85 via-[#060A12]/45 to-transparent lg:block"></div>
+        <!-- Mobile: gradasi bawah ke tengah agar teks di area bawah tetap terbaca jelas -->
+        <div class="absolute inset-x-0 bottom-0 h-[66%] bg-gradient-to-t from-[#060A12]/95 via-[#060A12]/65 to-transparent lg:hidden"></div>
+        <!-- Vignette tipis atas & bawah untuk keterbacaan navbar & rel kontrol -->
+        <div class="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#060A12]/60 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#060A12]/70 to-transparent"></div>
+      </div>
+    )
+  }
+
+  <!-- Crosshair Hotspot Layer (+ 20x20px, tanpa glow/pulse) -->
+  <div
+    data-workshop-hotspots
+    data-workshop-hud
+    class="pointer-events-none absolute inset-0 z-[15] overflow-hidden"
+    aria-label="Penanda komponen kapal"
+  ></div>
+
+  <!-- LAYER 2: Editorial Copy & Tombol HIDE UI (Hero) atau Bar Atas Ringkas (Standalone) -->
+  {
+    isHero ? (
+      <div class="pointer-events-none relative z-20 h-full w-full">
+        <slot />
+      </div>
+    ) : (
+      <div
+        data-workshop-hud
+        class="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between border-b border-white/12 bg-[#060A12]/65 px-3 py-2 backdrop-blur-sm sm:px-4"
+      >
+        <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#F8FAFC]">
+          LAB-01 // {vesselName}
+        </span>
+        <button
+          type="button"
+          data-fullscreen-btn
+          data-active="false"
+          aria-pressed="false"
+          title="Fullscreen"
+          aria-label="Layar penuh inspeksi 3D"
+          class="pointer-events-auto inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[2px] border border-white/15 bg-[#060A12]/70 text-[#94A3B8] transition-colors hover:border-white/40 hover:text-[#F8FAFC] data-[active=true]:border-[#EAB308] data-[active=true]:text-[#EAB308]"
+        >
+          <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+            <path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" />
+          </svg>
+        </button>
+      </div>
+    )
+  }
+
+  <!-- Edge-Anchored Specification Drawer (Desktop: tepi kanan; Mobile: tepat di atas rel bawah) -->
+  <aside
+    data-workshop-hotspot-drawer
+    data-workshop-hud
+    hidden
+    role="dialog"
+    aria-live="polite"
+    aria-label="Spesifikasi komponen kapal"
+    class={`pointer-events-auto absolute inset-x-0 bottom-11 z-[25] rounded-none border-t border-white/15 bg-[#060A12]/92 backdrop-blur-md lg:inset-x-auto lg:bottom-11 lg:right-0 lg:w-[320px] lg:max-w-full lg:border-l lg:border-t-0 ${
+      isHero ? 'lg:top-[60px]' : 'lg:top-[44px]'
+    }`}
+  >
+    <div class="flex h-full flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between border-b border-white/12 px-4 py-3">
+          <p
+            data-workshop-hotspot-code
+            class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#EAB308]"
+          >
+            SYS-01 // NAVIGASI
+          </p>
+          <button
+            type="button"
+            data-workshop-hotspot-close
+            aria-label="Tutup spesifikasi komponen"
+            class="inline-flex cursor-pointer items-center gap-1.5 rounded-[2px] border border-white/15 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#94A3B8] transition-colors hover:border-white/45 hover:text-[#F8FAFC]"
+          >
+            <span>ESC</span>
+            <span aria-hidden="true">/</span>
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+
+        <div class="p-4 lg:p-5">
+          <h3
+            data-workshop-hotspot-title
+            class="font-display text-lg font-bold uppercase tracking-[-0.02em] text-[#F8FAFC]"
+          ></h3>
+          <p
+            data-workshop-hotspot-desc
+            class="mt-2.5 text-sm leading-relaxed text-[#94A3B8]"
+          ></p>
+        </div>
+      </div>
+
+      <div class="border-t border-white/12 px-4 py-3">
+        <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-[#94A3B8]">
+          TELEMETRY SPEC
+        </p>
+        <p
+          data-workshop-hotspot-spec
+          class="mt-1 font-mono text-[11px] uppercase tracking-[0.1em] tabular-nums text-[#F8FAFC]"
+        ></p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- LAYER 3: Bottom Instrument Rail (44px / h-11 flush tepi bawah + Mobile CTRL Strip) -->
+  <div data-workshop-hud class="absolute inset-x-0 bottom-0 z-30">
+    <!-- Strip Kontrol Tambahan Mobile (< lg), menempel tepat di atas rel bawah -->
+    <div
+      id={ctrlDrawerId}
+      data-mobile-ctrl-drawer
+      hidden
+      class="rounded-none border-t border-white/12 bg-[#060A12]/92 px-3 py-2.5 backdrop-blur-md lg:hidden"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/12 pb-2">
+        <div class="flex items-center gap-1.5">
+          <span class="mr-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[#94A3B8]">
+            LAMPU
+          </span>
+          {
+            lightingOptions.map((item) => (
+              <button
+                type="button"
+                data-lighting-btn={item.key}
+                data-active={item.key === initialLighting ? 'true' : 'false'}
+                aria-pressed={item.key === initialLighting ? 'true' : 'false'}
+                class="cursor-pointer rounded-[2px] border border-white/15 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-[#94A3B8] transition-colors data-[active=true]:border-[#EAB308] data-[active=true]:text-[#EAB308]"
+              >
+                {item.label}
+              </button>
+            ))
+          }
+        </div>
+
+        <button
+          type="button"
+          data-camera-preset="workbench"
+          data-active="false"
+          aria-pressed="false"
+          class="cursor-pointer rounded-[2px] border border-white/15 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-[#94A3B8] transition-colors hover:border-white/40 hover:text-[#F8FAFC] data-[active=true]:border-[#EAB308] data-[active=true]:text-[#EAB308]"
+        >
+          WORKBENCH
+        </button>
+      </div>
+
+      <div class="mt-2 flex items-center justify-between gap-2">
+        <button
+          type="button"
+          data-autorotate-btn
+          data-active="true"
+          aria-pressed="true"
+          class="cursor-pointer rounded-[2px] border border-white/15 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-[#94A3B8] transition-colors hover:border-white/40 hover:text-[#F8FAFC] data-[active=true]:border-[#EAB308] data-[active=true]:text-[#EAB308]"
+        >
+          AUTO PUTAR
+        </button>
+
+        <button
+          type="button"
+          data-reset-view-btn
+          class="cursor-pointer rounded-[2px] border border-white/15 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-[#F8FAFC] transition-colors hover:border-white/45"
+        >
+          RESET
+        </button>
+      </div>
+    </div>
+
+    <!-- Bilah Instrumen Utama 44px (h-11) -->
+    <div class="h-11 w-full rounded-none border-t border-white/12 bg-[#060A12]/85 backdrop-blur-md">
+      <!-- Susunan Mobile (< lg, pas tanpa horizontal overflow mulai 360px): CRADLE | TANK | ATAS | CTRL -->
+      <div class="flex h-full w-full items-stretch lg:hidden">
+        {
+          mobileCameraOptions.map((cam) => (
+            <button
+              type="button"
+              data-camera-preset={cam.key}
+              data-active={cam.key === 'cradle' ? 'true' : 'false'}
+              aria-pressed={cam.key === 'cradle' ? 'true' : 'false'}
+              class="flex flex-1 cursor-pointer items-center justify-center border-b-2 border-transparent font-mono text-[10px] uppercase tracking-[0.08em] text-[#94A3B8] transition-colors hover:text-[#F8FAFC] data-[active=true]:border-[#EAB308] data-[active=true]:text-[#EAB308] sm:text-[11px] sm:tracking-[0.12em]"
+            >
+              {cam.label}
+            </button>
+          ))
+        }
+        <button
+          type="button"
+          data-mobile-ctrl-btn
+          data-active="false"
+          aria-expanded="false"
+          aria-controls={ctrlDrawerId}
+          class="flex w-16 shrink-0 cursor-pointer items-center justify-center border-l border-white/12 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#F8FAFC] transition-colors hover:text-[#EAB308] data-[active=true]:border-b-2 data-[active=true]:border-b-[#EAB308] data-[active=true]:text-[#EAB308] sm:w-20 sm:text-[11px]"
+        >
+          CTRL
+        </button>
+      </div>
+
+      <!-- Susunan Desktop (>= lg): LAMPU | KAMERA | KONTROL dipisah garis vertikal 1px -->
+      <div class="mx-auto hidden h-full w-full max-w-7xl items-stretch justify-between px-4 sm:px-6 lg:flex lg:px-8">
+        <!-- Grup 1: LAMPU -->
+        <div class="flex h-full items-stretch">
+          <span class="mr-3 flex items-center font-mono text-[11px] uppercase tracking-[0.12em] text-[#94A3B8]">
+            LAMPU
+          </span>
+          <div class="flex h-full items-stretch">
+            {
+              lightingOptions.map((item) => (
+                <button
+                  type="button"
+                  data-lighting-btn={item.key}
+                  data-active={item.key === initialLighting ? 'true' : 'false'}
+                  aria-pressed={item.key === initialLighting ? 'true' : 'false'}
+                  class="flex h-full cursor-pointer items-center border-b-2 border-transparent px-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[#94A3B8] transition-colors hover:text-[#F8FAFC] data-[active=true]:border-[#EAB308] data-[active=true]:text-[#EAB308]"
+                >
+                  {item.label}
+                </button>
+              ))
+            }
+          </div>
+        </div>
+
+        <!-- Grup 2: KAMERA -->
+        <div class="flex h-full items-stretch border-l border-white/12 pl-5">
+          <span class="mr-3 flex items-center font-mono text-[11px] uppercase tracking-[0.12em] text-[#94A3B8]">
+            KAMERA
+          </span>
+          <div class="flex h-full items-stretch">
+            {
+              cameraOptions.map((cam) => (
+                <button
+                  type="button"
+                  data-camera-preset={cam.key}
+                  data-active={cam.key === 'cradle' ? 'true' : 'false'}
+                  aria-pressed={cam.key === 'cradle' ? 'true' : 'false'}
+                  class="flex h-full cursor-pointer items-center border-b-2 border-transparent px-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#94A3B8] transition-colors hover:text-[#F8FAFC] data-[active=true]:border-[#EAB308] data-[active=true]:text-[#EAB308]"
+                >
+                  {cam.label}
+                </button>
+              ))
+            }
+          </div>
+        </div>
+
+        <!-- Grup 3: KONTROL -->
+        <div class="flex h-full items-stretch border-l border-white/12 pl-5">
+          <button
+            type="button"
+            data-autorotate-btn
+            data-active="true"
+            aria-pressed="true"
+            class="flex h-full cursor-pointer items-center border-b-2 border-transparent px-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#94A3B8] transition-colors hover:text-[#F8FAFC] data-[active=true]:border-[#EAB308] data-[active=true]:text-[#EAB308]"
+          >
+            AUTO PUTAR
+          </button>
+
+          <button
+            type="button"
+            data-reset-view-btn
+            class="ml-1 flex h-full cursor-pointer items-center border-b-2 border-transparent px-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#F8FAFC] transition-colors hover:text-[#EAB308]"
+          >
+            RESET
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Overlay Minimalis (Combined Progress: workshop-artha.glb + artha-gen1-scratch.glb) -->
+  <div
+    data-workshop-loader
+    class="absolute inset-0 z-[35] flex items-center justify-center bg-[#060A12] p-6 transition-opacity duration-300"
+  >
+    <div class="w-full max-w-xs rounded-[2px] border border-white/12 bg-[#060A12] p-5">
+      <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.12em]">
+        <span class="text-[#94A3B8]">MEMUAT BENGKEL 3D</span>
+        <span data-workshop-progress-text class="tabular-nums text-[#F8FAFC]">6%</span>
+      </div>
+      <p class="mt-1.5 font-display text-sm font-bold uppercase tracking-tight text-[#F8FAFC]">
+        {vesselName}
+      </p>
+      <div class="mt-4 h-[2px] w-full bg-white/12">
+        <div
+          data-workshop-progress-bar
+          class="h-full bg-[#EAB308] transition-[width] duration-200"
+          style="width: 6%"
+        ></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Graceful Fallback (jika WebGL tidak tersedia atau .glb gagal dimuat) -->
+  <div
+    data-workshop-fallback
+    hidden
+    class="absolute inset-0 z-[35] flex flex-col justify-end overflow-hidden bg-[#060A12]"
+  >
+    <img
+      src={safePosterUrl}
+      alt={`Pratinjau purwarupa ${vesselName}`}
+      class="absolute inset-0 h-full w-full object-cover"
+      loading="lazy"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-[#060A12] via-[#060A12]/60 to-[#060A12]/20"></div>
+    <div class="relative z-10 max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
+      <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#EAB308]">
+        PRATINJAU STATIS // {vesselName}
+      </p>
+      <p
+        data-workshop-fallback-msg
+        class="mt-2 max-w-md text-sm leading-relaxed text-[#94A3B8]"
+      >
+        Inspeksi 3D WebGL tidak tersedia di perangkat ini. Menampilkan pratinjau visual purwarupa.
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { initAllArthaWorkshopViewers } from '../../scripts/arthaWorkshopScene.js';
+
+  const boot = () => {
+    initAllArthaWorkshopViewers();
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot, { once: true });
+  } else {
+    boot();
+  }
+  document.addEventListener('astro:page-load', boot);
+</script>

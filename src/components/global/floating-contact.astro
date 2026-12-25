@@ -2,7 +2,7 @@
 import { buildWhatsAppUrl } from '../../lib/format';
 import { getLocaleFromUrl, useTranslations } from '../../i18n/utils';
 
-const { settings = {} } = Astro.props;
+const { settings = {}, hideOverHero = false } = Astro.props;
 const locale = getLocaleFromUrl(Astro.url);
 const t = useTranslations(locale);
 
@@ -24,7 +24,14 @@ const hasItems = Boolean(
 
 {
   hasItems && (
-    <div class="fixed bottom-4 right-4 z-40 sm:bottom-6 sm:right-6" data-floating-contact>
+    <div
+      class={`fixed bottom-4 right-4 z-40 transition-opacity duration-200 sm:bottom-6 sm:right-6 ${
+        hideOverHero ? 'pointer-events-none opacity-0 data-[visible=true]:pointer-events-auto data-[visible=true]:opacity-100' : ''
+      }`}
+      data-floating-contact
+      data-hide-over-hero={hideOverHero ? 'true' : 'false'}
+      data-visible={hideOverHero ? 'false' : 'true'}
+    >
       <div
         id="floating-contact-panel"
         class="glass-navy mb-3 w-[calc(100vw-2rem)] max-w-72 rounded-2xl p-4"
@@ -176,5 +183,24 @@ const hasItems = Boolean(
         toggle?.focus();
       }
     });
+
+    // Di halaman Beranda, tampilkan "Temukan Kami" hanya setelah user scroll melewati Hero 100dvh
+    if (root.dataset.hideOverHero === 'true') {
+      const heroEl = document.querySelector('[data-hero-section]');
+      const updateVisibility = () => {
+        const threshold = heroEl
+          ? Math.max(heroEl.offsetHeight - 120, window.innerHeight * 0.75)
+          : window.innerHeight * 0.8;
+        const pastHero = window.scrollY > threshold;
+        root.dataset.visible = String(pastHero);
+        if (!pastHero && panel && !panel.hidden) {
+          setOpen(false);
+        }
+      };
+
+      window.addEventListener('scroll', updateVisibility, { passive: true });
+      window.addEventListener('resize', updateVisibility, { passive: true });
+      updateVisibility();
+    }
   }
 </script>
